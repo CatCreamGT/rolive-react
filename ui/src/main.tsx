@@ -15,6 +15,8 @@ import { Toasts } from './components/Toasts';
 import '../../lobby/css/toast.css';
 import { hideSplash, initSplash } from './core/splash';
 import '../../lobby/css/splash.css';
+import { Alerts } from './features/alerts/Alerts';
+import { checkNewGames, notifyUpdate } from './features/alerts/store';
 import sprite from './assets/sprite.svg?raw';
 import '../../lobby/css/tokens.css';
 import '../../lobby/css/layout.css';
@@ -24,11 +26,15 @@ import '../../lobby/css/pages.css';
 import '../../lobby/css/responsive.css';
 import './styles/extra.css';
 
-const PAGES: Record<string, ComponentType<any>> = { Dashboard, Game: Games, 'Aksi & Event': Feed, 'Gift dan aksi': Mapping, Preferensi: Settings, 'Suara & Tes': Tools };
+const PAGES: Record<string, ComponentType<any>> = { Dashboard, Game: Games, 'Aksi & Event': Feed, 'Gift dan aksi': Mapping, Preferensi: Settings, 'Suara & Tes': Tools, Alert: Alerts };
 
 function App() {
   const core = useCore();
   useEffect(() => { if (core.data) hideSplash(); }, [core.data]);
+  const games = core.data?.games;
+  const update = core.data?.update;
+  useEffect(() => { if (games) checkNewGames(games); }, [games]);
+  useEffect(() => { if (update) notifyUpdate(update); }, [update]);
   const [page, setPage] = useState('Dashboard');
   const favs = useFavorites();
   const [collapsed, setCollapsed] = useState(false);

@@ -21,6 +21,8 @@ const EN: Record<string, string> = {
   Perhatian: 'Heads up', 'TikTok terhubung': 'TikTok connected', 'Koneksi terputus, menyambung ulang': 'Connection lost, reconnecting',
   'TikTok gagal terhubung': 'TikTok connection failed', 'TikTok diputuskan': 'TikTok disconnected', 'Isi username TikTok dulu': 'Enter a TikTok username first',
   'Sudah versi terbaru': 'You are on the latest version', 'Mode lokal aktif.': 'Local mode is active.',
+  Notifikasi: 'Notifications', 'Hapus semua': 'Clear all', 'Belum ada notifikasi.': 'No notifications yet.',
+  'Update siap dipasang': 'Update ready to install', 'Update tersedia': 'Update available', 'Game baru': 'New game',
 };
 let current: Lang = 'id';
 export const setLang = (lang: Lang): void => { current = lang; };

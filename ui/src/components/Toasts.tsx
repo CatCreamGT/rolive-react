@@ -3,15 +3,16 @@ import { useState, useSyncExternalStore, type CSSProperties, type ReactNode } fr
 import { t } from '../core/i18n';
 import { CONFIG } from '../core/config';
 
-type Kind = 'ok' | 'info' | 'error' | 'warn';
+type Kind = 'ok' | 'info' | 'error' | 'warn' | 'bell';
 interface ToastItem { id: number; kind: Kind; text: string; title?: string }
 
-const TITLE: Record<Kind, string> = { ok: 'Berhasil', info: 'Info', error: 'Gagal', warn: 'Perhatian' };
+const TITLE: Record<Kind, string> = { ok: 'Berhasil', info: 'Info', error: 'Gagal', warn: 'Perhatian', bell: 'Notifikasi' };
 const line = { fill: 'none', stroke: '#fff', strokeWidth: 2.4, strokeLinecap: 'round', strokeLinejoin: 'round' } as const;
 const ICON: Record<Kind, ReactNode> = {
   ok: <><circle cx="12" cy="12" r="11" fill="#22c55e" /><path d="M7 12.5l3.2 3.2L17 8.8" {...line} /></>,
   info: <><circle cx="12" cy="12" r="11" fill="#2f7bff" /><path d="M12 11v6" {...line} /><circle cx="12" cy="7.6" r="1.4" fill="#fff" /></>,
   warn: <><path d="M12 2.8l9.6 17.2H2.4z" fill="#f5b21b" stroke="#f5b21b" strokeWidth="2" strokeLinejoin="round" /><path d="M12 9.6v4.6" {...line} /><circle cx="12" cy="17.2" r="1.25" fill="#fff" /></>,
+  bell: <><path d="M12 2.5a6 6 0 00-6 6c0 5-2 6.5-2 7.5h16c0-1-2-2.5-2-7.5a6 6 0 00-6-6z" fill="#8b5cf6" /><path d="M9.8 18.4a2.4 2.4 0 004.4 0z" fill="#8b5cf6" /></>,
   error: <><circle cx="12" cy="12" r="11" fill="#ef4444" /><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" {...line} /></>,
 };
 

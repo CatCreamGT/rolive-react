@@ -1,5 +1,6 @@
 /* Location: ui/src/components/Sidebar.tsx */
 import { toast } from './Toasts';
+import { useNotes } from '../features/alerts/store';
 import { t } from '../core/i18n';
 import { useState, type ReactNode } from 'react';
 import type { Run, UpdateState } from '../core/types';
@@ -27,6 +28,7 @@ function updateLabel(u: UpdateState | undefined, version: string): string {
 
 export function Sidebar({ page, go, onCollapse, version, run, update }: SidebarProps) {
   const [open, setOpen] = useState({ new: false, games: true });
+  const unread = useNotes().filter((n) => !n.read).length;
   const item = (label: string, icon: string, target = label, extra?: ReactNode) => (
     <button key={label} className={page === target ? 'item active' : 'item'} onClick={() => go(target)}>
       <Icon id={icon} /><span className="lbl">{t(label)}</span>{extra}
@@ -54,7 +56,7 @@ export function Sidebar({ page, go, onCollapse, version, run, update }: SidebarP
         {item('Aksi & Event', 'zap')}
         {item('Gift dan aksi', 'card')}
         {item('Suara & Tes', 'live')}
-        {item('Alert', 'bell')}
+        <div id="navAlert">{item('Alert', 'bell', 'Alert', unread ? <span className="badge">{unread > 99 ? '99+' : unread}</span> : null)}</div>
       </nav>
       <div className="foot">
         {item('Preferensi', 'gear')}
