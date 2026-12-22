@@ -3,14 +3,15 @@ import { t } from '../../core/i18n';
 import { useState, type FormEvent } from 'react';
 import { api } from '../../core/useCore';
 import { Icon } from '../../components/Icon';
+import { toast } from '../../components/Toasts';
 import { Favorites } from './Favorites';
 import type { AppData, FeedItem, LiveEvent, Run, Status } from '../../core/types';
 
 function describe(e: LiveEvent): string {
   switch (e.type) {
     case 'chat': return e.message;
-    case 'gift': return `kirim ${e.giftName} x${e.count}`;
-    case 'follow': return 'mulai mengikuti';
+    case 'gift': return `${t('kirim')} ${e.giftName} x${e.count}`;
+    case 'follow': return t('mulai mengikuti');
     case 'like': return `like x${e.count}`;
   }
 }
@@ -21,7 +22,7 @@ export function Feed({ feed }: { feed: FeedItem[] }) {
       <div className="feed-h"><span><Icon id="live" />{t('Aktivitas live')}</span><span className="tag">{t('Terbaru di atas')}</span></div>
       {feed.length
         ? <ul className="log">{feed.map((e) => <li key={e.key}><b>{e.sender}</b> {describe(e)}</li>)}</ul>
-        : <div className="empty">Belum ada aktivitas. Hubungkan TikTok Live kamu untuk mulai.</div>}
+        : <div className="empty">{t('Belum ada aktivitas. Hubungkan TikTok Live kamu untuk mulai.')}</div>}
     </section>
   );
 }
@@ -37,6 +38,7 @@ export function Dashboard({ data, status, feed, likes, run, favorites, toggle, o
   const busy = ['live', 'connecting', 'reconnecting'].includes(tk.state ?? '');
   const connect = (e: FormEvent) => {
     e.preventDefault();
+    if (!busy && !name.trim()) return toast('warn', 'Isi username TikTok dulu');
     run(() => api('POST', `/api/tiktok/${busy ? 'disconnect' : 'connect'}`, busy ? {} : { username: name }));
   };
   const stats: [string, string, string | number, string][] = [

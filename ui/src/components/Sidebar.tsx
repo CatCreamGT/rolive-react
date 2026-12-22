@@ -1,4 +1,5 @@
 /* Location: ui/src/components/Sidebar.tsx */
+import { toast } from './Toasts';
 import { t } from '../core/i18n';
 import { useState, type ReactNode } from 'react';
 import type { Run, UpdateState } from '../core/types';
@@ -14,12 +15,12 @@ interface SidebarProps {
 
 function updateLabel(u: UpdateState | undefined, version: string): string {
   switch (u?.status) {
-    case 'checking': return 'Memeriksa…';
-    case 'downloading': return `Mengunduh ${u.percent}%`;
-    case 'ready': return `Pasang v${u.version}`;
-    case 'latest': return `${version} (terbaru)`;
-    case 'error': return 'Update gagal, coba lagi';
-    case 'unsupported': return `${version} (update hanya di app terpasang)`;
+    case 'checking': return t('Memeriksa…');
+    case 'downloading': return `${t('Mengunduh')} ${u.percent}%`;
+    case 'ready': return `${t('Pasang')} v${u.version}`;
+    case 'latest': return `${version} (${t('terbaru')})`;
+    case 'error': return t('Update gagal, coba lagi');
+    case 'unsupported': return `${version} (${t('update hanya di app terpasang')})`;
     default: return version;
   }
 }
@@ -64,7 +65,12 @@ export function Sidebar({ page, go, onCollapse, version, run, update }: SidebarP
           className="ver"
           title={update?.error || undefined}
           disabled={update?.status === 'checking' || update?.status === 'downloading'}
-          onClick={() => run(() => api('POST', `/api/update/${update?.status === 'ready' ? 'install' : 'check'}`, {}))}
+          onClick={() => run(async () => {
+            if (update?.status === 'ready') return api('POST', '/api/update/install', {});
+            const result = await api<UpdateState>('POST', '/api/update/check', {});
+            if (result.status === 'latest') toast('info', 'Sudah versi terbaru');
+            if (result.status === 'unsupported') toast('info', 'update hanya di app terpasang');
+          })}
         >
           <span className="ver-text">{updateLabel(update, `v${version ?? '…'}`)}</span><Icon id="sync" />
         </button>

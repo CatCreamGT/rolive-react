@@ -12,6 +12,15 @@ const EN: Record<string, string> = {
   'Aktivitas live': 'Live activity', 'Terbaru di atas': 'Newest first', Mulai: 'Play',
   'Suara karakter': 'Character voices', Coba: 'Try', 'Simpan suara': 'Save voices', 'Pakai suara cadangan kalau gagal': 'Use a backup voice on failure',
   'Tes AI': 'AI test', 'Tes sekarang': 'Run test', Simulasi: 'Simulation', 'Kirim chat': 'Send chat', 'Kirim gift': 'Send gift',
+  Berhasil: 'Success', Gagal: 'Failed', Tersimpan: 'Saved', Tutup: 'Close', 'Memuat…': 'Loading…', 'Fitur ini masih dalam pengembangan.': 'This feature is still in development.',
+  'Memeriksa…': 'Checking…', Mengunduh: 'Downloading', Pasang: 'Install', terbaru: 'latest', 'Update gagal, coba lagi': 'Update failed, try again',
+  'update hanya di app terpasang': 'updates need the installed app', 'mulai mengikuti': 'started following', kirim: 'sent',
+  'Belum ada aktivitas. Hubungkan TikTok Live kamu untuk mulai.': 'No activity yet. Connect your TikTok Live to start.',
+  'nama gift': 'gift name', Simpan: 'Save', 'Belum ada game.': 'No games yet.', 'Simpan AI': 'Save AI', 'Simpan key': 'Save key',
+  'key tersimpan': 'key saved', 'API key (opsional)': 'API key (optional)',
+  Perhatian: 'Heads up', 'TikTok terhubung': 'TikTok connected', 'Koneksi terputus, menyambung ulang': 'Connection lost, reconnecting',
+  'TikTok gagal terhubung': 'TikTok connection failed', 'TikTok diputuskan': 'TikTok disconnected', 'Isi username TikTok dulu': 'Enter a TikTok username first',
+  'Sudah versi terbaru': 'You are on the latest version', 'Mode lokal aktif.': 'Local mode is active.',
 };
 let current: Lang = 'id';
 export const setLang = (lang: Lang): void => { current = lang; };

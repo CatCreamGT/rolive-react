@@ -17,11 +17,11 @@ export function Settings({ data, save }: PageProps) {
       </select>
       {ai.provider !== 'lokal' && <input value={ai.model} onChange={set('model')} placeholder="model" />}
       {ai.provider === 'custom' && <input value={ai.endpoint} onChange={set('endpoint')} placeholder="endpoint" />}
-      {ai.provider !== 'lokal' && <input type="password" value={ai.apiKey} onChange={set('apiKey')} placeholder={data.settings.ai.hasApiKey ? 'key tersimpan' : 'API key'} />}
-      <button className="btn primary" onClick={() => save({ ai })}>Simpan AI</button>
+      {ai.provider !== 'lokal' && <input type="password" value={ai.apiKey} onChange={set('apiKey')} placeholder={data.settings.ai.hasApiKey ? t('key tersimpan') : 'API key'} />}
+      <button className="btn primary" onClick={() => save({ ai })}>{t('Simpan AI')}</button>
       <h3>Euler Stream</h3>
-      <input type="password" value={euler} onChange={(e) => setEuler(e.target.value)} placeholder={data.settings.tiktok.hasSignApiKey ? 'key tersimpan' : 'API key (opsional)'} />
-      <button disabled={!euler} onClick={() => save({ tiktok: { signApiKey: euler } }).then(() => setEuler(''))}>Simpan key</button>
+      <input type="password" value={euler} onChange={(e) => setEuler(e.target.value)} placeholder={data.settings.tiktok.hasSignApiKey ? t('key tersimpan') : t('API key (opsional)')} />
+      <button disabled={!euler} onClick={() => save({ tiktok: { signApiKey: euler } }).then(() => setEuler(''))}>{t('Simpan key')}</button>
     </section>
   );
 }

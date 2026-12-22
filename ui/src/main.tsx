@@ -1,6 +1,6 @@
 /* Location: ui/src/main.tsx */
 import { setLang, t, type Lang } from './core/i18n';
-import { useState, type ComponentType } from 'react';
+import { useEffect, useState, type ComponentType } from 'react';
 import { createRoot } from 'react-dom/client';
 import { useCore } from './core/useCore';
 import { Icon } from './components/Icon';
@@ -11,6 +11,10 @@ import { Games } from './features/games/Games';
 import { Mapping } from './features/mapping/Mapping';
 import { Settings } from './features/settings/Settings';
 import { Tools } from './features/tools/Tools';
+import { Toasts } from './components/Toasts';
+import '../../lobby/css/toast.css';
+import { hideSplash, initSplash } from './core/splash';
+import '../../lobby/css/splash.css';
 import sprite from './assets/sprite.svg?raw';
 import '../../lobby/css/tokens.css';
 import '../../lobby/css/layout.css';
@@ -24,6 +28,7 @@ const PAGES: Record<string, ComponentType<any>> = { Dashboard, Game: Games, 'Aks
 
 function App() {
   const core = useCore();
+  useEffect(() => { if (core.data) hideSplash(); }, [core.data]);
   const [page, setPage] = useState('Dashboard');
   const favs = useFavorites();
   const [collapsed, setCollapsed] = useState(false);
@@ -67,20 +72,21 @@ function App() {
           </div>
         </header>
         <main className="content">
-          {core.error && <p role="alert">{core.error}</p>}
-          {!core.data ? <p>Memuat…</p> : page === 'Dashboard' ? <Dashboard {...props} data={core.data} /> : Page ? (
+                    {!core.data ? <p>{t('Memuat…')}</p> : page === 'Dashboard' ? <Dashboard {...props} data={core.data} /> : Page ? (
             <div className="wrap"><div className="head"><h1>{t(page)}</h1></div><Page {...props} /></div>
           ) : (
             <div className="placeholder-card card">
               <div className="placeholder-icon"><Icon id="spark" /></div>
-              <h1>{page}</h1>
-              <p>Fitur ini masih dalam pengembangan.</p>
+              <h1>{t(page)}</h1>
+              <p>{t('Fitur ini masih dalam pengembangan.')}</p>
             </div>
           )}
         </main>
       </div>
+      <Toasts />
     </div>
   );
 }
 
+initSplash();
 createRoot(document.getElementById('root')!).render(<App />);

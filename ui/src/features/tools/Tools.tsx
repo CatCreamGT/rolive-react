@@ -1,4 +1,5 @@
 /* Location: ui/src/features/tools/Tools.tsx */
+import { toast } from '../../components/Toasts';
 import { t } from '../../core/i18n';
 import { useState, type FormEvent } from 'react';
 import { api } from '../../core/useCore';
@@ -92,6 +93,7 @@ export function Tools({ data, save, run }: { data: AppData; save: Save; run: Run
       try {
         const r = await api<{ text: string }>('POST', '/api/ai/test', {});
         setReply(r.text || 'Mode lokal aktif.');
+        toast('info', r.text || 'Mode lokal aktif.', 'Tes AI');
       } catch (e) {
         setReply('');
         throw e;
