@@ -1,18 +1,36 @@
-/* Location: ui/src/Sidebar.jsx */
-import { useState } from 'react';
+/* Location: ui/src/Sidebar.tsx */
+import { useState, type ReactNode } from 'react';
+import type { Run, UpdateState } from './types';
 import { api } from './useCore';
 import { Icon } from './Icon';
 
-const LOCKED = [['Minecraft', 'pick'], ['Roblox', 'blocks'], ['Arcade', 'user'], ['Steam', 'mon']];
+const LOCKED: [string, string][] = [['Minecraft', 'pick'], ['Roblox', 'blocks'], ['Arcade', 'user'], ['Steam', 'mon']];
 
-export function Sidebar({ page, go, onCollapse, version, run }) {
+interface SidebarProps {
+  page: string; go: (page: string) => void; onCollapse: () => void;
+  version?: string; run: Run; update?: UpdateState;
+}
+
+function updateLabel(u: UpdateState | undefined, version: string): string {
+  switch (u?.status) {
+    case 'checking': return 'Memeriksa…';
+    case 'downloading': return `Mengunduh ${u.percent}%`;
+    case 'ready': return `Pasang v${u.version}`;
+    case 'latest': return `${version} (terbaru)`;
+    case 'error': return 'Update gagal, coba lagi';
+    case 'unsupported': return `${version} (update hanya di app terpasang)`;
+    default: return version;
+  }
+}
+
+export function Sidebar({ page, go, onCollapse, version, run, update }: SidebarProps) {
   const [open, setOpen] = useState({ new: false, games: true });
-  const item = (label, icon, target = label, extra) => (
+  const item = (label: string, icon: string, target = label, extra?: ReactNode) => (
     <button key={label} className={page === target ? 'item active' : 'item'} onClick={() => go(target)}>
       <Icon id={icon} /><span className="lbl">{label}</span>{extra}
     </button>
   );
-  const group = (key, label, icon, children) => (
+  const group = (key: 'new' | 'games', label: string, icon: string, children: ReactNode) => (
     <>
       <button className="item" aria-expanded={open[key]} onClick={() => setOpen({ ...open, [key]: !open[key] })}>
         <Icon id={icon} /><span className="lbl">{label}</span><svg className="i chev"><use href="#chev" /></svg>
@@ -40,7 +58,14 @@ export function Sidebar({ page, go, onCollapse, version, run }) {
         {item('Paketku', 'card')}
         {item('Perangkat', 'dev')}
         <button className="promo" onClick={() => go('Undangan')}><Icon id="gift" /><span className="promo-text">Undang dan dapat hadiah</span></button>
-        <button className="ver" onClick={() => run(() => api('POST', '/api/update/check', {}))}><span className="ver-text">v{version ?? '…'}</span><Icon id="sync" /></button>
+        <button
+          className="ver"
+          title={update?.error || undefined}
+          disabled={update?.status === 'checking' || update?.status === 'downloading'}
+          onClick={() => run(() => api('POST', `/api/update/${update?.status === 'ready' ? 'install' : 'check'}`, {}))}
+        >
+          <span className="ver-text">{updateLabel(update, `v${version ?? '…'}`)}</span><Icon id="sync" />
+        </button>
       </div>
     </aside>
   );

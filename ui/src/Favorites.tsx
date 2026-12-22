@@ -1,11 +1,14 @@
-/* Location: ui/src/Favorites.jsx */
+/* Location: ui/src/Favorites.tsx */
 import { useRef } from 'react';
 import { Icon } from './Icon';
 import { GameCard } from './pages';
+import type { Game } from './types';
 
-export function Favorites({ games, favorites, toggle, openGames }) {
-  const rail = useRef(null);
-  const scroll = (dir) => rail.current.scrollBy({ left: dir * 480, behavior: 'smooth' });
+interface FavoritesProps { games: Game[]; favorites: string[]; toggle: (id: string) => void; openGames: () => void }
+
+export function Favorites({ games, favorites, toggle, openGames }: FavoritesProps) {
+  const rail = useRef<HTMLDivElement>(null);
+  const scroll = (dir: number) => rail.current?.scrollBy({ left: dir * 480, behavior: 'smooth' });
   return (
     <section className="fav">
       <div className="sec-h">

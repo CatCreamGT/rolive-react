@@ -1,5 +1,5 @@
-/* Location: ui/src/main.jsx */
-import { useState } from 'react';
+/* Location: ui/src/main.tsx */
+import { useState, type ComponentType } from 'react';
 import { createRoot } from 'react-dom/client';
 import { useCore } from './useCore';
 import { Icon } from './Icon';
@@ -16,7 +16,7 @@ import '../../lobby/css/pages.css';
 import '../../lobby/css/responsive.css';
 import './extra.css';
 
-const PAGES = { Dashboard, Game: Games, 'Aksi & Event': Feed, 'Gift dan aksi': Mapping, Preferensi: Settings };
+const PAGES: Record<string, ComponentType<any>> = { Dashboard, Game: Games, 'Aksi & Event': Feed, 'Gift dan aksi': Mapping, Preferensi: Settings };
 
 function App() {
   const core = useCore();
@@ -36,7 +36,7 @@ function App() {
   return (
     <div className={collapsed ? 'app collapsed' : 'app'}>
       <div dangerouslySetInnerHTML={{ __html: sprite }} hidden={false} style={{ position: 'absolute' }} />
-      <Sidebar page={page} go={setPage} onCollapse={() => setCollapsed(!collapsed)} version={core.data?.version} run={core.run} />
+      <Sidebar page={page} go={setPage} onCollapse={() => setCollapsed(!collapsed)} version={core.data?.version} run={core.run} update={core.data?.update} />
       <div className="main">
         <header className="top">
           <div className="pill"><span className={live ? 'pdot live' : 'pdot'} /><span>{live ? 'Live' : 'Offline'}</span></div>
@@ -48,7 +48,7 @@ function App() {
         </header>
         <main className="content">
           {core.error && <p role="alert">{core.error}</p>}
-          {!core.data ? <p>Memuat…</p> : page === 'Dashboard' ? <Dashboard {...props} /> : Page ? (
+          {!core.data ? <p>Memuat…</p> : page === 'Dashboard' ? <Dashboard {...props} data={core.data} /> : Page ? (
             <div className="wrap"><div className="head"><h1>{page}</h1></div><Page {...props} /></div>
           ) : (
             <div className="placeholder-card card">
@@ -63,4 +63,4 @@ function App() {
   );
 }
 
-createRoot(document.getElementById('root')).render(<App />);
+createRoot(document.getElementById('root')!).render(<App />);

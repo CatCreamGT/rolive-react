@@ -1,7 +1,10 @@
-/* Location: ui/src/pages.jsx */
-import { useState } from 'react';
+/* Location: ui/src/pages.tsx */
+import { useState, type ChangeEvent } from 'react';
+import type { AiForm, AppData, Game, Mappings, Row, Save } from './types';
 
-export function GameCard({ game: g, favorite, toggle }) {
+interface PageProps { data: AppData; save: Save }
+
+export function GameCard({ game: g, favorite, toggle }: { game: Game; favorite: boolean; toggle: (id: string) => void }) {
   const url = g.type === 'roblox' ? g.url : `/games/${g.id}/${g.entry}`;
   return (
     <article className="gcard">
@@ -18,19 +21,16 @@ export function GameCard({ game: g, favorite, toggle }) {
   );
 }
 
-export function Games({ data, favorites, toggle }) {
+export function Games({ data, favorites, toggle }: { data: AppData; favorites: string[]; toggle: (id: string) => void }) {
   if (!data.games.length) return <p className="empty">Belum ada game.</p>;
   return <div className="game-grid">{data.games.map((g) => <GameCard key={g.id} game={g} favorite={favorites.includes(g.id)} toggle={toggle} />)}</div>;
 }
 
-function MappingForm({ game, mapping, save }) {
-  const [rows, setRows] = useState(() => Object.fromEntries(game.actions.map((a) => [a.id, {
-    gift: a.default.gift,
-    minDiamonds: a.default.minDiamonds,
-    enabled: true,
-    ...mapping[game.id]?.[a.id],
+function MappingForm({ game, mapping, save }: { game: Game; mapping: Mappings; save: Save }) {
+  const [rows, setRows] = useState<Record<string, Row>>(() => Object.fromEntries(game.actions.map((a) => [a.id, {
+    ...(mapping[game.id]?.[a.id] ?? { gift: a.default.gift, minDiamonds: a.default.minDiamonds, enabled: true }),
   }])));
-  const edit = (id, patch) => setRows((r) => ({ ...r, [id]: { ...r[id], ...patch } }));
+  const edit = (id: string, patch: Partial<Row>) => setRows((r) => ({ ...r, [id]: { ...r[id], ...patch } }));
   return (
     <>
       {game.actions.map((a) => (
@@ -46,7 +46,7 @@ function MappingForm({ game, mapping, save }) {
   );
 }
 
-export function Mapping({ data, save }) {
+export function Mapping({ data, save }: PageProps) {
   const games = data.games.filter((g) => g.type === 'web');
   const [id, setId] = useState(games[0]?.id);
   const game = games.find((g) => g.id === id);
@@ -61,10 +61,10 @@ export function Mapping({ data, save }) {
   );
 }
 
-export function Settings({ data, save }) {
-  const [ai, setAi] = useState({ provider: data.settings.ai.provider, model: data.settings.ai.model, endpoint: data.settings.ai.endpoint, apiKey: '' });
+export function Settings({ data, save }: PageProps) {
+  const [ai, setAi] = useState<AiForm>({ provider: data.settings.ai.provider, model: data.settings.ai.model, endpoint: data.settings.ai.endpoint, apiKey: '' });
   const [euler, setEuler] = useState('');
-  const set = (k) => (e) => setAi({ ...ai, [k]: e.target.value });
+  const set = (k: keyof AiForm) => (e: ChangeEvent<HTMLInputElement | HTMLSelectElement>) => setAi({ ...ai, [k]: e.target.value });
   return (
     <section className="card settings-form">
       <h3>AI</h3>
