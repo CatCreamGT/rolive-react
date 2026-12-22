@@ -48,7 +48,6 @@
       "core/**",
       "utils/**",
       "sdk/**",
-      "lobby/**",
       "package.json",
       "build/icon.png",
       "ui/dist/**"

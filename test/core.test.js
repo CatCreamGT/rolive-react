@@ -71,7 +71,7 @@ const take = (ws, t) => ws.inbox.filter((m) => m.t === t);
   });
 
   await t('lobby, sdk, dan berkas game tersaji dengan CSP', async () => {
-    const a = await req('GET', base + '/lobby/');
+    const a = await req('GET', base + '/app/');
     assert.strictEqual(a.status, 200);
     assert(/script-src 'self'/.test(a.headers['content-security-policy']));
     assert.strictEqual((await req('GET', base + '/sdk/rolive-sdk.js')).status, 200);
@@ -80,7 +80,7 @@ const take = (ws, t) => ws.inbox.filter((m) => m.t === t);
   });
 
   await t('path traversal ditolak', async () => {
-    for (const p of ['/games/gerbang-kota/%2e%2e/%2e%2e/package.json', '/sdk/../package.json', '/lobby/..%2f..%2fpackage.json', '/games/..%2f/x', '/games/gerbang-kota/..%5c..%5cpackage.json', '/games/GERBANG/manifest.json']) {
+    for (const p of ['/games/gerbang-kota/%2e%2e/%2e%2e/package.json', '/sdk/../package.json', '/app/..%2f..%2fpackage.json', '/games/..%2f/x', '/games/gerbang-kota/..%5c..%5cpackage.json', '/games/GERBANG/manifest.json']) {
       const r = await req('GET', base + p);
       assert(r.status === 404 || r.status === 403 || r.status === 400, p + ' -> ' + r.status);
       assert(!/rolive-app/.test(r.text), 'bocor: ' + p);
@@ -430,7 +430,7 @@ const take = (ws, t) => ws.inbox.filter((m) => m.t === t);
     const port = new URL(base).port;
     const bad = await req('GET', base + '/api/state', { headers: { Host: 'evil.example:' + port } });
     assert.strictEqual(bad.status, 403);
-    const bad2 = await req('GET', base + '/lobby/', { headers: { Host: 'evil.example' } });
+    const bad2 = await req('GET', base + '/app/', { headers: { Host: 'evil.example' } });
     assert.strictEqual(bad2.status, 403);
     const ok = await req('GET', base + '/api/state', { headers: { Host: 'localhost:' + port } });
     assert.strictEqual(ok.status, 200);

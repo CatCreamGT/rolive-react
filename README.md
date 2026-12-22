@@ -108,7 +108,7 @@ Folder `dist/` (hasil build) dan `node_modules/` tidak masuk git.
 ```bash
 npm install
 npm start          # app desktop (Electron)
-npm run serve      # tanpa Electron: buka http://127.0.0.1:17870/lobby/ di browser
+npm run serve      # tanpa Electron: buka http://127.0.0.1:17870/app/ di browser
 npm test           # tes core
 npm run dist       # membuat installer RoLive Setup x.y.z.exe di folder dist/ (jalankan di Windows)
 npm run release    # build lalu unggah installer ke GitHub Releases (lihat "Update dan rilis")

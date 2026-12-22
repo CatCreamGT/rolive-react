@@ -160,7 +160,6 @@ function createServer(ctx) {
     if (req.method === 'GET' && p === '/') return send(res, 302, '', 'text/plain', { Location: '/app/' });
     if (p.startsWith('/api/')) return api(req, res, p);
     if (req.method !== 'GET') return send(res, 405, 'Method not allowed');
-    if (p.startsWith('/lobby/')) return serveFile(req, res, path.join(ctx.appRoot, 'lobby'), p.slice(7));
     if (p === '/app') return send(res, 302, '', 'text/plain', { Location: '/app/' });
     if (p.startsWith('/app/')) return serveFile(req, res, path.join(ctx.appRoot, 'ui', 'dist'), p.slice(5));
     if (p.startsWith('/sdk/')) return serveFile(req, res, path.join(ctx.appRoot, 'sdk'), p.slice(5));
