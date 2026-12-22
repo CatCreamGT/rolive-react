@@ -1,4 +1,5 @@
 /* Location: ui/src/Dashboard.tsx */
+import { t } from './i18n';
 import { useState, type FormEvent } from 'react';
 import { api } from './useCore';
 import { Icon } from './Icon';
@@ -17,7 +18,7 @@ function describe(e: LiveEvent): string {
 export function Feed({ feed }: { feed: FeedItem[] }) {
   return (
     <section className="card feed fw">
-      <div className="feed-h"><span><Icon id="live" />Aktivitas live</span><span className="tag">Terbaru di atas</span></div>
+      <div className="feed-h"><span><Icon id="live" />{t('Aktivitas live')}</span><span className="tag">{t('Terbaru di atas')}</span></div>
       {feed.length
         ? <ul className="log">{feed.map((e) => <li key={e.key}><b>{e.sender}</b> {describe(e)}</li>)}</ul>
         : <div className="empty">Belum ada aktivitas. Hubungkan TikTok Live kamu untuk mulai.</div>}
@@ -46,21 +47,21 @@ export function Dashboard({ data, status, feed, likes, run, favorites, toggle, o
   return (
     <div className="wrap">
       <div className="head">
-        <div><h1>Dashboard</h1><p className="sub-h">Panel kontrol untuk live kamu</p></div>
-        <span className="chip"><Icon id="link" />Pesan tanpa batas</span>
+        <div><h1>Dashboard</h1><p className="sub-h">{t('Panel kontrol untuk live kamu')}</p></div>
+        <span className="chip"><Icon id="link" />{t('Pesan tanpa batas')}</span>
       </div>
       <form className="card hero" onSubmit={connect}>
         <div className="hero-i"><Icon id="live" /></div>
-        <div className="hero-t"><strong>Hubungkan TikTok LIVE</strong><span>Masukkan username, lalu mulai live. Game dan alert langsung aktif.</span></div>
+        <div className="hero-t"><strong>{t('Hubungkan TikTok LIVE')}</strong><span>{t('Masukkan username, lalu mulai live. Game dan alert langsung aktif.')}</span></div>
         <input className="field" value={name} onChange={(e) => setName(e.target.value)} placeholder="@username" />
-        <button className={busy ? 'connect on' : 'connect'}><Icon id="live" /><span>{busy ? 'Putuskan' : 'Hubungkan'}</span></button>
+        <button className={busy ? 'connect on' : 'connect'}><Icon id="live" /><span>{t(busy ? 'Putuskan' : 'Hubungkan')}</span></button>
       </form>
       <section className="stats">
         {stats.map(([label, icon, value, sub]) => (
           <div className="card" key={label}>
-            <div className="stat-h"><span>{label}</span><Icon id={icon} /></div>
-            <div className="stat-v">{value}</div>
-            <div className="stat-s">{sub}</div>
+            <div className="stat-h"><span>{t(label)}</span><Icon id={icon} /></div>
+            <div className="stat-v">{typeof value === 'string' ? t(value) : value}</div>
+            <div className="stat-s">{t(sub)}</div>
           </div>
         ))}
       </section>

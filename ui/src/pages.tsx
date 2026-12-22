@@ -1,4 +1,5 @@
 /* Location: ui/src/pages.tsx */
+import { t } from './i18n';
 import { useState, type ChangeEvent } from 'react';
 import type { AiForm, AppData, Game, Mappings, Row, Save } from './types';
 
@@ -15,7 +16,7 @@ export function GameCard({ game: g, favorite, toggle }: { game: Game; favorite: 
       <div className="gbody">
         <strong>{g.name}</strong>
         <small>{g.description}</small>
-        <div className="gmeta"><span>v{g.version}</span><button className="play" disabled={!url} onClick={() => window.open(url, '_blank')}>Mulai</button></div>
+        <div className="gmeta"><span>v{g.version}</span><button className="play" disabled={!url} onClick={() => window.open(url, '_blank')}>{t('Mulai')}</button></div>
       </div>
     </article>
   );

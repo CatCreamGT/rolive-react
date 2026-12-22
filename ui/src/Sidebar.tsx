@@ -1,4 +1,5 @@
 /* Location: ui/src/Sidebar.tsx */
+import { t } from './i18n';
 import { useState, type ReactNode } from 'react';
 import type { Run, UpdateState } from './types';
 import { api } from './useCore';
@@ -27,13 +28,13 @@ export function Sidebar({ page, go, onCollapse, version, run, update }: SidebarP
   const [open, setOpen] = useState({ new: false, games: true });
   const item = (label: string, icon: string, target = label, extra?: ReactNode) => (
     <button key={label} className={page === target ? 'item active' : 'item'} onClick={() => go(target)}>
-      <Icon id={icon} /><span className="lbl">{label}</span>{extra}
+      <Icon id={icon} /><span className="lbl">{t(label)}</span>{extra}
     </button>
   );
   const group = (key: 'new' | 'games', label: string, icon: string, children: ReactNode) => (
     <>
       <button className="item" aria-expanded={open[key]} onClick={() => setOpen({ ...open, [key]: !open[key] })}>
-        <Icon id={icon} /><span className="lbl">{label}</span><svg className="i chev"><use href="#chev" /></svg>
+        <Icon id={icon} /><span className="lbl">{t(label)}</span><svg className="i chev"><use href="#chev" /></svg>
       </button>
       <div className={open[key] ? 'sub open' : 'sub'}><div>{children}</div></div>
     </>
@@ -47,17 +48,18 @@ export function Sidebar({ page, go, onCollapse, version, run, update }: SidebarP
       <nav className="nav">
         {item('Beranda', 'grid', 'Dashboard', <span className="dot" />)}
         {group('new', 'Apa yang baru', 'spark', [item('App', 'win'), item('Game', 'pad')])}
-        <div className="group-label">Alat</div>
+        <div className="group-label">{t('Alat')}</div>
         {group('games', 'Game', 'pad', LOCKED.map(([label, icon]) => item(label, icon, label, <svg className="i lock"><use href="#lock" /></svg>)))}
         {item('Aksi & Event', 'zap')}
         {item('Gift dan aksi', 'card')}
+        {item('Suara & Tes', 'live')}
         {item('Alert', 'bell')}
       </nav>
       <div className="foot">
         {item('Preferensi', 'gear')}
         {item('Paketku', 'card')}
         {item('Perangkat', 'dev')}
-        <button className="promo" onClick={() => go('Undangan')}><Icon id="gift" /><span className="promo-text">Undang dan dapat hadiah</span></button>
+        <button className="promo" onClick={() => go('Undangan')}><Icon id="gift" /><span className="promo-text">{t('Undang dan dapat hadiah')}</span></button>
         <button
           className="ver"
           title={update?.error || undefined}

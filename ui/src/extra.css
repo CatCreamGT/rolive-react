@@ -3,3 +3,9 @@
 .card .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
 .card input:not([type=checkbox]),.card select{padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--text)}
 [role=alert]{color:#ff6b6b;padding:0 16px}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px;align-items:start}
+.tool{display:flex;flex-direction:column;gap:12px}
+.tool h3,.tool .row{margin:0}
+.tool input:not([type=checkbox]){flex:1;min-width:0}
+.tool input[type=number]{flex:0 0 90px}
+.voice-row{display:grid;grid-template-columns:1fr minmax(130px,180px) auto;gap:8px;align-items:center}

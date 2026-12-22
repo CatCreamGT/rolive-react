@@ -2,7 +2,7 @@
 export interface GameAction { id: string; label: string; default: { gift: string; minDiamonds: number } }
 export interface Game {
   id: string; name: string; description: string; version: string; type: 'web' | 'roblox';
-  url?: string; entry?: string; thumb?: string; actions: GameAction[];
+  capabilities?: { voicePresets?: string[] }; url?: string; entry?: string; thumb?: string; actions: GameAction[];
 }
 export interface Row { gift: string; minDiamonds: number; enabled: boolean }
 export type Mappings = Record<string, Record<string, Row>>;
@@ -11,13 +11,19 @@ export interface AppSettings {
   tiktok: { username: string; hasSignApiKey: boolean };
   ai: { provider: string; model: string; endpoint: string; hasApiKey: boolean };
   mapping: Mappings;
+  voice: VoiceSettings;
 }
-export type SettingsPatch = { ai?: AiForm; mapping?: Mappings; tiktok?: { signApiKey: string } };
+export interface VoiceSettings { lang: 'id' | 'en'; roles?: Record<string, string>; fallback?: boolean }
+export interface VoiceCatalog {
+  presets: { id: string; lang: 'id' | 'en'; label: string }[];
+  roles: { id: string; label: string; labelEn?: string; defs: Partial<Record<'id' | 'en', string>> }[];
+}
+export type SettingsPatch = { ai?: AiForm; mapping?: Mappings; tiktok?: { signApiKey: string }; voice?: VoiceSettings };
 export interface UpdateState {
   status: 'unsupported' | 'idle' | 'checking' | 'downloading' | 'ready' | 'latest' | 'error';
   version: string; percent: number; notes: string; error: string;
 }
-export interface AppData { version: string; games: Game[]; settings: AppSettings; update: UpdateState }
+export interface AppData { version: string; games: Game[]; settings: AppSettings; update: UpdateState; voiceCatalog: VoiceCatalog }
 export interface Status { tiktok?: { state?: string; detail?: string; username?: string; viewers?: number } }
 export type LiveEvent = { sender: string } & (
   | { type: 'chat'; message: string }
