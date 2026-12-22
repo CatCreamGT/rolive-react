@@ -29,14 +29,14 @@ function updateLabel(u: UpdateState | undefined, version: string): string {
 export function Sidebar({ page, go, onCollapse, version, run, update }: SidebarProps) {
   const [open, setOpen] = useState({ new: false, games: true });
   const unread = useNotes().filter((n) => !n.read).length;
-  const item = (label: string, icon: string, target = label, extra?: ReactNode) => (
-    <button key={label} className={page === target ? 'item active' : 'item'} onClick={() => go(target)}>
+  const item = (label: string, icon: string, target = label, extra?: ReactNode, free?: boolean) => (
+    <button key={label} data-free={free || undefined} className={page === target ? 'item active' : 'item'} onClick={() => go(target)}>
       <Icon id={icon} /><span className="lbl">{t(label)}</span>{extra}
     </button>
   );
   const group = (key: 'new' | 'games', label: string, icon: string, children: ReactNode) => (
     <>
-      <button className="item" aria-expanded={open[key]} onClick={() => setOpen({ ...open, [key]: !open[key] })}>
+      <button data-free={key === 'new' || undefined} className="item" aria-expanded={open[key]} onClick={() => setOpen({ ...open, [key]: !open[key] })}>
         <Icon id={icon} /><span className="lbl">{t(label)}</span><svg className="i chev"><use href="#chev" /></svg>
       </button>
       <div className={open[key] ? 'sub open' : 'sub'}><div>{children}</div></div>
@@ -46,10 +46,10 @@ export function Sidebar({ page, go, onCollapse, version, run, update }: SidebarP
     <aside className="side" aria-label="Navigasi utama">
       <div className="brand">
         <div className="logo"><img className="logo-mark" src="/sdk/RLogo.png" alt="" /><span>RoLive<small>.app</small></span></div>
-        <button className="icon-btn" aria-label="Ciutkan sidebar" onClick={onCollapse}><Icon id="panel" /></button>
+        <button data-free className="icon-btn" aria-label="Ciutkan sidebar" onClick={onCollapse}><Icon id="panel" /></button>
       </div>
       <nav className="nav">
-        {item('Beranda', 'grid', 'Dashboard', <span className="dot" />)}
+        {item('Beranda', 'grid', 'Dashboard', <span className="dot" />, true)}
         {group('new', 'Apa yang baru', 'spark', [item('App', 'win'), item('Game', 'pad')])}
         <div className="group-label">{t('Alat')}</div>
         {group('games', 'Game', 'pad', LOCKED.map(([label, icon]) => item(label, icon, label, <svg className="i lock"><use href="#lock" /></svg>)))}

@@ -72,7 +72,7 @@ function App() {
                 ))}
               </div>
             </div>
-            <button className="ghost sub-btn hide-s" onClick={() => setPage('Berlangganan')}><Icon id="spark" /><span>{t('Berlangganan')}</span></button>
+            <button data-free className="ghost sub-btn hide-s" onClick={() => setPage('Berlangganan')}><Icon id="spark" /><span>{t('Berlangganan')}</span></button>
             <Account onLogin={() => setPage('Masuk')} />
           </div>
         </header>
