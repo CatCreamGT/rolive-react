@@ -1,0 +1,47 @@
+.app{display:grid;grid-template-columns:240px 1fr;height:100vh;transition:grid-template-columns .2s}
+.app.collapsed{grid-template-columns:68px 1fr}
+
+.side{background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;min-width:0;overflow:hidden}
+.brand{height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid var(--line);gap:8px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;white-space:nowrap}
+.logo-mark{width:36px;height:36px;object-fit:contain;flex:none;filter:drop-shadow(0 0 8px rgba(40,140,255,.45))}
+.logo small{font-weight:400;color:var(--muted)}
+.app.collapsed .brand{flex-direction:column;height:auto;padding:12px 0;justify-content:center}
+.app.collapsed .logo span{display:none}
+.app.collapsed .icon-btn svg{transform:scaleX(-1)}
+.nav{flex:1;overflow-y:auto;padding:12px 8px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.group-label{font-size:12px;color:var(--muted);padding:14px 12px 6px}
+.item{position:relative;width:100%;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px;color:var(--text);text-align:left;white-space:nowrap}
+.item:hover{background:var(--hover)}
+.item.active{background:var(--accent-bg);color:var(--text)}
+.item.active::before{content:'';position:absolute;left:-8px;top:9px;bottom:9px;width:3px;border-radius:0 3px 3px 0;background:var(--grad)}
+.item.active svg.i:first-child{color:var(--accent)}
+.item .lbl{flex:1;overflow:hidden;text-overflow:ellipsis}
+.item .dot{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.item .chev{transition:transform .2s;color:var(--muted)}
+.item[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.item .lock{color:var(--muted);width:15px;height:15px}
+.badge{background:var(--badge);color:#fff;font-size:11px;font-weight:700;border-radius:999px;padding:1px 7px;min-width:22px;text-align:center}
+
+.sub{display:grid;grid-template-rows:0fr;transition:grid-template-rows .22s ease}
+.sub.open{grid-template-rows:1fr}
+.sub>div{overflow:hidden;margin-left:20px;border-left:1px solid var(--line);padding-left:6px}
+.sub .item{padding:9px 12px;color:var(--muted)}
+.sub .item:hover{color:var(--text)}
+
+.app.collapsed .lbl,.app.collapsed .chev,.app.collapsed .badge,.app.collapsed .lock,.app.collapsed .dot,.app.collapsed .group-label,.app.collapsed .sub,.app.collapsed .promo-text,.app.collapsed .ver-text{display:none}
+.app.collapsed .item{justify-content:center;padding:10px 0}
+
+.foot{border-top:1px solid var(--line);padding:8px}
+.promo{margin-top:8px;width:100%;display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:10px;border:1px dashed var(--accent);background:transparent;font-weight:600;white-space:nowrap}
+.promo-text{flex:1;overflow:hidden;text-overflow:ellipsis;text-align:left}
+.promo svg{color:var(--accent)}
+.app.collapsed .promo{justify-content:center;padding:11px 0}
+.ver{margin-top:8px;width:100%;display:flex;align-items:center;justify-content:space-between;padding:11px 12px;border-radius:10px;background:var(--hover);color:var(--muted);font-weight:600;font-size:13px}
+.app.collapsed .ver{justify-content:center}
+.main{display:flex;flex-direction:column;min-width:0;height:100vh}
+.top{min-height:56px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 16px;gap:12px;flex:none}
+.top-r{display:flex;align-items:center;gap:10px;flex:none}
+.content{flex:1;overflow-y:auto;padding:24px 28px 40px}
+.content h1{font-size:26px;letter-spacing:-.02em;font-weight:700}
+.content .sub-h{color:var(--muted);margin-top:6px;padding-bottom:18px;border-bottom:1px solid var(--line)}

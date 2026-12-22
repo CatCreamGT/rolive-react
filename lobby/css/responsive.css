@@ -1,0 +1,15 @@
+@media (max-width:860px){
+  .stats{grid-template-columns:1fr}
+  .settings-grid{grid-template-columns:1fr}
+  .hero{flex-wrap:wrap}
+  .field{width:100%;order:3}
+  .connect{order:4;width:100%;justify-content:center}
+  .head .chip{display:none}
+  .app{grid-template-columns:68px 1fr}
+  .app .logo span,.app .lbl,.app .chev,.app .badge,.app .lock,.app .dot,.app .group-label,.app .sub,.app .promo-text,.app .ver-text{display:none}
+  .app .brand{flex-direction:column;height:auto;padding:12px 0;justify-content:center}
+  .app .item,.app .promo,.app .ver{justify-content:center;padding-left:0;padding-right:0}
+  #collapse{display:none}
+  .hide-s{display:none}
+  .content{padding:20px 16px 32px}
+}

@@ -1,0 +1,24 @@
+#toasts { position: fixed; right: 20px; bottom: 20px; z-index: 9000; display: flex; flex-direction: column; gap: 10px; width: min(360px, calc(100vw - 32px)); pointer-events: none; }
+.toast { --tc: #3ea6ff; --life: 3500ms; position: relative; overflow: hidden; display: grid; grid-template-columns: auto auto 1fr auto; align-items: center; gap: 12px; padding: 12px 12px 14px 14px; border-radius: 16px; background: var(--card); color: var(--text); border: 1px solid var(--line); box-shadow: 0 12px 32px rgba(0, 0, 0, .4); pointer-events: auto; animation: t-in .32s cubic-bezier(.2, .9, .3, 1.1) both; }
+[data-theme="light"] .toast { box-shadow: 0 10px 28px rgba(30, 50, 90, .16); }
+.toast.leaving { animation: t-out .25s ease-in both; }
+.toast.t-ok { --tc: #22c55e; }
+.toast.t-info { --tc: #2f7bff; }
+.toast.t-warn { --tc: #f5b21b; }
+.toast.t-error { --tc: #ef4444; }
+.toast.t-bell { --tc: #8b5cf6; }
+.t-ic { display: flex; }
+.t-ic svg { width: 32px; height: 32px; display: block; }
+.t-sep { width: 1px; height: 32px; background: var(--line); }
+.t-body { min-width: 0; }
+.t-body strong { display: block; font-size: 14px; font-weight: 700; line-height: 1.3; }
+.t-body p { margin-top: 2px; font-size: 13px; line-height: 1.35; color: var(--muted); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
+.t-x { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--hover); color: var(--text); }
+.t-x:hover { background: var(--line); }
+.t-x svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; }
+.t-time { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--tc); transform-origin: left; animation: t-life var(--life) linear forwards; }
+.toast:hover .t-time { animation-play-state: paused; }
+@keyframes t-in { from { opacity: 0; transform: translateX(40px) scale(.96); } to { opacity: 1; transform: translateX(0) scale(1); } }
+@keyframes t-out { from { opacity: 1; transform: translateX(0); } to { opacity: 0; transform: translateX(40px); } }
+@keyframes t-life { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+@media (max-width: 480px) { #toasts { right: 16px; bottom: 16px; } }

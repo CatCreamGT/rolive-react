@@ -1,0 +1,3 @@
+- Added splash intro app.
+- Fixed Connection tiktok live.
+- Fixed Language eng.

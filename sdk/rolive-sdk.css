@@ -1,0 +1,87 @@
+/* Komponen bersama untuk semua game RoLive. */
+.rl-doc-layer { position: fixed; inset: 0; pointer-events: none; z-index: 30; overflow: hidden; }
+.rl-doc {
+  position: absolute; left: 50%; top: 26%;
+  width: min(300px, 80vw); box-sizing: border-box; padding: 16px 18px 22px;
+  background: #f3ead2; color: #2b2418; border-radius: 3px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), inset 0 0 40px rgba(120, 90, 40, 0.18);
+  transform: translateX(-50%) rotate(-2deg); font: 13px/1.4 "Courier New", ui-monospace, monospace;
+  animation: rl-slide 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+.rl-doc.rl-out { animation: rl-away 0.3s ease-in both; }
+.rl-doc h4 { margin: 0 0 6px; font: 700 11px/1 "Courier New", ui-monospace, monospace; letter-spacing: 0.16em; text-transform: uppercase; color: #6d5d3f; }
+.rl-doc .rl-who { font-weight: 700; font-size: 15px; margin-bottom: 6px; overflow-wrap: anywhere; }
+.rl-doc .rl-line { margin: 0; min-height: 3.6em; overflow-wrap: anywhere; }
+.rl-doc .rl-rule { border: 0; border-top: 1px dashed #b5a47c; margin: 10px 0 0; }
+.rl-doc.rl-jolt { animation: rl-jolt 0.22s ease-out; }
+
+.rl-stamp {
+  position: absolute; right: 10px; bottom: 8px; transform-origin: center;
+  padding: 4px 12px 3px; border: 4px double currentColor; border-radius: 6px;
+  font: 900 26px/1.1 "Arial Black", Impact, sans-serif; letter-spacing: 0.06em; text-transform: uppercase;
+  opacity: 0; filter: url(#rl-ink); mix-blend-mode: multiply; white-space: nowrap;
+}
+.rl-stamp.rl-ok { color: #2a8f5b; }
+.rl-stamp.rl-bad { color: #cc3b2b; }
+.rl-stamp.rl-warn { color: #b9770e; }
+.rl-stamp.rl-hit { animation: rl-slam 0.28s cubic-bezier(0.2, 1.1, 0.3, 1) forwards; }
+
+@keyframes rl-slide {
+  from { transform: translate(-50%, -26px) rotate(-6deg) scale(0.92); opacity: 0; }
+  to   { transform: translate(-50%, 0) rotate(-2deg); opacity: 1; }
+}
+@keyframes rl-away {
+  to { transform: translate(-50%, -28px) rotate(-5deg); opacity: 0; }
+}
+@keyframes rl-slam {
+  0%   { transform: scale(2.6) rotate(-4deg); opacity: 0; }
+  70%  { transform: scale(0.94) rotate(-12deg); opacity: 0.95; }
+  100% { transform: scale(1) rotate(-11deg); opacity: 0.92; }
+}
+@keyframes rl-jolt {
+  0%   { transform: translate(-50%, 0) rotate(-2deg); }
+  40%  { transform: translate(-50%, 4px) rotate(-2.6deg); }
+  100% { transform: translate(-50%, 0) rotate(-2deg); }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .rl-doc, .rl-doc.rl-out, .rl-doc.rl-jolt { animation: none; }
+  .rl-stamp.rl-hit { animation: none; opacity: 0.92; transform: rotate(-11deg); }
+}
+
+.rl-watermark {
+  position: fixed; left: max(12px, env(safe-area-inset-left, 0px)); bottom: 22%;
+  width: clamp(96px, 28vw, 170px); height: auto; opacity: var(--rl-wm-opacity, .35);
+  pointer-events: none; user-select: none; z-index: 20;
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,.55));
+}
+/* ---------- HUD yang bisa disembunyikan (lihat hud di rolive-sdk.js) ---------- */
+.hud, .hint { transition: opacity .25s ease, visibility .25s; }
+.rl-hidden { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
+
+.rl-tab {
+  position: fixed; z-index: 40; margin: 0; padding: 0; cursor: pointer; color: #eef1f8;
+  background: rgba(21, 25, 39, .78); border: 1px solid rgba(154, 163, 189, .35);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .35);
+  display: grid; place-items: center;
+  opacity: .16; transition: opacity .2s, background .2s, border-color .2s; -webkit-tap-highlight-color: transparent;
+}
+.rl-tab::after { content: ""; position: absolute; inset: -8px; } /* area sentuh lebih luas */
+.rl-tab svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+.rl-tab:hover, .rl-tab:focus-visible, .rl-awake .rl-tab { opacity: .9; }
+.rl-tab:hover { background: rgba(106, 167, 255, .9); border-color: transparent; color: #0b1020; }
+.rl-tab:active { transform-origin: center; filter: brightness(.9); }
+.rl-tab:focus-visible { outline: 2px solid #6aa7ff; outline-offset: 2px; }
+.rl-tab-top { top: 0; left: 50%; transform: translateX(-50%); width: 56px; height: 20px; border-top: 0; border-radius: 0 0 14px 14px; }
+.rl-tab-bottom { bottom: 0; left: 50%; transform: translateX(-50%); width: 56px; height: 20px; border-bottom: 0; border-radius: 14px 14px 0 0; }
+.rl-tab-right { right: 0; top: 50%; transform: translateY(-50%); width: 20px; height: 56px; border-right: 0; border-radius: 14px 0 0 14px; }
+
+/* beri ruang agar tab tidak menutup isi panel */
+.rl-tabs .hud.top { padding-top: 20px; }
+.rl-tabs .hud.dock { padding-bottom: 26px; }
+.rl-tabs .hud.strip { bottom: 142px; }
+.rl-tabs .hint { left: calc(50% + 44px); transform: none; }
+
+@media (prefers-reduced-motion: reduce) { .hud, .hint, .rl-tab { transition: none; } }

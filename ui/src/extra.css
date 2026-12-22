@@ -1,0 +1,5 @@
+/* Location: ui/src/extra.css */
+.settings-form{display:flex;flex-direction:column;gap:8px;max-width:420px}
+.card .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.card input:not([type=checkbox]),.card select{padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--text)}
+[role=alert]{color:#ff6b6b;padding:0 16px}

@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RoLive</title>
+  <link rel="icon" href="/sdk/RLogo.png">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/splash.css">
+  <link rel="stylesheet" href="css/toast.css">
+</head>
+
+<body>
+  <div id="splash" aria-hidden="true">
+    <div class="sp-box">
+      <div class="sp-mark"><img src="/sdk/RLogo.png" alt="">
+        <div class="sp-shine"></div>
+      </div>
+      <div class="sp-word">RoLive<small>.app</small></div>
+      <div class="sp-bar"></div>
+    </div>
+  </div>
+  <svg width="0" height="0" style="position:absolute">
+    <symbol id="grid" viewBox="0 0 24 24">
+      <rect x="3" y="3" width="7" height="7" rx="1.5" />
+      <rect x="14" y="3" width="7" height="7" rx="1.5" />
+      <rect x="3" y="14" width="7" height="7" rx="1.5" />
+      <rect x="14" y="14" width="7" height="7" rx="1.5" />
+    </symbol>
+    <symbol id="spark" viewBox="0 0 24 24">
+      <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" />
+      <path d="M19 15l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z" />
+    </symbol>
+    <symbol id="win" viewBox="0 0 24 24">
+      <rect x="3" y="4" width="18" height="16" rx="2" />
+      <path d="M3 9h18" />
+    </symbol>
+    <symbol id="pad" viewBox="0 0 24 24">
+      <path d="M6 8h12a4 4 0 014 4v2a3 3 0 01-5.2 2L15 14H9l-1.8 2A3 3 0 012 14v-2a4 4 0 014-4z" />
+      <path d="M8 10.5v2M7 11.5h2" />
+      <circle cx="16" cy="11" r=".6" />
+    </symbol>
+    <symbol id="pick" viewBox="0 0 24 24">
+      <path d="M14 4c3 0 6 2 6 5M14 4c-3 0-6 2-6 5M14 4v3M4 20l9-9M9 15l-5 5" />
+    </symbol>
+    <symbol id="blocks" viewBox="0 0 24 24">
+      <rect x="3" y="11" width="8" height="8" rx="1.5" />
+      <rect x="13" y="11" width="8" height="8" rx="1.5" />
+      <rect x="8" y="3" width="8" height="8" rx="1.5" />
+    </symbol>
+    <symbol id="user" viewBox="0 0 24 24">
+      <circle cx="12" cy="8" r="4" />
+      <path d="M4 21c0-4 3.5-6 8-6s8 2 8 6" />
+    </symbol>
+    <symbol id="mon" viewBox="0 0 24 24">
+      <rect x="3" y="4" width="18" height="12" rx="2" />
+      <path d="M9 20h6M12 16v4M10 8l5 2-5 2z" />
+    </symbol>
+    <symbol id="zap" viewBox="0 0 24 24">
+      <path d="M13 2L4 14h7l-1 8 9-12h-7z" />
+    </symbol>
+    <symbol id="bell" viewBox="0 0 24 24">
+      <path d="M6 9a6 6 0 0112 0c0 6 2 7 2 8H4c0-1 2-2 2-8z" />
+      <path d="M10 21h4" />
+    </symbol>
+    <symbol id="gear" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="3" />
+      <path
+        d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 01-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 01-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 01-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 010-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 012.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 014 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 012.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 010 4h-.1a1.7 1.7 0 00-1.5 1z" />
+    </symbol>
+    <symbol id="card" viewBox="0 0 24 24">
+      <rect x="2" y="5" width="20" height="14" rx="2" />
+      <path d="M2 10h20" />
+    </symbol>
+    <symbol id="dev" viewBox="0 0 24 24">
+      <rect x="2" y="4" width="14" height="11" rx="2" />
+      <rect x="14" y="10" width="8" height="11" rx="2" />
+    </symbol>
+    <symbol id="gift" viewBox="0 0 24 24">
+      <rect x="3" y="8" width="18" height="4" rx="1" />
+      <path d="M12 8v13M5 12v9h14v-9M12 8c-2-4-6-3-5 0 .5 1.200 3 1 5 0zM12 8c2-4 6-3 5 0-.5 1.200-3 1-5 0z" />
+    </symbol>
+    <symbol id="sync" viewBox="0 0 24 24">
+      <path d="M21 12a9 9 0 01-15.5 6.200M3 12a9 9 0 0115.5-6.200M18 2v4h-4M6 22v-4h4" />
+    </symbol>
+    <symbol id="lock" viewBox="0 0 24 24">
+      <rect x="5" y="11" width="14" height="10" rx="2" />
+      <path d="M8 11V8a4 4 0 018 0v3" />
+    </symbol>
+    <symbol id="chev" viewBox="0 0 24 24">
+      <path d="M6 9l6 6 6-6" />
+    </symbol>
+    <symbol id="link" viewBox="0 0 24 24">
+      <path
+        d="M10 14a4 4 0 005.700 0l3-3a4 4 0 00-5.700-5.700l-1 1M14 10a4 4 0 00-5.700 0l-3 3a4 4 0 005.700 5.700l1-1" />
+    </symbol>
+    <symbol id="users" viewBox="0 0 24 24">
+      <circle cx="9" cy="8" r="3.500" />
+      <path
+        d="M2 20c0-3.500 3-5.500 7-5.500s7 2 7 5.500M16 4.500a3.500 3.500 0 010 7M22 20c0-2.700-1.700-4.500-4.500-5.200" />
+    </symbol>
+    <symbol id="sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500L19 19M5 19l1.500-1.500M17.500 6.500L19 5" />
+    </symbol>
+    <symbol id="moon" viewBox="0 0 24 24">
+      <path d="M21 13A9 9 0 1111 3a7 7 0 0010 10z" />
+    </symbol>
+    <symbol id="live" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="2" />
+      <path
+        d="M7.800 7.800a6 6 0 000 8.400M16.200 7.800a6 6 0 010 8.400M4.900 4.900a10 10 0 000 14.200M19.100 4.900a10 10 0 010 14.200" />
+    </symbol>
+    <symbol id="panel" viewBox="0 0 24 24">
+      <rect x="3" y="4" width="18" height="16" rx="2" />
+      <path d="M9 4v16M15 10l-2 2 2 2" />
+    </symbol>
+    <symbol id="star" viewBox="0 0 24 24">
+      <path d="M12 3l2.8 5.800 6.200.9-4.500 4.400 1.100 6.200L12 17.300 6.400 20.300l1.100-6.200L3 9.700l6.200-.9z" />
+    </symbol>
+    <symbol id="min" viewBox="0 0 24 24">
+      <path d="M5 12h14" />
+    </symbol>
+    <symbol id="max" viewBox="0 0 24 24">
+      <rect x="5" y="8" width="11" height="11" rx="1" />
+      <path d="M9 5h10v10" />
+    </symbol>
+    <symbol id="x" viewBox="0 0 24 24">
+      <path d="M6 6l12 12M18 6L6 18" />
+    </symbol>
+    <symbol id="login" viewBox="0 0 24 24">
+      <path d="M15 4h4a1 1 0 011 1v14a1 1 0 01-1 1h-4M10 8l-4 4 4 4M6 12h10" />
+    </symbol>
+  </svg>
+
+  <div class="app" id="app">
+    <aside class="side" aria-label="Navigasi utama">
+      <div class="brand">
+        <div class="logo"><img class="logo-mark" src="/sdk/RLogo.png"
+            alt="RoLive"><span>RoLive<small>.app</small></span></div>
+        <button class="icon-btn" id="collapse" aria-label="Ciutkan sidebar"><svg class="i">
+            <use href="#panel" />
+          </svg></button>
+      </div>
+
+      <nav class="nav">
+        <button class="item active" data-page="Beranda"><svg class="i">
+            <use href="#grid" />
+          </svg><span class="lbl" data-i18n="dashboard">Beranda</span><span class="dot"></span></button>
+
+        <button class="item" data-toggle="new" aria-expanded="false"><svg class="i">
+            <use href="#spark" />
+          </svg><span class="lbl" data-i18n="whatsNew">Apa yang baru</span><svg class="i chev">
+            <use href="#chev" />
+          </svg></button>
+        <div class="sub" id="new">
+          <div>
+            <button class="item"><svg class="i">
+                <use href="#win" />
+              </svg><span class="lbl" data-i18n="app">App</span></button>
+            <button class="item"><svg class="i">
+                <use href="#pad" />
+              </svg><span class="lbl" data-i18n="game">Game</span></button>
+          </div>
+        </div>
+
+        <div class="group-label" data-i18n="tools">Alat</div>
+        <button class="item" data-toggle="games" aria-expanded="true"><svg class="i">
+            <use href="#pad" />
+          </svg><span class="lbl">Game</span><svg class="i chev">
+            <use href="#chev" />
+          </svg></button>
+        <div class="sub open" id="games">
+          <div>
+            <button class="item"><svg class="i">
+                <use href="#pick" />
+              </svg><span class="lbl">Minecraft</span><svg class="i lock">
+                <use href="#lock" />
+              </svg></button>
+            <button class="item"><svg class="i">
+                <use href="#blocks" />
+              </svg><span class="lbl">Roblox</span><svg class="i lock">
+                <use href="#lock" />
+              </svg></button>
+            <button class="item"><svg class="i">
+                <use href="#user" />
+              </svg><span class="lbl">Arcade</span><svg class="i lock">
+                <use href="#lock" />
+              </svg></button>
+            <button class="item"><svg class="i">
+                <use href="#mon" />
+              </svg><span class="lbl">Steam</span><svg class="i lock">
+                <use href="#lock" />
+              </svg></button>
+          </div>
+        </div>
+
+        <button class="item" id="navEvents"><svg class="i">
+            <use href="#zap" />
+          </svg><span class="lbl" data-i18n="events">Aksi &amp; Event</span></button>
+        <button class="item" id="navMapping"><svg class="i">
+            <use href="#card" />
+          </svg><span class="lbl" data-i18n="mapping">Gift dan aksi</span></button>
+        <button class="item" id="navAlert"><svg class="i">
+            <use href="#bell" />
+          </svg><span class="lbl" data-i18n="alert">Alert</span></button>
+      </nav>
+
+      <div class="foot">
+        <button class="item" id="navSettings"><svg class="i">
+            <use href="#gear" />
+          </svg><span class="lbl" data-i18n="settings">Preferensi</span></button>
+        <button class="item" id="navPackage"><svg class="i">
+            <use href="#card" />
+          </svg><span class="lbl" data-i18n="package">Paketku</span></button>
+        <button class="item" id="navDevices"><svg class="i">
+            <use href="#dev" />
+          </svg><span class="lbl" data-i18n="devices">Perangkat</span></button>
+        <button class="promo"><svg class="i">
+            <use href="#gift" />
+          </svg><span class="promo-text">Undang dan dapat hadiah</span></button>
+        <button class="ver"><span class="ver-text">v…</span><svg class="i">
+            <use href="#sync" />
+          </svg></button>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="top">
+        <div class="pill"><span class="pdot" id="pdot"></span><span id="pillTxt">Offline</span></div>
+        <div class="top-r">
+          <button class="icon-btn" id="theme" aria-label="Ganti tema"><svg class="i">
+              <use href="#sun" id="themeIcon" />
+            </svg></button>
+          <div class="menu">
+            <button class="icon-btn" id="langBtn" aria-label="Bahasa" aria-haspopup="true" aria-expanded="false"><span
+                class="flag"></span></button>
+            <div class="pop" id="langPop" role="menu">
+              <button role="menuitemradio" aria-checked="true" data-lang="id">Indonesia<span>✓</span></button>
+              <button role="menuitemradio" aria-checked="false" data-lang="en">English<span></span></button>
+            </div>
+          </div>
+          <button class="ghost sub-btn hide-s"><svg class="i">
+              <use href="#spark" />
+            </svg><span data-i18n="subscribe">Berlangganan</span></button>
+          <button class="ghost"><svg class="i">
+              <use href="#login" />
+            </svg><span data-i18n="login">Masuk</span></button>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="wrap">
+          <div class="head">
+            <div>
+              <h1 id="title" data-i18n="dashboard">Dashboard</h1>
+              <p class="sub-h" data-i18n="liveSubtitle">Panel kontrol untuk live kamu</p>
+            </div>
+            <span class="chip"><svg class="i">
+                <use href="#link" />
+              </svg>Pesan tanpa batas</span>
+          </div>
+
+          <section class="card hero">
+            <div class="hero-i"><svg class="i">
+                <use href="#live" />
+              </svg></div>
+            <div class="hero-t"><strong data-i18n="hubLive">Hubungkan TikTok LIVE</strong><span
+                data-i18n="hubDesc">Masukkan username, lalu mulai live. Game dan alert langsung aktif.</span></div>
+            <input class="field" id="handle" placeholder="@username" autocomplete="off" spellcheck="false">
+            <button class="connect" id="connect"><svg class="i">
+                <use href="#live" />
+              </svg><span id="connectLbl" data-i18n="connect">Hubungkan</span></button>
+          </section>
+
+          <section class="stats">
+            <div class="card">
+              <div class="stat-h"><span data-i18n="statusTikTok">Status TikTok</span><svg class="i">
+                  <use href="#link" />
+                </svg></div>
+              <div class="stat-v" id="status">Terputus</div>
+              <div class="stat-s" id="statusSub" data-i18n="notConnected">Belum terhubung</div>
+            </div>
+            <div class="card">
+              <div class="stat-h"><span data-i18n="viewers">Viewers</span><svg class="i">
+                  <use href="#users" />
+                </svg></div>
+              <div class="stat-v" id="viewers">0</div>
+              <div class="stat-s" data-i18n="currentViewers">Penonton saat ini</div>
+            </div>
+            <div class="card">
+              <div class="stat-h"><span data-i18n="likes">Likes</span><svg class="i">
+                  <use href="#spark" />
+                </svg></div>
+              <div class="stat-v" id="likes">0</div>
+              <div class="stat-s" data-i18n="sessionLikes">Total sesi ini</div>
+            </div>
+          </section>
+
+          <section class="fav">
+            <div class="sec-h">
+              <div class="sec-l">
+                <h2 data-i18n="favorites">Game favorit</h2><span class="tag" data-i18n="oftenPlayed">Sering
+                  dimainkan</span>
+              </div>
+              <div class="arrows"><button class="arr" id="prev" aria-label="Sebelumnya"><svg class="i">
+                    <use href="#chev" />
+                  </svg></button><button class="arr" id="next" aria-label="Berikutnya"><svg class="i">
+                    <use href="#chev" />
+                  </svg></button></div>
+            </div>
+            <div class="gcards" id="gcards">
+              <button class="gcard gadd"><svg class="i">
+                  <use href="#spark" />
+                </svg><strong>Tambah favorit</strong><small>Pilih dari daftar game</small></button>
+            </div>
+          </section>
+
+          <section class="card feed fw">
+            <div class="feed-h"><span><svg class="i">
+                  <use href="#live" />
+                </svg>Aktivitas live</span><span class="tag">Terbaru di atas</span></div>
+            <div class="empty" id="empty">Belum ada aktivitas. Hubungkan TikTok Live kamu untuk mulai.</div>
+            <ul class="log" id="log" hidden></ul>
+          </section>
+        </div>
+        <section class="tool-page" id="page-events" hidden>
+          <div class="head">
+            <div>
+              <h1>Aksi &amp; Event</h1>
+              <p class="sub-h">Chat, gift, follow, dan like yang masuk</p>
+            </div>
+          </div>
+          <ul class="event-feed" id="eventFeed">
+            <li class="empty">Belum ada event.</li>
+          </ul>
+          <form class="sim-form" id="simulateForm">
+            <input id="simulateUser" value="penonton1" maxlength="24" aria-label="Username simulasi">
+            <input id="simulateMessage" maxlength="120" placeholder="Pesan chat" aria-label="Pesan chat">
+            <button type="submit" class="btn">Kirim chat</button>
+            <select id="simulateGift">
+              <option value="Rose|1">Rose (1)</option>
+              <option value="Doughnut|30">Doughnut (30)</option>
+              <option value="Lion|29999">Lion (29999)</option>
+            </select>
+            <button type="button" class="btn" id="simulateGiftButton">Kirim gift</button>
+          </form>
+        </section>
+        <section class="tool-page" id="page-mapping" hidden>
+          <div class="head">
+            <div>
+              <h1>Gift dan aksi</h1>
+              <p class="sub-h">Nama gift dan batas diamond untuk setiap game</p>
+            </div>
+          </div>
+          <div class="row"><label for="mappingGame">Game</label><select id="mappingGame"></select></div>
+          <p class="note">Nama gift sama diprioritaskan. Nilai diamond yang mencapai minimum juga memicu aksi.</p>
+          <div class="tablewrap">
+            <table id="mappingTable">
+              <thead>
+                <tr>
+                  <th>Aksi</th>
+                  <th>Nama gift</th>
+                  <th>Min. diamond</th>
+                  <th>Aktif</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="row"><button class="btn primary" id="mappingSave">Simpan</button><button class="btn"
+              id="mappingReset">Kembalikan bawaan</button><span id="mappingResult"></span></div>
+        </section>
+        <section class="tool-page" id="page-settings" hidden>
+          <div class="head">
+            <div>
+              <h1>Preferensi</h1>
+              <p class="sub-h">Pengaturan AI, suara, dan TikTok.</p>
+            </div>
+          </div>
+          <div class="settings-grid">
+            <article class="card">
+              <h2>Penjaga AI</h2>
+              <label for="aiProvider">Mesin AI</label><select id="aiProvider">
+                <option value="lokal">Lokal</option>
+                <option value="groq">Groq</option>
+                <option value="custom">Custom</option>
+              </select>
+              <label for="aiModel" id="aiModelLabel">Model</label><input id="aiModel" spellcheck="false">
+              <label for="aiEndpoint" id="aiEndpointLabel">Endpoint</label><input id="aiEndpoint" spellcheck="false">
+              <label for="aiKey" id="aiKeyLabel">API key</label><input id="aiKey" type="password" autocomplete="off">
+              <div class="row"><button class="btn primary" id="aiSave">Simpan</button><button class="btn"
+                  id="aiTest">Tes AI</button><span id="aiResult"></span></div>
+            </article>
+            <article class="card">
+              <h2>Suara karakter</h2>
+              
+              <div id="voiceRoles"></div>
+              <label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="voiceFallback"
+                  style="width:auto;margin:0"> Pakai suara Windows jika suara online gagal</label>
+              <div class="row"><button class="btn primary" id="voiceSave" type="button">Simpan</button><span
+                  id="voiceResult"></span></div>
+            </article>
+            <article class="card">
+              <h2>TikTok</h2>
+              <label for="eulerKey">Eulerstream API key</label><input id="eulerKey" type="password" autocomplete="off">
+              <div class="row"><button class="btn primary" id="eulerSave">Simpan</button><span id="eulerResult"></span>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="tool-page" id="page-placeholder" hidden>
+          <div class="placeholder-card card">
+            <div class="placeholder-icon"><svg class="i">
+                <use href="#spark" />
+              </svg></div>
+            <h1 id="placeholderTitle">Fitur segera hadir</h1>
+            <p id="placeholderText">Fitur ini masih dalam pengembangan.</p>
+          </div>
+        </section>
+        <section class="tool-page" id="page-games" hidden>
+          <div class="head">
+            <div>
+              <h1>Game</h1>
+              <p class="sub-h">Semua game yang tersedia</p>
+            </div>
+          </div>
+          <div class="game-grid" id="gameGrid"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,50 @@
+{
+  "id": "gerbang-kota",
+  "name": "Gerbang Kota",
+  "description": "Penonton mengantre di gerbang kota dan menulis alasan lewat chat. Penjaga memutuskan: masuk, ditendang keluar, atau dipenjara jika mengaku penjahat.",
+  "version": "1.3.0",
+  "type": "web",
+  "entry": "index.html",
+  "aspect": "9:16",
+  "tags": [
+    "chat",
+    "AI",
+    "3D"
+  ],
+  "events": [
+    "chat",
+    "follow",
+    "gift"
+  ],
+  "capabilities": {
+    "ai": true,
+    "tts": true,
+    "voicePresets": ["guard", "cop"]
+  },
+  "actions": [
+    {
+      "id": "vip",
+      "label": "VIP: maju ke depan antrean",
+      "default": {
+        "minDiamonds": 1
+      }
+    },
+    {
+      "id": "permit",
+      "label": "Surat izin: pasti diloloskan",
+      "default": {
+        "gift": "Doughnut",
+        "minDiamonds": 100
+      }
+    },
+    {
+      "id": "meteor",
+      "label": "Meteor: menghantam antrean",
+      "default": {
+        "gift": "Lion",
+        "minDiamonds": 500
+      }
+    }
+  ],
+  "thumb": "thumb.png"
+}

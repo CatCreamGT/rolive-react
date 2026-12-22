@@ -1,0 +1,112 @@
+<svg width="0" height="0" style="position:absolute">
+    <symbol id="grid" viewBox="0 0 24 24">
+      <rect x="3" y="3" width="7" height="7" rx="1.5" />
+      <rect x="14" y="3" width="7" height="7" rx="1.5" />
+      <rect x="3" y="14" width="7" height="7" rx="1.5" />
+      <rect x="14" y="14" width="7" height="7" rx="1.5" />
+    </symbol>
+    <symbol id="spark" viewBox="0 0 24 24">
+      <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" />
+      <path d="M19 15l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z" />
+    </symbol>
+    <symbol id="win" viewBox="0 0 24 24">
+      <rect x="3" y="4" width="18" height="16" rx="2" />
+      <path d="M3 9h18" />
+    </symbol>
+    <symbol id="pad" viewBox="0 0 24 24">
+      <path d="M6 8h12a4 4 0 014 4v2a3 3 0 01-5.2 2L15 14H9l-1.8 2A3 3 0 012 14v-2a4 4 0 014-4z" />
+      <path d="M8 10.5v2M7 11.5h2" />
+      <circle cx="16" cy="11" r=".6" />
+    </symbol>
+    <symbol id="pick" viewBox="0 0 24 24">
+      <path d="M14 4c3 0 6 2 6 5M14 4c-3 0-6 2-6 5M14 4v3M4 20l9-9M9 15l-5 5" />
+    </symbol>
+    <symbol id="blocks" viewBox="0 0 24 24">
+      <rect x="3" y="11" width="8" height="8" rx="1.5" />
+      <rect x="13" y="11" width="8" height="8" rx="1.5" />
+      <rect x="8" y="3" width="8" height="8" rx="1.5" />
+    </symbol>
+    <symbol id="user" viewBox="0 0 24 24">
+      <circle cx="12" cy="8" r="4" />
+      <path d="M4 21c0-4 3.5-6 8-6s8 2 8 6" />
+    </symbol>
+    <symbol id="mon" viewBox="0 0 24 24">
+      <rect x="3" y="4" width="18" height="12" rx="2" />
+      <path d="M9 20h6M12 16v4M10 8l5 2-5 2z" />
+    </symbol>
+    <symbol id="zap" viewBox="0 0 24 24">
+      <path d="M13 2L4 14h7l-1 8 9-12h-7z" />
+    </symbol>
+    <symbol id="bell" viewBox="0 0 24 24">
+      <path d="M6 9a6 6 0 0112 0c0 6 2 7 2 8H4c0-1 2-2 2-8z" />
+      <path d="M10 21h4" />
+    </symbol>
+    <symbol id="gear" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="3" />
+      <path
+        d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 01-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 01-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 01-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 010-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 012.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 014 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 012.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 010 4h-.1a1.7 1.7 0 00-1.5 1z" />
+    </symbol>
+    <symbol id="card" viewBox="0 0 24 24">
+      <rect x="2" y="5" width="20" height="14" rx="2" />
+      <path d="M2 10h20" />
+    </symbol>
+    <symbol id="dev" viewBox="0 0 24 24">
+      <rect x="2" y="4" width="14" height="11" rx="2" />
+      <rect x="14" y="10" width="8" height="11" rx="2" />
+    </symbol>
+    <symbol id="gift" viewBox="0 0 24 24">
+      <rect x="3" y="8" width="18" height="4" rx="1" />
+      <path d="M12 8v13M5 12v9h14v-9M12 8c-2-4-6-3-5 0 .5 1.200 3 1 5 0zM12 8c2-4 6-3 5 0-.5 1.200-3 1-5 0z" />
+    </symbol>
+    <symbol id="sync" viewBox="0 0 24 24">
+      <path d="M21 12a9 9 0 01-15.5 6.200M3 12a9 9 0 0115.5-6.200M18 2v4h-4M6 22v-4h4" />
+    </symbol>
+    <symbol id="lock" viewBox="0 0 24 24">
+      <rect x="5" y="11" width="14" height="10" rx="2" />
+      <path d="M8 11V8a4 4 0 018 0v3" />
+    </symbol>
+    <symbol id="chev" viewBox="0 0 24 24">
+      <path d="M6 9l6 6 6-6" />
+    </symbol>
+    <symbol id="link" viewBox="0 0 24 24">
+      <path
+        d="M10 14a4 4 0 005.700 0l3-3a4 4 0 00-5.700-5.700l-1 1M14 10a4 4 0 00-5.700 0l-3 3a4 4 0 005.700 5.700l1-1" />
+    </symbol>
+    <symbol id="users" viewBox="0 0 24 24">
+      <circle cx="9" cy="8" r="3.500" />
+      <path
+        d="M2 20c0-3.500 3-5.500 7-5.500s7 2 7 5.500M16 4.500a3.500 3.500 0 010 7M22 20c0-2.700-1.700-4.500-4.500-5.200" />
+    </symbol>
+    <symbol id="sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500L19 19M5 19l1.500-1.500M17.500 6.500L19 5" />
+    </symbol>
+    <symbol id="moon" viewBox="0 0 24 24">
+      <path d="M21 13A9 9 0 1111 3a7 7 0 0010 10z" />
+    </symbol>
+    <symbol id="live" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="2" />
+      <path
+        d="M7.800 7.800a6 6 0 000 8.400M16.200 7.800a6 6 0 010 8.400M4.900 4.900a10 10 0 000 14.200M19.100 4.900a10 10 0 010 14.200" />
+    </symbol>
+    <symbol id="panel" viewBox="0 0 24 24">
+      <rect x="3" y="4" width="18" height="16" rx="2" />
+      <path d="M9 4v16M15 10l-2 2 2 2" />
+    </symbol>
+    <symbol id="star" viewBox="0 0 24 24">
+      <path d="M12 3l2.8 5.800 6.200.9-4.500 4.400 1.100 6.200L12 17.300 6.400 20.300l1.100-6.200L3 9.700l6.200-.9z" />
+    </symbol>
+    <symbol id="min" viewBox="0 0 24 24">
+      <path d="M5 12h14" />
+    </symbol>
+    <symbol id="max" viewBox="0 0 24 24">
+      <rect x="5" y="8" width="11" height="11" rx="1" />
+      <path d="M9 5h10v10" />
+    </symbol>
+    <symbol id="x" viewBox="0 0 24 24">
+      <path d="M6 6l12 12M18 6L6 18" />
+    </symbol>
+    <symbol id="login" viewBox="0 0 24 24">
+      <path d="M15 4h4a1 1 0 011 1v14a1 1 0 01-1 1h-4M10 8l-4 4 4 4M6 12h10" />
+    </symbol>
+  </svg>
