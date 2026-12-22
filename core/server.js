@@ -6,6 +6,7 @@ const path = require('path');
 const crypto = require('crypto');
 const { WebSocketServer } = require('ws');
 const { catalog, aiLangNote } = require('./voices');
+const auth = require('./auth.json');
 
 const MIME = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
@@ -36,7 +37,7 @@ function createServer(ctx) {
   function csp() {
     const p = server.address().port;
     return "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; media-src 'self' data:; " +
-      'connect-src \'self\' ws://127.0.0.1:' + p + ' ws://localhost:' + p + "; object-src 'none'; base-uri 'none'; frame-ancestors 'self'";
+      'connect-src \'self\' ' + auth.url + ' ws://127.0.0.1:' + p + ' ws://localhost:' + p + "; object-src 'none'; base-uri 'none'; frame-ancestors 'self'";
   }
 
   function originOk(req) {

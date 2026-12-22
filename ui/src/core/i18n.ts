@@ -23,6 +23,10 @@ const EN: Record<string, string> = {
   'Sudah versi terbaru': 'You are on the latest version', 'Mode lokal aktif.': 'Local mode is active.',
   Notifikasi: 'Notifications', 'Hapus semua': 'Clear all', 'Belum ada notifikasi.': 'No notifications yet.',
   'Update siap dipasang': 'Update ready to install', 'Update tersedia': 'Update available', 'Game baru': 'New game',
+  Keluar: 'Sign out', Verifikasi: 'Verify', 'Kirim kode': 'Send code', 'Tempel kode': 'Paste code',
+  'Memproses…': 'Processing…', 'Kode dari email': 'Code from email', 'Ganti email / kirim ulang': 'Change email / resend',
+  'Gagal, coba lagi.': 'Something went wrong, try again.',
+  'Kami hanya mengirim kode ke email kamu, bukan meminta password atau data lainnya.': 'We only send a code to your email. We never ask for your password or other data.',
 };
 let current: Lang = 'id';
 export const setLang = (lang: Lang): void => { current = lang; };

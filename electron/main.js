@@ -47,7 +47,7 @@ function leaveWithAnimation() {
   leaving = true;
   if (lobby.isMinimized()) lobby.restore();
   BrowserWindow.getAllWindows().forEach((w) => { if (w !== lobby) w.hide(); });
-  lobby.webContents.executeJavaScript('window.RoLiveBye && window.RoLiveBye()').catch(() => {});
+  lobby.webContents.executeJavaScript('window.RoLiveBye && window.RoLiveBye()').catch(() => { });
   setTimeout(() => app.quit(), BYE_MS);
 }
 
@@ -65,7 +65,7 @@ async function boot() {
   origin = await core.start(17870);
   setTimeout(() => updater.check(), 5000);
 
-  session.defaultSession.setPermissionRequestHandler((wc, perm, cb) => cb(false));
+  session.defaultSession.setPermissionRequestHandler((wc, perm, cb) => cb(perm === 'clipboard-read' && !!lobby && wc === lobby.webContents));
 
   Menu.setApplicationMenu(null);
   lobby = new BrowserWindow({
@@ -105,5 +105,5 @@ app.on('before-quit', (e) => {
   if (quitting || !core) return;
   e.preventDefault();
   quitting = true;
-  core.stop().catch(() => {}).finally(() => { core = null; app.quit(); });
+  core.stop().catch(() => { }).finally(() => { core = null; app.quit(); });
 });

@@ -1,4 +1,3 @@
-/* Location: ui/src/main.tsx */
 import { setLang, t, type Lang } from './core/i18n';
 import { useEffect, useState, type ComponentType } from 'react';
 import { createRoot } from 'react-dom/client';
@@ -11,6 +10,7 @@ import { Games } from './features/games/Games';
 import { Mapping } from './features/mapping/Mapping';
 import { Settings } from './features/settings/Settings';
 import { Tools } from './features/tools/Tools';
+import { Account, AuthGate } from './features/auth/AuthGate';
 import { Toasts } from './components/Toasts';
 import './styles/toast.css';
 import { hideSplash, initSplash } from './core/splash';
@@ -43,7 +43,6 @@ function App() {
   const lang = core.data?.settings.voice.lang ?? 'id';
   setLang(lang);
   const [langOpen, setLangOpen] = useState(false);
-  // Disimpan ke core supaya suara, AI, dan game ikut bahasa yang sama.
   const pickLang = (next: Lang) => {
     setLangOpen(false);
     core.save({ voice: { ...core.data?.settings.voice, lang: next } });
@@ -64,8 +63,8 @@ function App() {
         <header className="top">
           <div className="pill"><span className={live ? 'pdot live' : 'pdot'} /><span>{live ? 'Live' : 'Offline'}</span></div>
           <div className="top-r">
-            <button className="icon-btn" aria-label="Ganti tema" onClick={flip}><Icon id={theme === 'dark' ? 'sun' : 'moon'} /></button>
-            <div className="menu">
+            <button data-free className="icon-btn" aria-label="Ganti tema" onClick={flip}><Icon id={theme === 'dark' ? 'sun' : 'moon'} /></button>
+            <div data-free className="menu">
               <button className="icon-btn" aria-label="Bahasa" aria-expanded={langOpen} onClick={() => setLangOpen(!langOpen)}><span className="flag" data-flag={lang} /></button>
               <div className={langOpen ? 'pop open' : 'pop'} role="menu">
                 {([['id', 'Indonesia'], ['en', 'English']] as const).map(([id, label]) => (
@@ -74,11 +73,11 @@ function App() {
               </div>
             </div>
             <button className="ghost sub-btn hide-s" onClick={() => setPage('Berlangganan')}><Icon id="spark" /><span>{t('Berlangganan')}</span></button>
-            <button className="ghost" onClick={() => setPage('Masuk')}><Icon id="login" /><span>{t('Masuk')}</span></button>
+            <Account onLogin={() => setPage('Masuk')} />
           </div>
         </header>
         <main className="content">
-                    {!core.data ? <p>{t('Memuat…')}</p> : page === 'Dashboard' ? <Dashboard {...props} data={core.data} /> : Page ? (
+          {!core.data ? <p>{t('Memuat…')}</p> : page === 'Dashboard' ? <Dashboard {...props} data={core.data} /> : Page ? (
             <div className="wrap"><div className="head"><h1>{t(page)}</h1></div><Page {...props} /></div>
           ) : (
             <div className="placeholder-card card">
@@ -95,4 +94,4 @@ function App() {
 }
 
 initSplash();
-createRoot(document.getElementById('root')!).render(<App />);
+createRoot(document.getElementById('root')!).render(<AuthGate><App /></AuthGate>);
