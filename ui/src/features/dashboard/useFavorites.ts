@@ -1,4 +1,4 @@
-/* Location: ui/src/useFavorites.ts */
+/* Location: ui/src/features/dashboard/useFavorites.ts */
 import { useState } from 'react';
 
 const KEY = 'rolive.favs';

@@ -1,8 +1,8 @@
-/* Location: ui/src/Tools.tsx */
-import { t } from './i18n';
+/* Location: ui/src/features/tools/Tools.tsx */
+import { t } from '../../core/i18n';
 import { useState, type FormEvent } from 'react';
-import { api } from './useCore';
-import type { AppData, Run, Save } from './types';
+import { api } from '../../core/useCore';
+import type { AppData, Run, Save } from '../../core/types';
 
 let audio: AudioContext | null = null;
 let playing: AudioBufferSourceNode | null = null;

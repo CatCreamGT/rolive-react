@@ -1,4 +1,4 @@
-/* Location: ui/src/i18n.ts */
+/* Location: ui/src/core/i18n.ts */
 export type Lang = 'id' | 'en';
 const EN: Record<string, string> = {
   'Apa yang baru': "What's new", Alat: 'Tools', 'Aksi & Event': 'Actions & Events', 'Gift dan aksi': 'Gifts & actions',

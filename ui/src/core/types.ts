@@ -1,4 +1,4 @@
-/* Location: ui/src/types.ts */
+/* Location: ui/src/core/types.ts */
 export interface GameAction { id: string; label: string; default: { gift: string; minDiamonds: number } }
 export interface Game {
   id: string; name: string; description: string; version: string; type: 'web' | 'roblox';

@@ -1,10 +1,10 @@
-/* Location: ui/src/Dashboard.tsx */
-import { t } from './i18n';
+/* Location: ui/src/features/dashboard/Dashboard.tsx */
+import { t } from '../../core/i18n';
 import { useState, type FormEvent } from 'react';
-import { api } from './useCore';
-import { Icon } from './Icon';
+import { api } from '../../core/useCore';
+import { Icon } from '../../components/Icon';
 import { Favorites } from './Favorites';
-import type { AppData, FeedItem, LiveEvent, Run, Status } from './types';
+import type { AppData, FeedItem, LiveEvent, Run, Status } from '../../core/types';
 
 function describe(e: LiveEvent): string {
   switch (e.type) {

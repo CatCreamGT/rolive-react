@@ -1,8 +1,8 @@
-/* Location: ui/src/Sidebar.tsx */
-import { t } from './i18n';
+/* Location: ui/src/components/Sidebar.tsx */
+import { t } from '../core/i18n';
 import { useState, type ReactNode } from 'react';
-import type { Run, UpdateState } from './types';
-import { api } from './useCore';
+import type { Run, UpdateState } from '../core/types';
+import { api } from '../core/useCore';
 import { Icon } from './Icon';
 
 const LOCKED: [string, string][] = [['Minecraft', 'pick'], ['Roblox', 'blocks'], ['Arcade', 'user'], ['Steam', 'mon']];

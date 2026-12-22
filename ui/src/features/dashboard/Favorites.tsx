@@ -1,9 +1,9 @@
-/* Location: ui/src/Favorites.tsx */
-import { t } from './i18n';
+/* Location: ui/src/features/dashboard/Favorites.tsx */
+import { t } from '../../core/i18n';
 import { useRef } from 'react';
-import { Icon } from './Icon';
-import { GameCard } from './pages';
-import type { Game } from './types';
+import { Icon } from '../../components/Icon';
+import { GameCard } from '../games/GameCard';
+import type { Game } from '../../core/types';
 
 interface FavoritesProps { games: Game[]; favorites: string[]; toggle: (id: string) => void; openGames: () => void }
 

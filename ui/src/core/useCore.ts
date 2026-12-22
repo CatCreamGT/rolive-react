@@ -1,4 +1,4 @@
-/* Location: ui/src/useCore.ts */
+/* Location: ui/src/core/useCore.ts */
 import { useCallback, useEffect, useState } from 'react';
 import { CONFIG } from './config';
 import type { AppData, AppSettings, FeedItem, Run, Save, ServerMessage, Status } from './types';

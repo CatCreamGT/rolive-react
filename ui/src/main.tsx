@@ -1,22 +1,24 @@
 /* Location: ui/src/main.tsx */
-import { setLang, t, type Lang } from './i18n';
+import { setLang, t, type Lang } from './core/i18n';
 import { useState, type ComponentType } from 'react';
 import { createRoot } from 'react-dom/client';
-import { useCore } from './useCore';
-import { Icon } from './Icon';
-import { Sidebar } from './Sidebar';
-import { useFavorites } from './useFavorites';
-import { Dashboard, Feed } from './Dashboard';
-import { Games, Mapping, Settings } from './pages';
-import { Tools } from './Tools';
-import sprite from './sprite.svg?raw';
+import { useCore } from './core/useCore';
+import { Icon } from './components/Icon';
+import { Sidebar } from './components/Sidebar';
+import { useFavorites } from './features/dashboard/useFavorites';
+import { Dashboard, Feed } from './features/dashboard/Dashboard';
+import { Games } from './features/games/Games';
+import { Mapping } from './features/mapping/Mapping';
+import { Settings } from './features/settings/Settings';
+import { Tools } from './features/tools/Tools';
+import sprite from './assets/sprite.svg?raw';
 import '../../lobby/css/tokens.css';
 import '../../lobby/css/layout.css';
 import '../../lobby/css/components.css';
 import '../../lobby/css/dashboard.css';
 import '../../lobby/css/pages.css';
 import '../../lobby/css/responsive.css';
-import './extra.css';
+import './styles/extra.css';
 
 const PAGES: Record<string, ComponentType<any>> = { Dashboard, Game: Games, 'Aksi & Event': Feed, 'Gift dan aksi': Mapping, Preferensi: Settings, 'Suara & Tes': Tools };
 
