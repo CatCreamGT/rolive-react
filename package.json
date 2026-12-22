@@ -1,7 +1,7 @@
 {
   "name": "rolive-app",
   "productName": "RoLive",
-  "version": "0.2.6",
+  "version": "0.2.7",
   "description": "RoLive App: lobby dan game interaktif untuk TikTok Live",
   "main": "electron/main.js",
   "private": true,
@@ -70,8 +70,8 @@
     "publish": [
       {
         "provider": "github",
-        "owner": "CatCreams",
-        "repo": "Rolive-App",
+        "owner": "CatCreamGT",
+        "repo": "Rolive-Update",
         "releaseType": "release"
       }
     ]
