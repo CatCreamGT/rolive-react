@@ -6,51 +6,22 @@
 <title>Gerbang Kota</title>
 <link rel="stylesheet" href="/sdk/rolive-sdk.css">
 <link rel="stylesheet" href="game.css">
+<link rel="stylesheet" href="/sdk/hud.css">
 </head>
 <body>
 <div id="app">
   <canvas id="gl" aria-label="Adegan 3D gerbang kota dengan antrean penonton"></canvas>
   <div id="labels"></div>
 
-  <div class="hud top">
-    <h1>Gerbang Kota<small>Tulis alasanmu di chat. Penjaga yang memutuskan.</small></h1>
-    <div class="chips">
-      <span class="chip">Antrean<b id="sQueue">0</b></span>
-      <span class="chip ok">Masuk<b id="sIn">0</b></span>
-      <span class="chip bad">Ditolak<b id="sOut">0</b></span>
-      <span class="chip jail">Penjara<b id="sJail">0</b></span>
-      <span class="chip" id="chipTk">TikTok<b id="sTk">tes</b></span>
-      <span class="chip">Penjaga<b id="sAi">aturan</b></span>
-      <span class="chip streamer" id="chipSt" hidden><img id="stAv" alt="" referrerpolicy="no-referrer" hidden><span id="stName"></span></span>
-    </div>
-  </div>
-
-  <div class="hud strip" id="strip" aria-label="Antrean berikutnya"></div>
   <div class="hint" id="hint">Geser layar untuk memutar kamera</div>
 
-  <div class="hud log"><ul id="log" aria-live="polite"></ul></div>
-
-  <div class="hud dock" id="dock">
-    <div class="row">
-      <span class="lbl">Simulasi:</span>
-      <button class="btn" id="tWarga" type="button">+ Warga</button>
-      <button class="btn vip" id="tVip" type="button">Gift Rose</button>
-      <button class="btn permit" id="tPermit" type="button">Gift Doughnut</button>
-      <button class="btn meteor" id="tMeteor" type="button">Gift Lion</button>
-      <button class="btn" id="tVoice" type="button" aria-pressed="true">Suara: nyala</button>
-      <button class="btn" id="tAuto" type="button" aria-pressed="false">Auto-demo: mati</button>
-    </div>
-    <form class="row" id="form" autocomplete="off">
-      <input class="field" id="reason" maxlength="120" placeholder="Ketik alasan sebagai penonton tes, lalu Kirim">
-      <button class="btn" type="submit">Kirim</button>
-    </form>
-  </div>
 </div>
 <script src="/sdk/vendor/three.min.js"></script>
 <script src="/sdk/character.js"></script>
 <script src="/sdk/city.js"></script>
 <script src="/sdk/rolive-sdk.js"></script>
 <script src="/sdk/speech.js"></script>
+<script src="/sdk/hud.js"></script>
 <script src="game.js"></script>
 </body>
 </html>

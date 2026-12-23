@@ -1,6 +1,6 @@
 @media (max-width:860px){
   .stats{grid-template-columns:1fr}
-  .settings-grid{grid-template-columns:1fr}
+  
   .hero{flex-wrap:wrap}
   .field{width:100%;order:3}
   .connect{order:4;width:100%;justify-content:center}

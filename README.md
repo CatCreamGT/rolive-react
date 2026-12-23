@@ -80,12 +80,9 @@ rolive-interactive
 │           ├── router.js
 │           ├── sidebar.js
 │           └── theme.js
-├── scripts
-│   └── build-preview.js
 ├── sdk
 │   ├── RLogo.png
 │   ├── city.js
-│   ├── rolive-logo-small.png
 │   ├── rolive-logo.png
 │   ├── rolive-sdk.css
 │   ├── rolive-sdk.js
@@ -96,7 +93,6 @@ rolive-interactive
 │   ├── core.test.js
 │   └── dashboard-preview.html
 └── utils
-    ├── debug.js
     ├── gift.js
     └── profile.js
 ```

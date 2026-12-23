@@ -255,13 +255,11 @@
     var i = all.indexOf(c); if (i >= 0) all.splice(i, 1);
     i = queue.indexOf(c); if (i >= 0) queue.splice(i, 1);
   }
-  function renderStrip() {} /* daftar antrean tidak ditampilkan di HUD baru */
   function layout() {
     queue.forEach(function (c, i) {
       if (c.state === 'queue') c.path = [slotPos(i)];
       c.group.visible = i < MAXV;
     });
-    renderStrip();
   }
   function leave(c, run) {
     c.state = 'leaving';
@@ -788,6 +786,7 @@
   }
 
   function layoutHud() { hud.log().style.top = (hud.top().getBoundingClientRect().bottom + 6) + 'px'; }
+  if (window.ResizeObserver) new ResizeObserver(layoutHud).observe(hud.top());
   function resize() {
     var w = app.clientWidth, h = app.clientHeight, a = w / h, portrait = a < 1;
     renderer.setSize(w, h, false);

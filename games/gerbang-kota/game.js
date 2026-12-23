@@ -8,6 +8,26 @@
   var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   if (RL.overlay) $('#app').classList.add('overlay');
+  var hud = RoLiveHUD.create({
+    chips: [
+      { id: 'antrean', label: 'Antrean', icon: 'user', value: 0 },
+      { id: 'masuk', label: 'Masuk', icon: 'star', value: 0, tone: 'ok' },
+      { id: 'ditolak', label: 'Ditolak', icon: 'x', value: 0, tone: 'bad' },
+      { id: 'penjara', label: 'Penjara', icon: 'mask', value: 0, tone: 'jail' },
+      { id: 'tiktok', label: 'TikTok', icon: 'note', value: 'tes' },
+      { id: 'ai', label: 'Penjaga', icon: 'user', value: 'aturan' },
+    ],
+    buttons: [
+      { id: 'warga', label: '+ Warga', icon: 'user', onClick: function () { simChat(pick(REASONS)); } },
+      { id: 'rose', label: 'Gift Rose', icon: 'gift', color: 'red', onClick: function () { simGift('Rose'); } },
+      { id: 'doughnut', label: 'Gift Doughnut', icon: 'gift', color: 'green', onClick: function () { simGift('Doughnut'); } },
+      { id: 'lion', label: 'Gift Lion', icon: 'gift', color: 'orange', onClick: function () { simGift('Lion'); } },
+      { id: 'suara', label: 'Suara', icon: 'sound', onClick: function () { RL.voice.set(!RL.voice.enabled); showVoice(); if (RL.voice.enabled) RL.voice.speak('Suara aktif.', { pitch: 1 }); } },
+      { id: 'auto', label: 'Auto-demo: mati', icon: 'loop', onClick: function () { setAuto(!autoT); } },
+    ],
+    placeholder: 'Ketik alasan sebagai penonton tes, lalu Kirim',
+    onSubmit: function (v) { simChat(v.slice(0, 120), 'tamu' + (100 + (seq++ % 900))); }
+  });
 
   var COOLDOWN_MS = 15000;
   var MAX_QUEUE = 60;
@@ -254,19 +274,7 @@
       if (!vis) c.group.visible = false;
       c.tag.style.display = vis ? '' : 'none';
     });
-    $('#sQueue').textContent = queue.length;
-    renderStrip();
-  }
-  function renderStrip() {
-    var st = $('#strip'); if (!st) return;
-    st.textContent = '';
-    queue.slice(0, 8).forEach(function (c, i) {
-      var e = document.createElement('span'); e.className = 'qchip' + (i === 0 ? ' first' : '');
-      if (c.avatar) { var im = document.createElement('img'); im.alt = ''; im.referrerPolicy = 'no-referrer'; im.onerror = function () { im.remove(); }; im.src = c.avatar; e.appendChild(im); }
-      e.appendChild(document.createTextNode((i + 1) + '. @' + c.uid));
-      st.appendChild(e);
-    });
-    if (queue.length > 8) { var m = document.createElement('span'); m.className = 'qchip more'; m.textContent = '+' + (queue.length - 8); st.appendChild(m); }
+    hud.set('antrean', queue.length);
   }
 
   function findQueued(uid) { for (var i = 0; i < queue.length; i++) if (queue[i].uid === uid) return queue[i]; return null; }
@@ -373,14 +381,7 @@
   }
   function hide(b) { b.el.classList.remove('show'); }
 
-  function logAdd(kind, head, text) {
-    var li = document.createElement('li'); li.className = kind;
-    var t = document.createElement('span'); t.className = 'tagc'; t.textContent = head;
-    li.appendChild(t);
-    if (text) { var q = document.createElement('q'); q.textContent = text; li.appendChild(q); }
-    var ul = $('#log'); ul.insertBefore(li, ul.firstChild);
-    while (ul.children.length > 5) ul.removeChild(ul.lastChild);
-  }
+  function logAdd(kind, head, text) { hud.notify(kind, head, text); }
 
   /* ---------- helper ---------- */
   var tmp = new V(), tmp2 = new V();
@@ -529,7 +530,7 @@
 
       if (v === 'MASUK') {
         queue.shift(); layout();
-        stats.inn++; $('#sIn').textContent = stats.inn;
+        stats.inn++; hud.set('masuk', stats.inn, 'ok');
         doorGoal = 1; c.state = 'entering';
         mood(c, 'happy', 0, 'jump', 800);
         c.path = [new V(0.1, 0, 0.1), new V(GX, 0, 0), new V(GX - 2.4, 0, 0)];
@@ -541,11 +542,11 @@
         var guardT = 0;
         while (kick && !kick.hit && guardT < 40) { await sleep(30); guardT++; }
         queue.shift(); layout();
-        stats.out++; $('#sOut').textContent = stats.out;
+        stats.out++; hud.set('ditolak', stats.out, 'bad');
         logAdd('out', 'TOLAK ' + label(c), c.reason);
       } else {
         queue.shift(); c.state = 'wait'; c.path = []; layout();
-        stats.jail++; $('#sJail').textContent = stats.jail;
+        stats.jail++; hud.set('penjara', stats.jail, 'jail');
         logAdd('jail', 'PENJARA ' + label(c), c.reason);
         arrest(c, cop);
       }
@@ -689,17 +690,12 @@
   function showStatus(s) {
     var tk = (s && s.tiktok) || {};
     var st = tk.state || 'idle';
-    $('#sTk').textContent = st === 'live' ? 'live' : st === 'idle' ? 'tes' : st;
-    $('#chipTk').classList.toggle('live', st === 'live');
+    hud.gifts(tk.gifts);
+    hud.set('tiktok', st === 'live' ? 'live' : st === 'idle' ? 'tes' : st, st === 'live' ? 'live' : '');
     var prov = (s && s.ai && s.ai.provider) || 'lokal';
-    $('#sAi').textContent = prov === 'lokal' ? 'aturan' : prov;
-    var sr = tk.streamer, box = $('#chipSt');
-    box.hidden = !sr;
-    if (!box.hidden) {
-      $('#stName').textContent = (sr.nickname || sr.uniqueId) + ' @' + (sr.uniqueId || tk.username);
-      var im = $('#stAv');
-      if (sr.avatar) { im.src = sr.avatar; im.hidden = false; im.onerror = function () { im.hidden = true; }; } else im.hidden = true;
-    }
+    hud.set('ai', prov === 'lokal' ? 'aturan' : prov);
+    var sr = tk.streamer;
+    hud.streamer(sr ? { name: (sr.nickname || sr.uniqueId) + ' @' + (sr.uniqueId || tk.username), avatar: sr.avatar } : null);
   }
   RL.on('status', showStatus);
   showStatus(RL.status());
@@ -715,36 +711,19 @@
 
   var autoT = null;
   function setAuto(on) {
-    var b = $('#tAuto');
     clearInterval(autoT); autoT = null;
     if (on) autoT = setInterval(function () {
       var r = Math.random();
       if (r < 0.8) simChat(pick(REASONS)); else if (r < 0.9) simGift('Rose'); else if (r < 0.96) simGift('Doughnut'); else simGift('Lion');
     }, 3200);
-    b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    b.textContent = 'Auto-demo: ' + (on ? 'nyala' : 'mati');
+    hud.button('auto', { on: on, label: 'Auto-demo: ' + (on ? 'nyala' : 'mati') });
   }
-  $('#tWarga').onclick = function () { simChat(pick(REASONS)); };
-  $('#tVip').onclick = function () { simGift('Rose'); };
-  $('#tPermit').onclick = function () { simGift('Doughnut'); };
-  $('#tMeteor').onclick = function () { simGift('Lion'); };
-  $('#tAuto').onclick = function () { setAuto(!autoT); };
   function showVoice() {
-    var b = $('#tVoice'); if (!b) return;
     var on = RL.voice.enabled && RL.voice.available;
-    b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    b.textContent = 'Suara: ' + (!RL.voice.available ? 'tidak ada' : on ? 'nyala' : 'mati');
-    b.title = RL.voice.available && !RL.voice.hasIndonesian() ? 'Suara Indonesia belum terpasang di sistem, memakai suara bawaan' : '';
+    hud.button('suara', { on: on, label: 'Suara: ' + (!RL.voice.available ? 'tidak ada' : on ? 'nyala' : 'mati') });
   }
-  $('#tVoice').onclick = function () { RL.voice.set(!RL.voice.enabled); showVoice(); if (RL.voice.enabled) RL.voice.speak('Suara aktif.', { pitch: 1 }); };
-  showVoice();
-  RL.voice.mount($('#tVoice').parentNode);
+  showVoice(); RL.voice.mount(hud.dockRow());
   RL.voice.onError(function (m) { logAdd('fx', 'SUARA GAGAL', m); });
-  $('#form').onsubmit = function (e) {
-    e.preventDefault();
-    var i = $('#reason'), v = i.value.trim();
-    if (v) { simChat(v.slice(0, 120), 'tamu' + (100 + (seq++ % 900))); i.value = ''; }
-  };
 
   /* ---------- loop ---------- */
   function place(el, wp, yoff) {
@@ -879,11 +858,8 @@
     requestAnimationFrame(frame);
   }
 
-  function layoutHud() {
-    var top = $('.hud.top');
-    if (!top) return;
-    $('.hud.log').style.top = (top.getBoundingClientRect().bottom + 6) + 'px';
-  }
+  function layoutHud() { hud.log().style.top = (hud.top().getBoundingClientRect().bottom + 6) + 'px'; }
+  if (window.ResizeObserver) new ResizeObserver(layoutHud).observe(hud.top());
 
   function resize() {
     var w = app.clientWidth, h = app.clientHeight, a = w / h;

@@ -20,10 +20,8 @@
     "typecheck": "tsc -p ui"
   },
   "dependencies": {
-    "edge-tts-universal": "^1.4.0",
     "electron-updater": "^6.6.2",
     "msedge-tts": "^2.1.1",
-    "three": "0.128.0",
     "tiktok-live-connector": "^2.6.0",
     "ws": "^8.23.3"
   },

@@ -546,7 +546,7 @@
     if (params.get('watermark') === '0' || document.querySelector('.rl-watermark')) return;
     var img = document.createElement('img');
     img.className = 'rl-watermark'; img.alt = 'RoLive'; img.draggable = false;
-    img.src = window.__ROLIVE_LOGO__ || '/sdk/rolive-logo.png';
+    img.src = '/sdk/rolive-logo.png';
     document.body.appendChild(img);
   }
   if (document.body) watermark(); else document.addEventListener('DOMContentLoaded', watermark);
