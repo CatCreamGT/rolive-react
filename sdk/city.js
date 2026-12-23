@@ -120,7 +120,14 @@
     mesh(1.9, 0.5, 0.9, color, 0, 0.45, 0, g);
     mesh(1.0, 0.4, 0.8, 0x27384f, -0.1, 0.88, 0, g);
     mesh(0.9, 0.06, 0.7, shade(color, 0.8) ? 0x222222 : 0x222222, -0.1, 1.1, 0, g).material = lambert(color);
-    [[0.6, 0.42], [-0.6, 0.42], [0.6, -0.42], [-0.6, -0.42]].forEach(function (p) { mesh(0.36, 0.36, 0.14, 0x15171c, p[0], 0.22, p[1], g); });
+    var ban = new T.CylinderGeometry(0.22, 0.22, 0.14, 20);
+    var velg = new T.CylinderGeometry(0.1, 0.1, 0.16, 12);
+    [[0.6, 0.42], [-0.6, 0.42], [0.6, -0.42], [-0.6, -0.42]].forEach(function (p) {
+      [[ban, 0x15171c], [velg, 0xb8bec7]].forEach(function (d) {
+        var w = new T.Mesh(d[0], lambert(d[1]));
+        w.rotation.x = Math.PI / 2; w.position.set(p[0], 0.22, p[1]); w.castShadow = true; g.add(w);
+      });
+    });
     var hl = new T.MeshBasicMaterial({ color: 0xfff2b0 });
     [0.28, -0.28].forEach(function (z) { var l = new T.Mesh(new T.BoxGeometry(0.06, 0.12, 0.2), hl); l.position.set(0.96, 0.5, z); g.add(l); });
     var tl = new T.MeshBasicMaterial({ color: 0xff3b30 });

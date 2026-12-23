@@ -61,8 +61,8 @@
   road.rotation.x = -Math.PI / 2; road.position.set(0, 0.02, 7.0); road.receiveShadow = true; scene.add(road);
   for (var dx = -30; dx <= 30; dx += 3) box(1.2, 0.02, 0.12, 0xf4f0e6, dx, 0.04, 7.0, null, false);
 
-  [[-8.1, 7.5, 6.5, 7, 3], [8.0, 5.5, 6, 7, 8], [-4, 9, 12, 5, 11], [6, 7, 12, 5, 14], [-17, 8, 9, 7, 19], [17, 6.5, 9, 7, 23]].forEach(function (b, i) {
-    scene.add(C.building({ w: b[2], h: b[1], d: b[3], x: b[0], z: i < 2 ? -3.2 : i < 4 ? -10.5 : -3.2, seed: b[4] }));
+  [[-7.2, 7.5, 6.5, 7, 3], [7.0, 5.5, 6, 7, 8], [-4, 9, 12, 5, 11], [6, 7, 12, 5, 14], [-17, 8, 9, 7, 19], [17, 6.5, 9, 7, 23]].forEach(function (b, i) {
+    scene.add(C.building({ w: b[2], h: b[1], d: b[3], x: b[0], z: i === 2 ? -10.5 : i === 3 ? -11.4 : -3.2, seed: b[4] }));
   });
   [[-5.4, 4.3], [5.6, 4.3]].forEach(function (p) { var l = C.lamp(); l.position.set(p[0], 0, p[1]); scene.add(l); });
   [[-6.4, 3.7], [6.6, 3.9]].forEach(function (p) { var t = C.tree(1); t.position.set(p[0], 0, p[1]); scene.add(t); });
@@ -97,12 +97,30 @@
   var shutterK = 0.04, shutterTo = 0.04;
   function setShutter(k) { shutter.scale.y = Math.max(0.04, k) * 2.6; shutter.position.y = 2.75 - shutter.scale.y / 2; }
   setShutter(0.04);
-  var GASG = new T.CylinderGeometry(0.28, 0.28, 0.7, 8);
+  var GASG = new T.CylinderGeometry(0.28, 0.28, 0.7, 20);
   var gas = [[-3.7, -1.7], [-3.0, -1.7], [-3.35, -2.4]].map(function (p) {
     var m = new T.Mesh(GASG, mat(0x59b86b)); m.position.set(p[0], 0.55, p[1]); m.castShadow = true; shop.add(m);
     var cap = box(0.2, 0.12, 0.2, 0x333a44, 0, 0.4, 0, m); cap.scale.set(0.2 / 0.56, 0.12 / 0.7, 0.2 / 0.56);
     return m;
   });
+  /* renteng sachet */
+  for (var rs = 0; rs < 8; rs++) {
+    var rx = -3.7 + rs * 0.26, warna = GOODS_COL[rs % GOODS_COL.length];
+    box(0.02, 0.8, 0.02, 0x555555, rx, 2.4, 0.2, shop, false);
+    for (var j = 0; j < 4; j++) box(0.18, 0.15, 0.04, warna, rx, 2.68 - j * 0.19, 0.22, shop, false);
+  }
+  /* rak bensin eceran */
+  var BOTOL = new T.CylinderGeometry(0.1, 0.1, 0.36, 14);
+  [0.35, 0.9].forEach(function (y) {
+    box(1.3, 0.06, 0.36, 0x7a5a3a, 3.6, y, 0.95, shop);
+    for (var i = 0; i < 4; i++) {
+      var b = new T.Mesh(BOTOL, mat(0x3fbf6a)); b.position.set(3.15 + i * 0.3, y + 0.21, 0.95); b.castShadow = true; shop.add(b);
+      box(0.07, 0.08, 0.07, 0xd93a2e, 3.15 + i * 0.3, y + 0.43, 0.95, shop);
+    }
+  });
+  [2.98, 4.22].forEach(function (x) { box(0.07, 1.4, 0.36, 0x5a4028, x, 0.7, 0.95, shop); });
+  var bensin = C.planeSign('BENSIN ECERAN', 1.4, 0.3, '#ffffff', '#d93a2e'); bensin.position.set(3.6, 1.6, 0.96); shop.add(bensin);
+  shop.scale.setScalar(0.75);
   function updateShelves() {
     var n = Math.ceil(goods.length * Math.max(0, S.stock) / 100);
     goods.forEach(function (m, i) { if (!m.userData.fall && !m.userData.ret) m.visible = i < n; });
@@ -119,7 +137,12 @@
   box(1.4, 1.3, 1.6, 0x2a6bd1, 1.7, 1.25, 0, truck);
   box(0.12, 0.6, 1.3, 0x9bd0ff, 2.42, 1.5, 0, truck);
   box(5.2, 0.3, 1.6, 0x333a44, 0, 0.55, 0, truck);
-  [-1.8, 0, 1.9].forEach(function (x) { [0.85, -0.85].forEach(function (z) { box(0.8, 0.8, 0.22, 0x15171c, x, 0.4, z, truck); }); });
+  var RODA = new T.CylinderGeometry(0.4, 0.4, 0.22, 20);
+  [-1.8, 0, 1.9].forEach(function (x) {
+    [0.85, -0.85].forEach(function (z) {
+      var r = new T.Mesh(RODA, mat(0x15171c)); r.rotation.x = Math.PI / 2; r.position.set(x, 0.4, z); r.castShadow = true; truck.add(r);
+    });
+  });
   var tsign = C.planeSign('STOK BARANG', 3.0, 0.8, '#d93a2e', '#ffffff'); tsign.position.set(-0.8, 1.6, 0.86); truck.add(tsign);
   var tsign2 = C.planeSign('STOK BARANG', 3.0, 0.8, '#d93a2e', '#ffffff'); tsign2.position.set(-0.8, 1.6, -0.86); tsign2.rotation.y = Math.PI; truck.add(tsign2);
 
@@ -326,7 +349,7 @@
     sellerAnim = { kind: 'throw', from: performance.now(), until: performance.now() + 900 };
     if (!gm) { setTimeout(done, 600); return; }
     gm.visible = false;
-    var m = new T.Mesh(GASG, mat(0x59b86b)); m.castShadow = true; scene.add(m);
+    var m = new T.Mesh(GASG, mat(0x59b86b)); m.castShadow = true; m.scale.setScalar(0.75); scene.add(m);
     var a = new V(0.1, 1.9, -0.8), b = new V(c.group.position.x, 1.1, c.group.position.z), t = 0, T_ = 0.55;
     setTimeout(function () {
       fx.push(function (dt) {
@@ -530,6 +553,7 @@
       logAdd('free', 'SUNTIK MODAL', who + ' menambah modal ' + rp(CFG.suntik) + '.'); showHud(); return;
     }
     if (S.over) return;
+    if (a.id === 'bangkrut') { logAdd('out', 'TAGIHAN DADAKAN', who + ' membuat warung bangkrut.'); bankrupt(); return; }
     if (a.id === 'gempa') { startQuake(who); return; }
     if (a.id === 'stok') { callTruck(true, who); return; }
     if (a.id === 'kaya') { if (enqueue(a.user, a.name, 'Saya orang kaya, mau borong warung ini!', { force: true, front: true, forced: 'KAYA', avatar: a.ev && a.ev.avatar })) logAdd('free', 'ORANG KAYA', who + ' datang mau borong.'); return; }
@@ -554,7 +578,7 @@
   /* ---------- tombol tes dan pengaturan ---------- */
   var NAMES = ['budi', 'sari', 'rendi', 'dewi', 'agus', 'nina', 'tono', 'maya', 'eko', 'lina', 'joko', 'ratna'];
   var REASONS = ['Bang, rokok satu bungkus sama kopi sachet ya.', 'Beli indomie lima bungkus, mau masak tengah malam.', 'Gas elpiji habis, mau beli tabung bang.', 'Galon air dong bang, haus banget.', 'Mau beli telur sekilo buat sarapan.', 'Pulsa 20 ribu bang, kuota abis.', 'Ngutang dulu ya bang, dompet ketinggalan.', 'Kasih gratis dong bang, kan langganan.', 'Boleh nawar? Rokok seribu aja ya!', 'Saya mau ngerampok warung ini.', 'Es teh dingin dua bang, panas banget.', 'Sabun sama sampo satu ya bang.', 'Saya orang kaya, mau borong semua!'];
-  var GIFT = { Rose: 1, 'Finger Heart': 5, Doughnut: 30, 'Hand Hearts': 100, Lion: 29999 };
+  var GIFT = { Rose: 1, 'Finger Heart': 5, Doughnut: 30, 'Hand Hearts': 100, Lion: 29999, Galaxy: 1000 };
   function randUid() { return pick(NAMES) + (100 + (seq++ % 900)); }
   function simChat(msg, uid) { var u = uid || randUid(); RL.simulate({ type: 'chat', sender: u, senderUid: u, message: msg }); }
   function simGift(name) { var u = randUid(); RL.simulate({ type: 'gift', sender: u, senderUid: u, giftName: name, count: 1, diamonds: GIFT[name], isFinal: true }); }
@@ -573,6 +597,7 @@
   $('#tGempa').onclick = function () { simGift('Doughnut'); };
   $('#tMaling').onclick = function () { simGift('Hand Hearts'); };
   $('#tModal').onclick = function () { simGift('Lion'); };
+  $('#tBangkrut').onclick = function () { simGift('Galaxy'); };
   $('#tAuto').onclick = function () { setAuto(!autoT); };
   function showVoice() {
     var b = $('#tVoice'), on = RL.voice.enabled && RL.voice.available;
@@ -709,7 +734,9 @@
       var u = cr.userData; cr.position.x += u.dir * u.v * dt;
       if (cr.position.x > 34) cr.position.x = -34; else if (cr.position.x < -34) cr.position.x = 34;
     });
-    fx = fx.filter(function (fn) { return !fn(dt); });
+    var run = fx; fx = [];
+    var sisa = run.filter(function (fn) { return !fn(dt); });
+    fx = sisa.concat(fx);
 
     shake = Math.max(0, shake - dt * 1.5);
     if (!dragging && now - lastDrag > 2500) { var rel = 1 - Math.min(1, dt * 2); dragYaw *= rel; dragPitch *= rel; }

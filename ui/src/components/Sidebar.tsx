@@ -54,7 +54,6 @@ export function Sidebar({ page, go, onCollapse, version, run, update }: SidebarP
         <div className="group-label">{t('Alat')}</div>
         {group('games', 'Game', 'pad', LOCKED.map(([label, icon]) => item(label, icon, label, <svg className="i lock"><use href="#lock" /></svg>)))}
         {item('Aksi & Event', 'zap')}
-        {item('Gift dan aksi', 'card')}
         {item('Suara & Tes', 'live')}
         <div id="navAlert">{item('Alert', 'bell', 'Alert', unread ? <span className="badge">{unread > 99 ? '99+' : unread}</span> : null)}</div>
       </nav>

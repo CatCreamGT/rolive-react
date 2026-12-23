@@ -1,7 +1,7 @@
 /* Location: ui/src/core/i18n.ts */
 export type Lang = 'id' | 'en';
 const EN: Record<string, string> = {
-  'Apa yang baru': "What's new", Alat: 'Tools', 'Aksi & Event': 'Actions & Events', 'Gift dan aksi': 'Gifts & actions',
+  'Apa yang baru': "What's new", Alat: 'Tools', 'Aksi & Event': 'Actions & Events',
   'Suara & Tes': 'Voice & Test', Preferensi: 'Preferences', Paketku: 'My plan', Perangkat: 'Devices',
   'Undang dan dapat hadiah': 'Invite and get rewards', Berlangganan: 'Subscribe', Masuk: 'Sign in',
   'Panel kontrol untuk live kamu': 'Control panel for your live', 'Pesan tanpa batas': 'Unlimited messages',

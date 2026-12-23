@@ -1,3 +1,3 @@
-- Added splash intro app.
-- Fixed Connection tiktok live.
-- Fixed Language eng.
+- New Game Wrung Madura.
+- Add Options game.
+- fixed model cars.

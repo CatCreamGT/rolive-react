@@ -7,7 +7,6 @@ import { Sidebar } from './components/Sidebar';
 import { useFavorites } from './features/dashboard/useFavorites';
 import { Dashboard, Feed } from './features/dashboard/Dashboard';
 import { Games } from './features/games/Games';
-import { Mapping } from './features/mapping/Mapping';
 import { Settings } from './features/settings/Settings';
 import { Tools } from './features/tools/Tools';
 import { Account, AuthGate } from './features/auth/AuthGate';
@@ -26,7 +25,7 @@ import './styles/pages.css';
 import './styles/responsive.css';
 import './styles/extra.css';
 
-const PAGES: Record<string, ComponentType<any>> = { Dashboard, Game: Games, 'Aksi & Event': Feed, 'Gift dan aksi': Mapping, Preferensi: Settings, 'Suara & Tes': Tools, Alert: Alerts };
+const PAGES: Record<string, ComponentType<any>> = { Dashboard, Game: Games, 'Aksi & Event': Feed, Preferensi: Settings, 'Suara & Tes': Tools, Alert: Alerts };
 
 function App() {
   const core = useCore();

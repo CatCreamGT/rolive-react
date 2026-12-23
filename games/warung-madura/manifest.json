@@ -6,26 +6,119 @@
   "type": "web",
   "entry": "index.html",
   "aspect": "9:16",
-  "tags": ["chat", "AI", "3D", "lowpoly", "bangkrut"],
-  "events": ["chat", "follow", "gift"],
+  "tags": [
+    "chat",
+    "AI",
+    "3D",
+    "lowpoly",
+    "bangkrut"
+  ],
+  "events": [
+    "chat",
+    "follow",
+    "gift"
+  ],
   "capabilities": {
     "ai": true,
     "tts": true,
-    "voicePresets": ["seller"]
+    "voicePresets": [
+      "seller"
+    ]
   },
   "settings": [
-    { "id": "modal", "label": "Modal awal (Rp)", "type": "number", "default": 1000000, "min": 50000, "max": 1000000000, "step": 50000 },
-    { "id": "biaya", "label": "Biaya operasional per menit (Rp)", "type": "number", "default": 60000, "min": 0, "max": 5000000, "step": 5000, "hint": "Kas berkurang terus. Makin besar, makin cepat bangkrut." },
-    { "id": "suntik", "label": "Suntikan gift modal (Rp)", "type": "number", "default": 500000, "min": 0, "max": 100000000, "step": 50000 },
-    { "id": "cooldown", "label": "Jeda pembeli yang sama (detik)", "type": "number", "default": 15, "min": 0, "max": 300, "step": 1 },
-    { "id": "autoRestart", "label": "Mulai ulang otomatis setelah bangkrut", "type": "boolean", "default": true }
+    {
+      "id": "modal",
+      "label": "Modal awal (Rp)",
+      "type": "number",
+      "default": 1000000,
+      "min": 50000,
+      "max": 1000000000,
+      "step": 50000
+    },
+    {
+      "id": "biaya",
+      "label": "Biaya operasional per menit (Rp)",
+      "type": "number",
+      "default": 60000,
+      "min": 0,
+      "max": 5000000,
+      "step": 5000,
+      "hint": "Kas berkurang terus. Makin besar, makin cepat bangkrut."
+    },
+    {
+      "id": "suntik",
+      "label": "Suntikan gift modal (Rp)",
+      "type": "number",
+      "default": 500000,
+      "min": 0,
+      "max": 100000000,
+      "step": 50000
+    },
+    {
+      "id": "cooldown",
+      "label": "Jeda pembeli yang sama (detik)",
+      "type": "number",
+      "default": 15,
+      "min": 0,
+      "max": 300,
+      "step": 1
+    },
+    {
+      "id": "autoRestart",
+      "label": "Mulai ulang otomatis setelah bangkrut",
+      "type": "boolean",
+      "default": true
+    }
   ],
   "actions": [
-    { "id": "kaya", "label": "Orang kaya datang dan borong", "default": { "gift": "Rose", "minDiamonds": 1 } },
-    { "id": "stok", "label": "Mobil stok datang gratis", "default": { "gift": "Finger Heart", "minDiamonds": 5 } },
-    { "id": "gempa", "label": "Gempa, barang jatuh lalu normal", "default": { "gift": "Doughnut", "minDiamonds": 30 } },
-    { "id": "maling", "label": "Maling datang dan ditendang", "default": { "gift": "Hand Hearts", "minDiamonds": 100 } },
-    { "id": "modal", "label": "Suntik modal / hidupkan lagi", "default": { "gift": "Lion", "minDiamonds": 500 } }
+    {
+      "id": "kaya",
+      "label": "Orang kaya datang dan borong",
+      "default": {
+        "gift": "Rose",
+        "minDiamonds": 1
+      }
+    },
+    {
+      "id": "stok",
+      "label": "Mobil stok datang gratis",
+      "default": {
+        "gift": "Finger Heart",
+        "minDiamonds": 5
+      }
+    },
+    {
+      "id": "gempa",
+      "label": "Gempa, barang jatuh lalu normal",
+      "default": {
+        "gift": "Doughnut",
+        "minDiamonds": 30
+      }
+    },
+    {
+      "id": "maling",
+      "label": "Maling datang dan ditendang",
+      "default": {
+        "gift": "Hand Hearts",
+        "minDiamonds": 100
+      }
+    },
+    {
+      "id": "modal",
+      "label": "Suntik modal / hidupkan lagi",
+      "default": {
+        "gift": "Lion",
+        "minDiamonds": 500
+      }
+    },
+    {
+      "id": "bangkrut",
+      "label": "Tagihan dadakan: warung langsung bangkrut",
+      "default": {
+        "gift": "Galaxy",
+        "minDiamonds": 0
+      }
+    }
   ],
   "thumb": "thumb.png"
 }
