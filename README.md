@@ -1,6 +1,6 @@
 # RoLive App
 
-Aplikasi desktop untuk game interaktif TikTok Live: lobby berisi daftar game, koneksi TikTok, pengaturan gift, dan AI. Dikemas jadi `RoLive.exe` dengan Electron.
+Aplikasi desktop untuk game interaktif TikTok Live: lobby berisi daftar game, koneksi TikTok, pengaturan gift, AI, langganan, dan berita game. Dikemas jadi `RoLive.exe` dengan Electron.
 
 Aturan utama: **game tidak tahu soal TikTok, dan app tidak tahu isi game.** Keduanya hanya bicara lewat event seragam dan `manifest.json`.
 
@@ -22,7 +22,9 @@ rolive-react
 │   ├── gamesettings.js     # validasi pengaturan per game
 │   ├── games.js            # scan folder game dan baca manifest
 │   ├── index.js            # createCore(): merangkai semua modul
+│   ├── license.js          # sesi Supabase, status langganan, voucher
 │   ├── mapping.js          # gift -> aksi
+│   ├── plans.json          # game gratis, harga, kontak pembayaran
 │   ├── server.js           # HTTP + WebSocket, CSP, cek Origin/Host/sesi
 │   ├── settings.js         # pengaturan, API key terenkripsi
 │   ├── standalone.js       # menjalankan core tanpa Electron
@@ -40,7 +42,7 @@ rolive-react
 │       ├── main.tsx
 │       ├── core            # i18n, config, tipe, useCore
 │       ├── components      # Sidebar, Toasts, Icon
-│       ├── features        # auth, dashboard, games, alerts, tools, settings
+│       ├── features        # auth, dashboard, games, news, subscription, alerts, tools, settings
 │       ├── styles
 │       └── assets
 ├── hud                     # sumber HUD game (React), di-build ke sdk/
@@ -61,6 +63,9 @@ rolive-react
 │   ├── gerbang-kota
 │   ├── penjual-pentol
 │   └── warung-madura       # masing-masing: index.html, game.js, game.css, manifest.json, thumb.png
+├── supabase
+│   ├── subscription.sql    # tabel langganan dan voucher
+│   └── news.sql            # tabel berita game
 ├── test
 │   └── core.test.js
 └── utils
@@ -91,6 +96,109 @@ Catatan:
 - Setelah mengubah `hud/src`, jalankan `npm run build:hud` dan commit `sdk/hud.js` serta `sdk/hud.css`, karena game memuat berkas hasil build itu.
 
 Di lobby: isi username TikTok lalu **Hubungkan**, pilih game lalu **Mulai**. Untuk live, **Salin URL OBS** dan tempel sebagai Browser Source di OBS atau TikTok LIVE Studio (URL berakhiran `?overlay=1` menyembunyikan tombol uji).
+
+## Setup Supabase
+
+Cukup sekali per project Supabase. Buka dashboard, pilih project, **SQL Editor**, **New query**, lalu jalankan isi file berikut satu per satu:
+
+1. `supabase/subscription.sql`
+2. `supabase/news.sql`
+
+Hasil yang benar: `Success. No rows returned`. Jangan pernah menaruh `service_role` key di repo.
+
+## Langganan
+
+Pembayaran masih manual, aktivasi memakai kode voucher.
+
+| Paket | Masa aktif | IDR | USD |
+|---|---|---|---|
+| Bulanan | 30 hari | Rp50.000 | US$4 |
+| Tahunan | 365 hari | Rp450.000 | US$30 |
+
+Game gratis, harga, dan kontak diatur di `core/plans.json`. Isi nomor WhatsApp, email, dan link Discord asli sebelum rilis. Harga coret dan label "Hemat 25%" ada di `ui/src/features/subscription/Subscription.tsx`, jadi ubah juga kalau harga berubah.
+
+### Memberi akses ke pembeli
+
+1. Pastikan uang sudah masuk, jangan hanya percaya screenshot.
+2. Buat kode di SQL Editor, pilih sesuai paket:
+   ```sql
+   select public.create_voucher('monthly');
+   select public.create_voucher('yearly');
+   ```
+3. Kirim kode ke pembeli. Dia login, klik **Berlangganan**, **Punya kode voucher?**, lalu **Aktifkan**.
+
+Satu kode hanya bisa dipakai sekali. Sisa masa aktif ditambahkan ke paket baru.
+
+Lihat pemakaian kode:
+
+```sql
+select v.code, v.plan, v.used_at, u.email
+from public.vouchers v
+left join auth.users u on u.id = v.used_by
+order by v.created_at desc;
+```
+
+Beri akses tanpa voucher (akun harus sudah pernah login):
+
+```sql
+insert into public.subscriptions (user_id, plan, expires_at)
+select id, 'yearly', '2099-12-31' from auth.users where email = 'emailkamu@domain.com'
+on conflict (user_id) do update set plan = excluded.plan, expires_at = excluded.expires_at;
+```
+
+Cabut akses:
+
+```sql
+delete from public.subscriptions
+where user_id = (select id from auth.users where email = 'email@domain.com');
+```
+
+Status langganan dicek ulang saat app dibuka dan tiap 10 menit. Tanpa koneksi ke Supabase saat app dibuka, game berbayar tetap terkunci.
+
+## Berita game
+
+Berita tampil di **Apa yang baru > Game** (50 terbaru). Disimpan di Supabase, jadi tidak perlu rilis versi baru.
+
+### Menambah berita
+
+Lewat **Table Editor**, `game_news`, **Insert row**, atau lewat SQL Editor:
+
+```sql
+insert into public.game_news (title, body, title_en, body_en, game_id, image_url)
+values (
+  'Warung Madura: update baru',
+  'Sekarang pembeli bisa antre lebih banyak.',
+  'Warung Madura: new update',
+  'More buyers can now queue.',
+  'warung-madura',
+  null
+);
+```
+
+| Kolom | Isi |
+|---|---|
+| `title`, `body` | Judul dan isi bahasa Indonesia (`title` wajib) |
+| `title_en`, `body_en` | Versi Inggris. Kalau kosong, dipakai versi Indonesia |
+| `game_id` | `id` di `manifest.json`, memunculkan tombol **Lihat game**. Kosongkan untuk berita umum |
+| `image_url` | Link `https` gambar. Kosongkan kalau tanpa gambar |
+| `published_at` | Bawaan: sekarang. Isi tanggal mendatang untuk menjadwalkan |
+
+Untuk gambar: **Storage**, buat bucket publik (misalnya `news`), upload, lalu salin **public URL** ke `image_url`.
+
+Jadwalkan, ubah, dan hapus:
+
+```sql
+insert into public.game_news (title, body, published_at)
+values ('Segera hadir', 'Game baru minggu depan.', '2027-01-01 09:00:00+07');
+
+select id, title, published_at from public.game_news order by published_at desc;
+
+update public.game_news set body = 'Isi yang benar.' where id = 1;
+
+delete from public.game_news where id = 1;
+```
+
+Kalau muncul **Berita gagal dimuat**, jalankan ulang `supabase/news.sql` (aman diulang) dan cek koneksi internet.
 
 ## Update dan rilis
 
@@ -152,6 +260,8 @@ Aturan versi: nomor harus lebih tinggi dari yang terpasang di pengguna dan tidak
 Pengguna yang masih memakai build sebelum fitur update ada harus memasang installer baru secara manual sekali.
 
 ## Menambah game
+
+Game baru otomatis berbayar. Untuk menggratiskannya, tambahkan `id` game ke `freeGames` di `core/plans.json`. Game tampil di **Game > Arcade**.
 
 Buat folder `games/nama-game/` (atau di folder `games` dalam data pengguna, tanpa mengubah app) berisi `manifest.json`:
 
@@ -239,6 +349,7 @@ Gift diubah jadi aksi oleh core: cocok jika nama gift sama atau nilai diamond me
 - Berkas game disajikan dengan pengecekan path (tidak bisa keluar dari folder game) dan CSP `script-src 'self'`.
 - API key (AI dan Eulerstream) hanya ada di core dan disimpan terenkripsi. Game meminta AI lewat app, dan API tidak pernah mengembalikan key.
 - Semua event dibersihkan sebelum sampai ke game. Prompt AI memperlakukan chat sebagai data, bukan perintah.
+- Game berbayar dikunci di `core` (server menjawab 403), bukan hanya di UI. Karena app berjalan di PC pengguna dan file game ikut di installer, kunci ini masih bisa dibobol orang yang mengubah file app.
 - Login memakai Supabase. `core/auth.json` hanya berisi URL dan **anon key**, yang memang publik. Keamanan datanya bergantung pada Row Level Security di sisi Supabase. Jangan pernah menaruh `service_role` key di repo ini.
 - Game pihak ketiga berjalan di origin yang sama dengan lobby. Pasang hanya game yang kamu percaya.
 - Update: installer diunduh dari repo publik dan diverifikasi lewat hash SHA-512 di `latest.yml`. Siapa pun yang memegang token rilis bisa menerbitkan update ke semua pengguna, jadi batasi token ke satu repo, beri masa berlaku, aktifkan 2FA, dan jangan commit token.
@@ -257,4 +368,5 @@ Hal ini perlu dicoba manual di komputer dengan layar dan akun TikTok:
 2. Koneksi ke siaran TikTok Live yang sungguhan. Pemetaan data sudah dites dengan data tiruan, tapi nama field asli bisa berbeda antar versi library.
 3. Pemutaran suara dan TTS di dalam jendela Electron.
 4. Alur login Supabase (kode OTP lewat email).
-5. Alur update otomatis dari versi lama ke versi baru dan pemasangan lewat tombol **Pasang** (perlu app terpasang dan rilis sungguhan di GitHub).
+5. Voucher, status langganan, dan berita game dengan Supabase asli.
+6. Alur update otomatis dari versi lama ke versi baru dan pemasangan lewat tombol **Pasang** (perlu app terpasang dan rilis sungguhan di GitHub).

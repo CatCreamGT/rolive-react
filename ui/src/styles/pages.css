@@ -25,3 +25,12 @@
 @media (max-width:860px){
   .app #navAlert .badge{display:block;position:absolute;top:7px;right:16px;width:9px;height:9px;min-width:0;padding:0;font-size:0;line-height:0}
 }
+
+.game-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.game-grid .gcard{display:flex;flex-direction:column;width:auto}
+.game-grid .thumb{aspect-ratio:4/3}
+.game-grid .gbody{flex:1;gap:8px}
+.game-grid .gbody>:last-child{margin-top:auto}
+@media (max-width:980px){.game-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.game-grid{grid-template-columns:1fr}}
+.head.ruled{padding-bottom:20px;margin-bottom:20px;border-bottom:1px solid var(--line)}

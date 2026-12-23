@@ -101,7 +101,8 @@ function createServer(ctx) {
         return json(res, 200, {
           version: ctx.version,
           update: ctx.updater ? ctx.updater.state() : { status: 'unsupported' },
-          games: [...ctx.games().values()].map((g) => g.manifest),
+          games: [...ctx.games().values()].map((g) => ({ ...g.manifest, locked: !ctx.license.allows(g.manifest.id) })),
+          license: ctx.license.view(),
           settings: ctx.settings.publicView(),
           status: ctx.status(),
           voiceCatalog: catalog(),
@@ -121,6 +122,9 @@ function createServer(ctx) {
         }
         return json(res, 200, view);
       }
+      if (pathname === '/api/license/session') { await ctx.license.setSession(body.refreshToken); return json(res, 200, ctx.license.view()); }
+      if (pathname === '/api/license/redeem') return json(res, 200, await ctx.license.redeem(body.code));
+      if (pathname === '/api/license/logout') { await ctx.license.logout(); return json(res, 200, ctx.license.view()); }
       if (pathname === '/api/tiktok/connect') {
         const name = String(body.username || ctx.settings.get().tiktok.username || '').replace(/^@/, '').trim();
         if (!name) throw new Error('Isi username TikTok dulu');
@@ -172,6 +176,7 @@ function createServer(ctx) {
     if (m && GAME_ID.test(m[1])) {
       const g = ctx.games().get(m[1]);
       if (!g) return send(res, 404, 'Not found');
+      if (!ctx.license.allows(m[1]) && m[2] !== g.manifest.thumb) return send(res, 403, 'Game ini perlu berlangganan');
       return serveFile(req, res, g.dir, m[2] || g.manifest.entry);
     }
     return send(res, 404, 'Not found');

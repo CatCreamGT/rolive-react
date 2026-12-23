@@ -4,7 +4,7 @@ import { t } from '../../core/i18n';
 import { toast } from '../../components/Toasts';
 import { Icon } from '../../components/Icon';
 import type { AppData, Game, GameSetting, GameValues, Mappings, Row, Save } from '../../core/types';
-import { gameUrl } from './GameCard';
+import { gameUrl, subscribe } from './GameCard';
 import '../../styles/gamedetail.css';
 
 interface Props { game: Game; data: AppData; favorite: boolean; toggle: (id: string) => void; save: Save; back: () => void }
@@ -98,11 +98,15 @@ export function GameDetail({ game: g, data, favorite, toggle, save, back }: Prop
           <p className="gd-sub">{t('Versi')} {g.version}{g.aspect ? ` · ${t('Layar')} ${g.aspect}` : ''}</p>
           {!!g.tags?.length && <div className="gd-tags">{g.tags.map((x) => <span key={x}>{x}</span>)}</div>}
           <p className="gd-desc">{g.description}</p>
-          <div className="gd-actions">
-            <button className="btn primary" disabled={!url} onClick={() => window.open(url, '_blank')}>{t('Mulai game')}</button>
-            {overlay && <button className="btn" onClick={() => window.open(`${url}?overlay=1`, '_blank')}>{t('Buka overlay TikTok')}</button>}
-            {overlay && <button className="btn" onClick={copy}><Icon id="link" />{t('Salin link OBS')}</button>}
-          </div>
+          {g.locked ? (
+            <div className="gd-actions"><button className="btn primary" onClick={subscribe}><Icon id="lock" />{t('Berlangganan untuk main')}</button></div>
+          ) : (
+            <div className="gd-actions">
+              <button className="btn primary" disabled={!url} onClick={() => window.open(url, '_blank')}>{t('Mulai game')}</button>
+              {overlay && <button className="btn" onClick={() => window.open(`${url}?overlay=1`, '_blank')}>{t('Buka overlay TikTok')}</button>}
+              {overlay && <button className="btn" onClick={copy}><Icon id="link" />{t('Salin link OBS')}</button>}
+            </div>
+          )}
         </div>
       </section>
       {!!g.settings?.length && <SettingsCard key={`${g.id}:${JSON.stringify(data.settings.gameSettings?.[g.id] ?? {})}`} game={g} saved={data.settings.gameSettings?.[g.id]} save={save} />}

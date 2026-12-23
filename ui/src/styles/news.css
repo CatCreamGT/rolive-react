@@ -1,0 +1,8 @@
+/* Location: ui/src/styles/news.css */
+.news{display:flex;flex-direction:column;gap:24px}
+.news section{display:flex;flex-direction:column;gap:8px}
+.news-day{font-size:12px;color:var(--muted)}
+.news-item{display:flex;gap:16px;align-items:flex-start}
+.news-item img{width:144px;height:108px;flex:none;object-fit:cover;border-radius:10px}
+.news-item p{margin-top:8px;color:var(--muted)}
+.news-item .btn{margin-top:10px}

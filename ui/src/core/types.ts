@@ -7,7 +7,7 @@ export interface GameSetting {
 export type GameValues = Record<string, number | boolean | string>;
 export interface Game {
   id: string; name: string; description: string; version: string; type: 'web' | 'roblox';
-  capabilities?: { voicePresets?: string[] }; url?: string; entry?: string; thumb?: string; aspect?: string; tags?: string[]; actions: GameAction[]; settings?: GameSetting[];
+  capabilities?: { voicePresets?: string[] }; url?: string; entry?: string; thumb?: string; aspect?: string; tags?: string[]; actions: GameAction[]; settings?: GameSetting[]; locked?: boolean;
 }
 export interface Row { gift: string; minDiamonds: number; enabled: boolean }
 export type Mappings = Record<string, Record<string, Row>>;
@@ -29,7 +29,8 @@ export interface UpdateState {
   status: 'unsupported' | 'idle' | 'checking' | 'downloading' | 'ready' | 'latest' | 'error';
   version: string; percent: number; notes: string; error: string;
 }
-export interface AppData { version: string; games: Game[]; settings: AppSettings; update: UpdateState; voiceCatalog: VoiceCatalog }
+export interface License { signedIn: boolean; email: string; active: boolean; plan: '' | 'monthly' | 'yearly'; expiresAt: number }
+export interface AppData { license: License; version: string; games: Game[]; settings: AppSettings; update: UpdateState; voiceCatalog: VoiceCatalog }
 export interface Status { tiktok?: { state?: string; detail?: string; username?: string; viewers?: number } }
 export type LiveEvent = { sender: string } & (
   | { type: 'chat'; message: string }
@@ -41,6 +42,7 @@ export type FeedItem = LiveEvent & { key: number };
 export type ServerMessage =
   | { t: 'status'; status: Status }
   | { t: 'event'; ev: LiveEvent }
-  | { t: 'update'; update: Partial<UpdateState> };
+  | { t: 'update'; update: Partial<UpdateState> }
+  | { t: 'license' };
 export type Run = (task: () => Promise<unknown>) => Promise<unknown>;
 export type Save = (patch: SettingsPatch) => Promise<unknown>;

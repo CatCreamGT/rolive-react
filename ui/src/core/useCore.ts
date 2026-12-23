@@ -55,6 +55,7 @@ export function useCore() {
         let m: ServerMessage;
         try { m = JSON.parse(String(raw)); } catch { return; }
         if (m.t === 'status') { announce(m.status.tiktok); setStatus(m.status); }
+        if (m.t === 'license') run(async () => setData(await api<AppData>('GET', '/api/state')));
         if (m.t === 'update') {
           const patch = m.update;
           setData((d) => d && { ...d, update: { ...d.update, ...patch } });

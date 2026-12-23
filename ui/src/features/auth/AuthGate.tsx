@@ -1,6 +1,8 @@
-import { createContext, useContext, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import { Icon } from '../../components/Icon';
 import { t } from '../../core/i18n';
+import { api } from '../../core/useCore';
+import type { AppData } from '../../core/types';
 import auth from '../../../../core/auth.json';
 
 const STORE = 'rolive.auth';
@@ -66,6 +68,24 @@ export function AuthGate({ children }: { children: ReactNode }) {
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState('');
 
+    useEffect(() => {
+        const sync = async () => {
+            let saved: { email?: string; refresh?: string };
+            try { saved = JSON.parse(localStorage.getItem(STORE) || '{}'); } catch { return; }
+            if (!saved.email) return;
+            if (saved.refresh) {
+                localStorage.setItem(STORE, JSON.stringify({ email: saved.email }));
+                await api('POST', '/api/license/session', { refreshToken: saved.refresh }).catch(() => { });
+            }
+            const { license } = await api<AppData>('GET', '/api/state');
+            if (!license.signedIn) {
+                localStorage.removeItem(STORE);
+                setUser('');
+            }
+        };
+        sync().catch(() => { });
+    }, []);
+
     const run = async (task: () => Promise<void>) => {
         setBusy(true);
         setError('');
@@ -84,7 +104,8 @@ export function AuthGate({ children }: { children: ReactNode }) {
 
     const verify = () => run(async () => {
         const data = await call('verify', { type: 'email', email: email.trim(), token: code });
-        localStorage.setItem(STORE, JSON.stringify({ email: data.user.email, refresh: data.refresh_token }));
+        await api('POST', '/api/license/session', { refreshToken: data.refresh_token });
+        localStorage.setItem(STORE, JSON.stringify({ email: data.user.email }));
         setUser(data.user.email);
         setOpen(false);
     });
@@ -101,6 +122,7 @@ export function AuthGate({ children }: { children: ReactNode }) {
 
     const logout = () => {
         localStorage.removeItem(STORE);
+        api('POST', '/api/license/logout', {}).catch(() => { });
         setUser('');
         setEmail('');
         reset();

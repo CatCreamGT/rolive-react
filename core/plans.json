@@ -1,0 +1,12 @@
+{
+  "freeGames": ["gerbang-kota"],
+  "prices": {
+    "monthly": { "idr": "Rp50.000", "usd": "US$4" },
+    "yearly": { "idr": "Rp450.000", "usd": "US$30" }
+  },
+  "contacts": {
+    "whatsapp": "6288225487160",
+    "email": "mcstudio.apps@gmail.com",
+    "discord": "https://discord.gg/XXXXXXX"
+  }
+}

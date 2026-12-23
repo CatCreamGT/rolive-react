@@ -36,7 +36,7 @@ function lock(win) {
     if (url.startsWith(origin + '/games/')) {
       return { action: 'allow', overrideBrowserWindowOptions: { width: 540, height: 960, autoHideMenuBar: true, title: 'RoLive', icon: ICON, backgroundColor: '#10131c', webPreferences: PREFS } };
     }
-    if (/^https:\/\//.test(url)) shell.openExternal(url);
+    if (/^(https:\/\/|mailto:)/.test(url)) shell.openExternal(url);
     return { action: 'deny' };
   });
   win.webContents.on('will-navigate', (e, url) => { if (!url.startsWith(origin)) e.preventDefault(); });

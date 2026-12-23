@@ -10,6 +10,7 @@ const { AI } = require('./ai');
 const { TTS } = require('./tts');
 const { TikTokSource } = require('./tiktok');
 const { createServer } = require('./server');
+const { License } = require('./license');
 const { resolveRoles } = require('./voices');
 
 function createCore(opts) {
@@ -23,6 +24,7 @@ function createCore(opts) {
   const settings = new Settings(path.join(dataDir, 'settings.json'), opts.crypto);
   const ai = new AI(settings);
   const tts = new TTS();
+  const license = new License(path.join(dataDir, 'session'), opts.crypto, () => srv && srv.broadcast(() => ({ t: 'license' })));
   const tiktok = new TikTokSource(settings);
   let games = scan(gameDirs);
   let srv = null;
@@ -57,8 +59,9 @@ function createCore(opts) {
 
   async function start(port) {
     await settings.init();
+    await license.init();
     srv = createServer({
-      appRoot, settings, tiktok, ai, tts, simulate, status, version, updater,
+      appRoot, settings, license, tiktok, ai, tts, simulate, status, version, updater,
       games: () => games,
     });
     const url = await srv.listen(port || 17870);
@@ -66,6 +69,7 @@ function createCore(opts) {
   }
 
   async function stop() {
+    license.stop();
     await tiktok.disconnect();
     if (srv) await srv.close();
     srv = null;
