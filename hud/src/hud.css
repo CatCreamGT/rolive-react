@@ -22,3 +22,24 @@
 .rl-hud .chip.low b { color: #ff6b5e; }
 .rl-hud .chip.live b { color: #4ce39a; }
 .rl-hud .chip img { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; }
+
+@media (min-width: 1100px) {
+  .rl-hud .dock { flex-direction: row; justify-content: center; align-items: center; gap: 10px; }
+  .rl-hud .dock .row { flex-wrap: nowrap; }
+  .rl-hud .dock .btn { width: 68px; }
+  .rl-hud .dock form { flex: 1; min-width: 0; max-width: 460px; }
+  .rl-hud .dock form .btn { width: auto; }
+}
+@media (max-width: 1000px) {
+  .rl-hud .top .chips { gap: 4px; }
+  .rl-hud .chip { font-size: 11px; gap: 3px; padding: 3px 8px 3px 5px; }
+  .rl-hud .chip .hi { width: 16px; height: 16px; }
+}
+@media (max-width: 560px) {
+  .rl-hud .dock > .row:first-child { display: grid; grid-template-columns: repeat(5, 1fr); width: 100%; gap: 5px; }
+  .rl-hud .dock .btn { width: auto; min-width: 0; height: 52px; font-size: 9.5px; }
+  .rl-hud .dock .btn .hi { width: 18px; height: 18px; }
+  .rl-hud .dock form { width: 100%; }
+  .rl-hud .dock form .btn { width: auto; height: 40px; font-size: 13px; }
+  .rl-hud .log li:nth-child(n+3) { display: none; }
+}

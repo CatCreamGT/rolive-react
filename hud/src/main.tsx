@@ -5,7 +5,7 @@ import { Icon, type IconName } from './Icon';
 import './hud.css';
 
 type Chip = { id: string; label: string; icon: IconName; value?: string | number; tone?: string };
-type Button = { id: string; label: string; icon: IconName; color?: 'red' | 'green' | 'purple' | 'orange'; on?: boolean; onClick: () => void };
+type Button = { id: string; label: string; icon: IconName; color?: 'red' | 'green' | 'purple' | 'orange'; on?: boolean; image?: string; onClick: () => void };
 type Note = { key: number; kind: string; head: string; text?: string };
 type Streamer = { name: string; avatar?: string } | null;
 type Config = { chips: Chip[]; buttons: Button[]; placeholder: string; onSubmit: (text: string) => void };
@@ -48,7 +48,9 @@ function create(cfg: Config) {
             {s.buttons.map((b) => (
               <button key={b.id} type="button" aria-pressed={b.on} onClick={b.onClick}
                 className={`btn ${b.color ? 'c-' + b.color : ''} ${b.on ? 'on' : ''}`}>
-                <Icon name={b.icon} />{b.label}
+                {b.image
+                  ? <img className="hi" src={b.image} alt="" referrerPolicy="no-referrer" onError={() => patch({ buttons: state.buttons.map((x) => (x.id === b.id ? { ...x, image: undefined } : x)) })} />
+                  : <Icon name={b.icon} />}{b.label}
               </button>
             ))}
           </div>
@@ -85,6 +87,12 @@ function create(cfg: Config) {
       patch({ notes: [{ key: ++seq, kind, head, text }, ...state.notes].slice(0, 5) });
     },
     streamer(streamer: Streamer) { patch({ streamer }); },
+    gifts(list: { name: string; image?: string }[] = []) {
+      patch({ buttons: state.buttons.map((b) => {
+        const g = list.find((x) => `gift ${x.name}`.toLowerCase() === b.label.toLowerCase());
+        return g?.image ? { ...b, image: g.image } : b;
+      }) });
+    },
     dockRow: () => host.querySelector('.dock .row') as HTMLElement,
     top: () => host.querySelector('.hud.top') as HTMLElement,
     log: () => host.querySelector('.hud.log') as HTMLElement,

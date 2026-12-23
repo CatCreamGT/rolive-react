@@ -598,6 +598,7 @@
   });
   function showStatus(s) {
     var tk = (s && s.tiktok) || {}, st = tk.state || 'idle';
+    hud.gifts(tk.gifts);
     hud.set('tiktok', st === 'live' ? 'live' : st === 'idle' ? 'tes' : st, st === 'live' ? 'live' : '');
     var prov = (s && s.ai && s.ai.provider) || 'lokal';
     hud.set('penjual', prov === 'lokal' ? 'aturan' : prov);
