@@ -1,0 +1,24 @@
+.rl-hud .top { justify-content: center; padding-block: 8px; }
+.rl-hud .top h1, .rl-hud .lbl, .rl-hud .strip, .rl-hud .hint { display: none; }
+.rl-hud .chips { justify-content: center; }
+.rl-hud .chip { display: inline-flex; align-items: center; gap: 5px; padding: 5px 12px 5px 8px; color: #fff; font-weight: 700; font-size: 13px; background: #14264aee; border: 2px solid #4d78c4; box-shadow: 0 3px 8px #0005; }
+.rl-hud .chip[hidden] { display: none; }
+.rl-hud .hi { width: 20px; height: 20px; flex: none; }
+.rl-hud .log li { background: #14264aee; color: #fff; border: 2px solid #3f66ab; border-radius: 14px; box-shadow: 0 4px 10px #0005; }
+.rl-hud .log li:nth-child(n+4) { display: none; }
+.rl-hud .bubble { background: #fff; color: #14213d; border: 2px solid #6aa7ff; }
+.rl-hud .dock { padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0px)); background: none; align-items: center; gap: 8px; pointer-events: none; }
+.rl-hud.overlay .dock, .rl-hud .overlay .dock { display: none; }
+.rl-hud .dock .row { justify-content: center; gap: 6px; pointer-events: auto; }
+.rl-hud .dock .btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 74px; height: 58px; padding: 4px; font-size: 10.5px; line-height: 1.1; font-weight: 700; color: #fff; background: #1b325d; border: 2px solid #5b86cf; border-radius: 14px; box-shadow: 0 3px 0 #0006; }
+.rl-hud .dock .btn .hi { width: 22px; height: 22px; }
+.rl-hud .dock .btn.c-red { background: #d01f55; border-color: #ff7ca0; }
+.rl-hud .dock .btn.c-green { background: #1c9a3c; border-color: #7ee694; }
+.rl-hud .dock .btn.c-purple { background: #6b25c9; border-color: #c495ff; }
+.rl-hud .dock .btn.c-orange { background: #d97300; border-color: #ffc66d; }
+.rl-hud .dock form { width: min(520px, 100%); flex-wrap: nowrap; }
+.rl-hud .dock form .btn { flex-direction: row; width: auto; height: 40px; padding: 0 18px; font-size: 13px; background: #1565e8; }
+.rl-hud .dock .field { height: 40px; box-sizing: border-box; flex: 1; background: #101c38ee; border: 2px solid #3f66ab; color: #fff; }
+.rl-hud .chip.low b { color: #ff6b5e; }
+.rl-hud .chip.live b { color: #4ce39a; }
+.rl-hud .chip img { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; }

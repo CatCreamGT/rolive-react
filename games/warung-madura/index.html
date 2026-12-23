@@ -6,29 +6,14 @@
 <title>Warung Madura</title>
 <link rel="stylesheet" href="/sdk/rolive-sdk.css">
 <link rel="stylesheet" href="game.css">
+<link rel="stylesheet" href="/sdk/hud.css">
 </head>
 <body>
 <div id="app">
   <canvas id="gl" aria-label="Adegan 3D warung Madura lowpoly dengan antrean pembeli"></canvas>
   <div id="labels"></div>
 
-  <div class="hud top">
-    <h1>Warung Madura<small>Tulis alasanmu di chat: mau beli apa di warung ini?</small></h1>
-    <div class="chips">
-      <span class="chip" id="chipCash">Kas<b id="sCash">Rp0</b></span>
-      <span class="chip" id="chipStock">Stok<b id="sStock">100%</b></span>
-      <span class="chip ok">Terjual<b id="sSold">0</b></span>
-      <span class="chip bad">Ditolak<b id="sOut">0</b></span>
-      <span class="chip warn">Maling<b id="sKick">0</b></span>
-      <span class="chip" id="chipTk">TikTok<b id="sTk">tes</b></span>
-      <span class="chip">Penjual<b id="sAi">aturan</b></span>
-      <span class="chip streamer" id="chipSt" hidden><img id="stAv" alt="" referrerpolicy="no-referrer" hidden><span id="stName"></span></span>
-    </div>
-  </div>
-
-  <div class="hud strip" id="strip" aria-label="Antrean berikutnya"></div>
   <div class="hint" id="hint">Geser layar untuk memutar kamera</div>
-  <div class="hud log"><ul id="log" aria-live="polite"></ul></div>
 
   <div class="gameover" id="over" hidden>
     <div class="box">
@@ -38,30 +23,13 @@
     </div>
   </div>
 
-  <div class="hud dock" id="dock">
-    <div class="row">
-      <span class="lbl">Simulasi:</span>
-      <button class="btn" id="tWarga" type="button">+ Pembeli</button>
-      <button class="btn vip" id="tKaya" type="button">Gift Rose</button>
-      <button class="btn permit" id="tStok" type="button">Gift Finger Heart</button>
-      <button class="btn meteor" id="tGempa" type="button">Gift Doughnut</button>
-      <button class="btn" id="tMaling" type="button">Gift Hand Hearts</button>
-      <button class="btn vip" id="tModal" type="button">Gift Lion</button>
-      <button class="btn meteor" id="tBangkrut" type="button">Gift Galaxy</button>
-      <button class="btn" id="tVoice" type="button" aria-pressed="true">Suara: nyala</button>
-      <button class="btn" id="tAuto" type="button" aria-pressed="false">Auto-demo: mati</button>
-    </div>
-    <form class="row" id="form" autocomplete="off">
-      <input class="field" id="reason" maxlength="120" placeholder="Ketik alasan sebagai pembeli tes, lalu Kirim">
-      <button class="btn" type="submit">Kirim</button>
-    </form>
-  </div>
 </div>
 <script src="/sdk/vendor/three.min.js"></script>
 <script src="/sdk/character.js"></script>
 <script src="/sdk/city.js"></script>
 <script src="/sdk/rolive-sdk.js"></script>
 <script src="/sdk/speech.js"></script>
+<script src="/sdk/hud.js"></script>
 <script src="game.js"></script>
 </body>
 </html>

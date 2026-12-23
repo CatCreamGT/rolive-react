@@ -12,6 +12,7 @@
     "dist": "electron-builder --win nsis",
     "release": "electron-builder --win nsis --publish always",
     "build:ui": "tsc -p ui && vite build ui",
+    "build:hud": "tsc -p hud && vite build --config hud/vite.config.mjs",
     "prestart": "npm run build:ui",
     "preserve": "npm run build:ui",
     "predist": "npm run build:ui",
