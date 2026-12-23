@@ -55,6 +55,16 @@
       "step": 50000
     },
     {
+      "id": "tagihan",
+      "label": "Potongan gift tagihan (Rp)",
+      "type": "number",
+      "default": 250000,
+      "min": 0,
+      "max": 1000000000,
+      "step": 50000,
+      "hint": "Kalau kas habis karena tagihan, warung bangkrut."
+    },
+    {
       "id": "cooldown",
       "label": "Jeda pembeli yang sama (detik)",
       "type": "number",
@@ -113,7 +123,7 @@
     },
     {
       "id": "bangkrut",
-      "label": "Tagihan dadakan: warung langsung bangkrut",
+      "label": "Bank atau rentenir datang menagih",
       "default": {
         "gift": "Galaxy",
         "minDiamonds": 0

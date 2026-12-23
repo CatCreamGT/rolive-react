@@ -11,7 +11,7 @@
   if (RL.overlay) $('#app').classList.add('overlay');
 
   /* ---------- pengaturan: dari app (RoLive.settings), bisa ditimpa lewat URL ---------- */
-  var CFG = { modal: 1000000, biaya: 60000, suntik: 500000, cooldown: 15, autoRestart: true };
+  var CFG = { modal: 1000000, biaya: 60000, suntik: 500000, tagihan: 250000, cooldown: 15, autoRestart: true };
   var qs = new URLSearchParams(location.search);
   function readCfg() {
     Object.keys(CFG).forEach(function (k) {
@@ -150,7 +150,7 @@
   var S, epoch = 0, busy = false, aiUsed = '', aiErr = '', aiErrAt = 0, seq = 0, shake = 0, quakeUntil = 0;
   var all = [], queue = [], fx = [], recent = Object.create(null), MAXV = 6;
   function freshState() {
-    return { cash: CFG.modal, stock: 100, sold: 0, out: 0, kick: 0, over: false, quake: false, trucking: false, noTruckAt: 0, t0: Date.now() };
+    return { cash: CFG.modal, stock: 100, sold: 0, out: 0, kick: 0, over: false, quake: false, trucking: false, noTruckAt: 0, nagih: false, antreNagih: 0, takutUntil: 0, t0: Date.now() };
   }
   S = freshState();
 
@@ -386,7 +386,7 @@
   var STAMP = { JUAL: 'TERJUAL', KAYA: 'BORONG', TOLAK: 'DITOLAK', MALING: 'MALING!' };
   var TITLES = { JUAL: 'Silakan', KAYA: 'Juragan!', TOLAK: 'Ditolak', MALING: 'Maling!' };
   async function pump() {
-    if (busy || S.over || S.quake || !queue.length) return;
+    if (busy || S.over || S.quake || S.nagih || !queue.length) return;
     var c = queue[0], ep = epoch;
     if (c.state !== 'queue' || !c.group.visible || c.group.position.distanceTo(slotPos(0)) > 0.2) return;
     busy = true;
@@ -512,10 +512,39 @@
     truck.visible = false; S.trucking = false;
   }
 
+  /* ---------- penagih hutang: bank atau rentenir ---------- */
+  var bubT = { el: mkEl('bubble'), ent: null };
+  async function nagih(who) {
+    if (S.over) return;
+    if (S.nagih) { S.antreNagih++; return; }
+    S.nagih = true;
+    var ep = epoch, bank = Math.random() < 0.5, nama = bank ? 'PETUGAS BANK' : 'RENTENIR';
+    var p = newPerson(RC.look('penagih' + seq++, 'rich'));
+    p.state = 'collector'; p.tag = mkEl('tag jail', nama);
+    p.group.position.set(-12, 0, 3.6); scene.add(p.group); all.push(p);
+    logAdd('out', nama + ' DATANG', who + ' mengirim penagih.');
+    await walkTo(p, [new V(-3, 0, 3.0), new V(-2.6, 0, 1.0)], 3.2);
+    while (busy && ep === epoch) await sleep(200);
+    if (ep !== epoch) return;
+    if (!S.over) {
+      S.takutUntil = performance.now() + 5000; mood(seller, 'scared', 5000); mood(p, 'angry', 5000); shake = 0.6;
+      say(bubT, p, (bank ? 'Cicilan sudah jatuh tempo! Bayar ' : 'Mana setorannya?! Bayar ') + rp(CFG.tagihan) + ' sekarang!', 'bad', nama);
+      await sleep(2500); if (ep !== epoch) return;
+      say(bubG, seller, 'A-ampun, Pak! Ini uangnya, jangan sita warung saya!', 'bad', 'Takut');
+      S.cash -= CFG.tagihan; popText('-' + rp(CFG.tagihan), 'bad', seller);
+      logAdd('out', 'BAYAR TAGIHAN', rp(CFG.tagihan)); showHud();
+      await sleep(2500); if (ep !== epoch) return;
+      hide(bubT); hide(bubG);
+      if (!S.over && S.cash <= 0) bankrupt();
+    }
+    leave(p, false); S.nagih = false;
+    if (!S.over && S.antreNagih > 0) { S.antreNagih--; nagih(who); }
+  }
+
   /* ---------- bangkrut dan mulai ulang ---------- */
   var overTimer = null;
   function bankrupt() {
-    S.over = true; S.cash = 0; shutterTo = 1; hide(bubC); hide(bubG);
+    S.over = true; S.cash = 0; S.takutUntil = 0; shutterTo = 1; hide(bubC); hide(bubG); hide(bubT);
     queue.slice().forEach(function (c) { if (c.state === 'queue') { mood(c, 'sad', 0); leave(c, false); } });
     queue.length = 0; layout(); showHud();
     var min = Math.max(1, Math.round((Date.now() - S.t0) / 60000));
@@ -532,7 +561,7 @@
     S = freshState(); truck.visible = false; quakeUntil = 0; shutterTo = 0.04;
     goods.forEach(function (m) { var u = m.userData; u.fall = null; u.ret = null; m.position.copy(u.home); m.rotation.set(0, 0, 0); });
     gas.forEach(function (g) { g.visible = true; });
-    hide(bubC); hide(bubG); $('#over').hidden = true;
+    hide(bubC); hide(bubG); hide(bubT); $('#over').hidden = true;
     updateShelves(); layout(); showHud();
     logAdd('fx', 'WARUNG BUKA', 'Modal ' + rp(CFG.modal) + ', biaya ' + rp(CFG.biaya) + ' per menit.');
   }
@@ -553,7 +582,7 @@
       logAdd('free', 'SUNTIK MODAL', who + ' menambah modal ' + rp(CFG.suntik) + '.'); showHud(); return;
     }
     if (S.over) return;
-    if (a.id === 'bangkrut') { logAdd('out', 'TAGIHAN DADAKAN', who + ' membuat warung bangkrut.'); bankrupt(); return; }
+    if (a.id === 'bangkrut') { nagih(who); return; }
     if (a.id === 'gempa') { startQuake(who); return; }
     if (a.id === 'stok') { callTruck(true, who); return; }
     if (a.id === 'kaya') { if (enqueue(a.user, a.name, 'Saya orang kaya, mau borong warung ini!', { force: true, front: true, forced: 'KAYA', avatar: a.ev && a.ev.avatar })) logAdd('free', 'ORANG KAYA', who + ' datang mau borong.'); return; }
@@ -685,7 +714,8 @@
         else { var s = Math.min(d, p.speed * dt); g.position.x += dx / d * s; g.position.z += dz / d * s; faceTo(g, Math.atan2(dx, dz), dt * 10); moving = true; }
       } else if (p === queue[0]) {
         faceTo(g, Math.atan2(sellerG.position.x - g.position.x, sellerG.position.z - g.position.z), dt * 8);
-      } else if (p.state === 'stocker') { faceTo(g, 0, dt * 8); }
+      } else if (p.state === 'collector') { faceTo(g, Math.atan2(sellerG.position.x - g.position.x, sellerG.position.z - g.position.z), dt * 8); }
+      else if (p.state === 'stocker') { faceTo(g, 0, dt * 8); }
       else if (p.state === 'queue') { faceTo(g, Math.atan2(-g.position.x * 0.3, -2), dt * 6); }
       if (quaking && (p.state === 'queue' || p.state === 'ambient')) { RC.pose(g, 'scared', t, 1, 0.5); g.rotation.z = Math.sin(t * 40) * 0.06; }
       else {
@@ -702,7 +732,9 @@
     if (front && front.group.visible && front.state === 'queue') faceTo(sellerG, Math.atan2(front.group.position.x - sellerG.position.x, front.group.position.z - sellerG.position.z), dt * 6);
     else faceTo(sellerG, 0, dt * 3);
     sellerG.rotation.x = 0; su.armL.rotation.x = 0; su.armR.rotation.x = 0; su.legR.rotation.x = 0; su.legL.rotation.x = 0;
-    if (quaking) RC.pose(sellerG, 'scared', t, 1, 0.5); else RC.pose(sellerG, 'idle', t, 1, 0.3);
+    var takut = now < S.takutUntil;
+    if (quaking || takut) RC.pose(sellerG, 'scared', t, 1, 0.5); else RC.pose(sellerG, 'idle', t, 1, 0.3);
+    sellerG.rotation.z = takut ? Math.sin(t * 45) * 0.05 : 0;
     if (now < sa.until) {
       if (sa.kind === 'give') { su.armR.rotation.x = -1.2 + Math.sin(t * 14) * 0.25; su.armL.rotation.x = -0.5; }
       else if (sa.kind === 'kick') { var kk = (now - sa.from) / 420; su.legR.rotation.x = kk < 1 ? -1.7 * Math.min(1, kk * 1.5) : -1.7; sellerG.rotation.x = -0.12; su.armL.rotation.x = -0.8; su.armR.rotation.x = 0.6; }
@@ -755,9 +787,14 @@
     });
     if (bubC.ent) { bubC.ent.group.getWorldPosition(wpos); place(bubC.el, wpos, 3.0); }
     sellerG.getWorldPosition(wpos); place(bubG.el, wpos, 2.7);
+    if (bubT.ent) { bubT.ent.group.getWorldPosition(wpos); place(bubT.el, wpos, 2.6); }
     if (bubC.el.classList.contains('show') && bubG.el.classList.contains('show')) {
       var cTop = parseFloat(bubC.el.style.top) - bubC.el.offsetHeight - 8, gTop = parseFloat(bubG.el.style.top);
       if (gTop > cTop) bubG.el.style.top = cTop + 'px';
+    }
+    if (bubT.el.classList.contains('show') && bubG.el.classList.contains('show')) {
+      var tTop = parseFloat(bubT.el.style.top) - bubT.el.offsetHeight - 8;
+      if (parseFloat(bubG.el.style.top) > tTop) bubG.el.style.top = tTop + 'px';
     }
     renderer.render(scene, camera);
     requestAnimationFrame(frame);

@@ -85,7 +85,9 @@ h1 small { display: block; margin-top: 4px; font: 400 12px system-ui, sans-serif
 .chip.low b { color: var(--bad); }
 .gameover { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(8, 10, 16, 0.72); z-index: 20; }
 .gameover[hidden] { display: none; }
-.gameover .box { text-align: center; background: var(--panel); border: 2px solid var(--bad); border-radius: 16px; padding: 22px 28px; max-width: 80%; }
-.gameover h2 { margin: 0 0 6px; font: 900 40px/1 "Arial Black", Impact, sans-serif; color: var(--bad); }
-.gameover p { margin: 0 0 14px; color: var(--muted); }
+.gameover .box { text-align: center; max-width: 80%; text-shadow: 0 2px 8px rgba(0,0,0,.8); }
+.gameover h2 { margin: 0 0 8px; font: 900 56px/1 "Arial Black", Impact, sans-serif; color: #ff5a47; }
+.gameover p { margin: 0 0 18px; color: #fff; }
+.gameover .btn { background: #ff8a1f; border-color: #ff8a1f; color: #fff; font-weight: 700; padding: 11px 28px; text-shadow: none; }
+.gameover .btn:hover { background: #ff9d40; border-color: #ff9d40; }
 .pop.rich { color: #f2c94c; } .pop.bad { color: #ef6a5b; }

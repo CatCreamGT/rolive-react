@@ -142,7 +142,7 @@ const take = (ws, t) => ws.inbox.filter((m) => m.t === t);
     const r = await put({ gameSettings: { 'warung-madura': { modal: 2500000, biaya: -5, autoRestart: 'ya', hack: 1 }, 'tidak-ada': { x: 1 }, '../x': { a: 1 } } });
     assert.strictEqual(r.status, 200);
     const gs = JSON.parse(r.text).gameSettings;
-    assert.deepStrictEqual(gs['warung-madura'], { modal: 2500000, biaya: 0, suntik: 500000, cooldown: 15, autoRestart: true });
+    assert.deepStrictEqual(gs['warung-madura'], { modal: 2500000, biaya: 0, suntik: 500000, tagihan: 250000, cooldown: 15, autoRestart: true });
     assert(!gs['tidak-ada'] && !gs['../x']);
     await wait(100);
     assert.strictEqual(take(ws, 'gamesettings').pop().values.modal, 2500000);
