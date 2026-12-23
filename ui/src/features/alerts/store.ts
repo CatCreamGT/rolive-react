@@ -51,3 +51,7 @@ export function checkNewGames(games: Game[]): void {
   if (known) games.filter((g) => !known.includes(g.id)).forEach((g) => notify(`game-${g.id}`, `${t('Game baru')}: ${g.name}`, g.description));
   localStorage.setItem(GAMES_KEY, JSON.stringify(games.map((g) => g.id)));
 }
+
+export function readGames(): void {
+  if (items.some((n) => !n.read && n.id.startsWith('game-'))) set(items.map((n) => (n.id.startsWith('game-') ? { ...n, read: true } : n)));
+}

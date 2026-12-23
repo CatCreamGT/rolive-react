@@ -64,8 +64,8 @@
   [[-7.2, 7.5, 6.5, 7, 3], [7.0, 5.5, 6, 7, 8], [-4, 9, 12, 5, 11], [6, 7, 12, 5, 14], [-17, 8, 9, 7, 19], [17, 6.5, 9, 7, 23]].forEach(function (b, i) {
     scene.add(C.building({ w: b[2], h: b[1], d: b[3], x: b[0], z: i === 2 ? -10.5 : i === 3 ? -11.4 : -3.2, seed: b[4] }));
   });
-  [[-5.4, 4.3], [5.6, 4.3]].forEach(function (p) { var l = C.lamp(); l.position.set(p[0], 0, p[1]); scene.add(l); });
-  [[-6.4, 3.7], [6.6, 3.9]].forEach(function (p) { var t = C.tree(1); t.position.set(p[0], 0, p[1]); scene.add(t); });
+  [[-9.5, 4.3], [5.6, 4.3]].forEach(function (p) { var l = C.lamp(); l.position.set(p[0], 0, p[1]); scene.add(l); });
+  [[-10.8, 3.7], [6.6, 3.9]].forEach(function (p) { var t = C.tree(1); t.position.set(p[0], 0, p[1]); scene.add(t); });
 
   /* ---------- warung lowpoly ---------- */
   var shop = new T.Group(); scene.add(shop);
@@ -622,7 +622,7 @@
     if (el.classList.contains('bubble')) { var hw = el.offsetWidth / 2 + 8; x = Math.max(hw, Math.min(app.clientWidth - hw, x)); }
     el.style.left = x + 'px'; el.style.top = p.y + 'px';
   }
-  var camT = new V(0, 1.5, 0.5), camR = 13, camY = 3.2, last = performance.now(), burnAcc = 0, hudAcc = 0, truckAcc = 0, ambAcc = 3;
+  var camT = new V(0, 1.3, 0.2), camR = 13, camY = 3.2, last = performance.now(), burnAcc = 0, hudAcc = 0, truckAcc = 0, ambAcc = 3;
   var dragging = false, dragYaw = 0, dragPitch = 0, lastDrag = 0, dragX = 0, dragY = 0;
   canvas.style.touchAction = 'none';
   canvas.addEventListener('pointerdown', function (e) { dragging = true; dragX = e.clientX; dragY = e.clientY; try { canvas.setPointerCapture(e.pointerId); } catch (x) { /* abaikan */ } });
@@ -741,7 +741,7 @@
     shake = Math.max(0, shake - dt * 1.5);
     if (!dragging && now - lastDrag > 2500) { var rel = 1 - Math.min(1, dt * 2); dragYaw *= rel; dragPitch *= rel; }
     var sway = calm ? 0 : Math.sin(t * 0.35) * 0.06;
-    camera.position.set(camT.x + Math.sin(dragYaw) * camR + sway + (Math.random() - 0.5) * shake * 0.5, camY + dragPitch * 5 + (Math.random() - 0.5) * shake * 0.4, camT.z + Math.cos(dragYaw) * camR);
+    camera.position.set(camT.x + Math.sin(dragYaw - 0.75) * camR + sway + (Math.random() - 0.5) * shake * 0.5, camY + dragPitch * 5 + (Math.random() - 0.5) * shake * 0.4, camT.z + Math.cos(dragYaw - 0.75) * camR);
     camera.lookAt(camT);
     scene.updateMatrixWorld(true); camera.updateMatrixWorld();
 
@@ -768,7 +768,7 @@
     var w = app.clientWidth, h = app.clientHeight, a = w / h, portrait = a < 1;
     renderer.setSize(w, h, false);
     camera.aspect = a; camera.fov = portrait ? 62 : 48; camera.updateProjectionMatrix();
-    camR = portrait ? 13 : 12.5; camY = portrait ? 3.4 : 3.0;
+    camR = portrait ? 8 : 6; camY = portrait ? 3.0 : 2.7;
     var mv = portrait ? 6 : 8; if (mv !== MAXV) { MAXV = mv; layout(); }
     layoutHud();
   }

@@ -15,7 +15,7 @@ import './styles/toast.css';
 import { hideSplash, initSplash } from './core/splash';
 import './styles/splash.css';
 import { Alerts } from './features/alerts/Alerts';
-import { checkNewGames, notifyUpdate } from './features/alerts/store';
+import { checkNewGames, notifyUpdate, readGames } from './features/alerts/store';
 import sprite from './assets/sprite.svg?raw';
 import './styles/tokens.css';
 import './styles/layout.css';
@@ -35,6 +35,10 @@ function App() {
   useEffect(() => { if (games) checkNewGames(games); }, [games]);
   useEffect(() => { if (update) notifyUpdate(update); }, [update]);
   const [page, setPage] = useState('Dashboard');
+  const [focusGame, setFocusGame] = useState<string | null>(null);
+  const go = (next: string) => { setFocusGame(null); setPage(next); };
+  const openGame = (id: string) => { setFocusGame(id); setPage('Game'); };
+  useEffect(() => { if (page === 'Game') readGames(); }, [page, games]);
   const favs = useFavorites();
   const [collapsed, setCollapsed] = useState(false);
   const [theme, setTheme] = useState(() => localStorage.getItem('rolive.theme') || 'dark');
@@ -46,7 +50,7 @@ function App() {
     setLangOpen(false);
     core.save({ voice: { ...core.data?.settings.voice, lang: next } });
   };
-  const props = { ...core, ...favs, openGames: () => setPage('Game') };
+  const props = { ...core, ...favs, openGames: () => go('Game'), openGame, initialId: focusGame };
   const live = core.status?.tiktok?.state === 'live';
   document.documentElement.dataset.theme = theme;
   const flip = () => {

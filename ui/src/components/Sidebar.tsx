@@ -28,7 +28,10 @@ function updateLabel(u: UpdateState | undefined, version: string): string {
 
 export function Sidebar({ page, go, onCollapse, version, run, update }: SidebarProps) {
   const [open, setOpen] = useState({ new: false, games: true });
-  const unread = useNotes().filter((n) => !n.read).length;
+  const notes = useNotes().filter((n) => !n.read);
+  const unread = notes.length;
+  const newGames = notes.filter((n) => n.id.startsWith('game-')).length;
+  const gameBadge = newGames ? <span className="badge">{newGames}</span> : null;
   const item = (label: string, icon: string, target = label, extra?: ReactNode, free?: boolean) => (
     <button key={label} data-free={free || undefined} className={page === target ? 'item active' : 'item'} onClick={() => go(target)}>
       <Icon id={icon} /><span className="lbl">{t(label)}</span>{extra}
@@ -37,7 +40,7 @@ export function Sidebar({ page, go, onCollapse, version, run, update }: SidebarP
   const group = (key: 'new' | 'games', label: string, icon: string, children: ReactNode) => (
     <>
       <button data-free={key === 'new' || undefined} className="item" aria-expanded={open[key]} onClick={() => setOpen({ ...open, [key]: !open[key] })}>
-        <Icon id={icon} /><span className="lbl">{t(label)}</span><svg className="i chev"><use href="#chev" /></svg>
+        <Icon id={icon} /><span className="lbl">{t(label)}</span>{key === 'new' && !open.new && gameBadge}<svg className="i chev"><use href="#chev" /></svg>
       </button>
       <div className={open[key] ? 'sub open' : 'sub'}><div>{children}</div></div>
     </>
@@ -50,7 +53,7 @@ export function Sidebar({ page, go, onCollapse, version, run, update }: SidebarP
       </div>
       <nav className="nav">
         {item('Beranda', 'grid', 'Dashboard', <span className="dot" />, true)}
-        {group('new', 'Apa yang baru', 'spark', [item('App', 'win'), item('Game', 'pad')])}
+        {group('new', 'Apa yang baru', 'spark', [item('App', 'win'), item('Game', 'pad', 'Game', gameBadge)])}
         <div className="group-label">{t('Alat')}</div>
         {group('games', 'Game', 'pad', LOCKED.map(([label, icon]) => item(label, icon, label, <svg className="i lock"><use href="#lock" /></svg>)))}
         {item('Aksi & Event', 'zap')}

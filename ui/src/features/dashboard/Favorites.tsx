@@ -5,9 +5,9 @@ import { Icon } from '../../components/Icon';
 import { GameCard } from '../games/GameCard';
 import type { Game } from '../../core/types';
 
-interface FavoritesProps { games: Game[]; favorites: string[]; toggle: (id: string) => void; openGames: () => void }
+interface FavoritesProps { games: Game[]; favorites: string[]; toggle: (id: string) => void; openGames: () => void; openGame: (id: string) => void }
 
-export function Favorites({ games, favorites, toggle, openGames }: FavoritesProps) {
+export function Favorites({ games, favorites, toggle, openGames, openGame }: FavoritesProps) {
   const rail = useRef<HTMLDivElement>(null);
   const scroll = (dir: number) => rail.current?.scrollBy({ left: dir * 480, behavior: 'smooth' });
   return (
@@ -20,7 +20,7 @@ export function Favorites({ games, favorites, toggle, openGames }: FavoritesProp
         </div>
       </div>
       <div className="gcards" id="gcards" ref={rail}>
-        {games.filter((g) => favorites.includes(g.id)).map((g) => <GameCard key={g.id} game={g} favorite toggle={toggle} />)}
+        {games.filter((g) => favorites.includes(g.id)).map((g) => <GameCard key={g.id} game={g} favorite toggle={toggle} open={() => openGame(g.id)} />)}
         <button className="gcard gadd" onClick={openGames}><Icon id="spark" /><strong>{t('Tambah favorit')}</strong><small>{t('Pilih dari daftar game')}</small></button>
       </div>
     </section>

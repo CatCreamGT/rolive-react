@@ -29,10 +29,10 @@ export function Feed({ feed }: { feed: FeedItem[] }) {
 
 interface DashboardProps {
   data: AppData; status: Status | null; feed: FeedItem[]; likes: number; run: Run;
-  favorites: string[]; toggle: (id: string) => void; openGames: () => void;
+  favorites: string[]; toggle: (id: string) => void; openGames: () => void; openGame: (id: string) => void;
 }
 
-export function Dashboard({ data, status, feed, likes, run, favorites, toggle, openGames }: DashboardProps) {
+export function Dashboard({ data, status, feed, likes, run, favorites, toggle, openGames, openGame }: DashboardProps) {
   const tk = status?.tiktok ?? {};
   const [name, setName] = useState(data.settings.tiktok.username);
   const busy = ['live', 'connecting', 'reconnecting'].includes(tk.state ?? '');
@@ -67,7 +67,7 @@ export function Dashboard({ data, status, feed, likes, run, favorites, toggle, o
           </div>
         ))}
       </section>
-      <Favorites games={data.games} favorites={favorites} toggle={toggle} openGames={openGames} />
+      <Favorites games={data.games} favorites={favorites} toggle={toggle} openGames={openGames} openGame={openGame} />
       <Feed feed={feed} />
     </div>
   );
