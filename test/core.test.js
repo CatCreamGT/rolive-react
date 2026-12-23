@@ -132,6 +132,43 @@ const take = (ws, t) => ws.inbox.filter((m) => m.t === t);
     await req('PUT', base + '/api/settings', { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mapping: {} }) });
   });
 
+  await t('pengaturan game: nilai divalidasi, disimpan, dan dikirim ke game', async () => {
+    const put = (obj) => req('PUT', base + '/api/settings', { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(obj) });
+    const ws = await openWs(base, 'warung-madura');
+    const first = take(ws, 'gamesettings')[0];
+    assert(first && first.game === 'warung-madura');
+    assert.strictEqual(first.values.modal, 1000000);
+    assert.strictEqual(first.values.autoRestart, true);
+    const r = await put({ gameSettings: { 'warung-madura': { modal: 2500000, biaya: -5, autoRestart: 'ya', hack: 1 }, 'tidak-ada': { x: 1 }, '../x': { a: 1 } } });
+    assert.strictEqual(r.status, 200);
+    const gs = JSON.parse(r.text).gameSettings;
+    assert.deepStrictEqual(gs['warung-madura'], { modal: 2500000, biaya: 0, suntik: 500000, cooldown: 15, autoRestart: true });
+    assert(!gs['tidak-ada'] && !gs['../x']);
+    await wait(100);
+    assert.strictEqual(take(ws, 'gamesettings').pop().values.modal, 2500000);
+    const other = await openWs(base, 'gerbang-kota');
+    await put({ gameSettings: { 'warung-madura': { modal: 9e15 } } });
+    await wait(100);
+    assert.strictEqual(take(other, 'gamesettings').length, 0);
+    assert.strictEqual(take(ws, 'gamesettings').pop().values.modal, 1000000000);
+    const disk = JSON.parse(fs.readFileSync(path.join(dataDir, 'settings.json'), 'utf8'));
+    assert.strictEqual(disk.gameSettings['warung-madura'].modal, 1000000000);
+    await put({ gameSettings: { 'warung-madura': { modal: 1000000 } } });
+    ws.close(); other.close();
+  });
+
+  await t('manifest settings: definisi rusak dibuang, batas dan bawaan dibersihkan', async () => {
+    const { cleanDefs, cleanValues } = require('../core/gamesettings');
+    const defs = cleanDefs([
+      { id: 'ok', type: 'number', default: 5, min: 1, max: 10 }, { id: 'Bad-Id', type: 'number' }, { id: 'ok' },
+      { id: 'mode', type: 'select', options: [{ value: 'a', label: 'A' }, { value: 'b', label: 'B' }], default: 'zzz' },
+      { id: 'kosong', type: 'select', options: [] }, { id: 'flag', type: 'boolean', default: 'true' }, null, 'x',
+    ]);
+    assert.deepStrictEqual(defs.map((d) => d.id), ['ok', 'mode', 'flag']);
+    assert.deepStrictEqual(cleanValues(defs, { ok: 99, mode: 'b', flag: true }), { ok: 10, mode: 'b', flag: true });
+    assert.deepStrictEqual(cleanValues(defs, { ok: 'abc', mode: 'q' }), { ok: 5, mode: 'a', flag: false });
+  });
+
   await t('Origin asing dan content-type salah ditolak', async () => {
     const evil = await post(base + '/api/simulate', { type: 'chat', senderUid: 'x', message: 'hai' }, { Origin: 'https://evil.example' });
     assert.strictEqual(evil.status, 403);

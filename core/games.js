@@ -2,6 +2,8 @@
 const fs = require('fs');
 const path = require('path');
 
+const { cleanDefs } = require('./gamesettings');
+
 const ID = /^[a-z0-9-]{1,40}$/;
 
 function str(v, max) { return typeof v === 'string' ? v.slice(0, max) : ''; }
@@ -44,6 +46,7 @@ function scan(dirs) {
               }
             : { ai: false, tts: false, voicePresets: [] },
           tags: Array.isArray(m.tags) ? m.tags.slice(0, 5).map((t) => str(t, 20)) : [],
+          settings: cleanDefs(m.settings),
           events: Array.isArray(m.events) ? m.events.filter((e) => ['chat', 'gift', 'follow', 'like'].includes(e)) : [],
           actions: Array.isArray(m.actions)
             ? m.actions.filter((a) => a && ID.test(a.id || '')).slice(0, 20).map((a) => ({

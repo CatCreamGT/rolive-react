@@ -1,8 +1,13 @@
 /* Location: ui/src/core/types.ts */
 export interface GameAction { id: string; label: string; default: { gift: string; minDiamonds: number } }
+export interface GameSetting {
+  id: string; label: string; hint: string; type: 'number' | 'boolean' | 'select';
+  default: number | boolean | string; min?: number; max?: number; step?: number; options?: { value: string; label: string }[];
+}
+export type GameValues = Record<string, number | boolean | string>;
 export interface Game {
   id: string; name: string; description: string; version: string; type: 'web' | 'roblox';
-  capabilities?: { voicePresets?: string[] }; url?: string; entry?: string; thumb?: string; actions: GameAction[];
+  capabilities?: { voicePresets?: string[] }; url?: string; entry?: string; thumb?: string; aspect?: string; tags?: string[]; actions: GameAction[]; settings?: GameSetting[];
 }
 export interface Row { gift: string; minDiamonds: number; enabled: boolean }
 export type Mappings = Record<string, Record<string, Row>>;
@@ -12,13 +17,14 @@ export interface AppSettings {
   ai: { provider: string; model: string; endpoint: string; hasApiKey: boolean };
   mapping: Mappings;
   voice: VoiceSettings;
+  gameSettings?: Record<string, GameValues>;
 }
 export interface VoiceSettings { lang: 'id' | 'en'; roles?: Record<string, string>; fallback?: boolean }
 export interface VoiceCatalog {
   presets: { id: string; lang: 'id' | 'en'; label: string }[];
   roles: { id: string; label: string; labelEn?: string; defs: Partial<Record<'id' | 'en', string>> }[];
 }
-export type SettingsPatch = { ai?: AiForm; mapping?: Mappings; tiktok?: { signApiKey: string }; voice?: VoiceSettings };
+export type SettingsPatch = { ai?: AiForm; mapping?: Mappings; tiktok?: { signApiKey: string }; voice?: VoiceSettings; gameSettings?: Record<string, GameValues> };
 export interface UpdateState {
   status: 'unsupported' | 'idle' | 'checking' | 'downloading' | 'ready' | 'latest' | 'error';
   version: string; percent: number; notes: string; error: string;

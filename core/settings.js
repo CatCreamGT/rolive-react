@@ -5,6 +5,7 @@ const path = require('path');
 
 const ID = /^[a-z0-9-]{1,40}$/;
 const { PRESETS, LANGS } = require('./voices');
+const { cleanValues, cleanLoose } = require('./gamesettings');
 const PROVIDERS = ['lokal', 'groq', 'custom'];
 
 const DEFAULTS = {
@@ -12,6 +13,7 @@ const DEFAULTS = {
   ai: { provider: 'lokal', model: 'llama-3.1-8b-instant', endpoint: 'http://localhost:11434/v1/chat/completions', apiKey: '' },
   voice: { lang: 'id', roles: {}, fallback: true },
   mapping: {},
+  gameSettings: {},
 };
 
 function str(v, max) {
@@ -70,6 +72,7 @@ class Settings {
       if (isPlain(raw.ai.apiKey)) upgrade = true;
     }
     if (raw.mapping) d.mapping = this.cleanMapping(raw.mapping);
+    if (raw.gameSettings) d.gameSettings = cleanLoose(raw.gameSettings);
     if (raw.voice) d.voice = this.cleanVoice(raw.voice, false);
     if (upgrade && this.crypto) this.save();
   }
@@ -161,6 +164,7 @@ class Settings {
       ai: { provider: snap.ai.provider, model: snap.ai.model, endpoint: snap.ai.endpoint, apiKey: ak },
       voice: snap.voice,
       mapping: snap.mapping,
+      gameSettings: snap.gameSettings,
     };
     await fs.promises.mkdir(path.dirname(this.file), { recursive: true });
     const tmp = this.file + '.tmp';
@@ -176,6 +180,7 @@ class Settings {
       ai: { provider: d.ai.provider, model: d.ai.model, endpoint: d.ai.endpoint, apiKey: d.ai.apiKey },
       voice: { lang: d.voice.lang, roles: Object.assign({}, d.voice.roles), fallback: d.voice.fallback },
       mapping: JSON.parse(JSON.stringify(d.mapping)),
+      gameSettings: JSON.parse(JSON.stringify(d.gameSettings)),
       locked: Object.assign({}, this.locked),
     };
     this.queue = this.queue
@@ -200,10 +205,11 @@ class Settings {
       ai: { provider: d.ai.provider, model: d.ai.model, endpoint: d.ai.endpoint, hasApiKey: !!d.ai.apiKey || !!this.locked.ai },
       voice: { lang: d.voice.lang, roles: Object.assign({}, d.voice.roles), fallback: d.voice.fallback },
       mapping: d.mapping,
+      gameSettings: JSON.parse(JSON.stringify(d.gameSettings)),
     };
   }
 
-  update(patch) {
+  update(patch, defsOf) {
     if (!patch || typeof patch !== 'object') throw new Error('Data tidak valid');
     const d = this.data;
     if (patch.tiktok && typeof patch.tiktok === 'object') {
@@ -253,6 +259,13 @@ class Settings {
       d.voice = this.cleanVoice({ lang, roles, fallback }, true);
     }
     if (patch.mapping !== undefined) d.mapping = this.cleanMapping(patch.mapping);
+    if (patch.gameSettings && typeof patch.gameSettings === 'object' && typeof defsOf === 'function') {
+      for (const gid of Object.keys(patch.gameSettings).slice(0, 60)) {
+        const defs = defsOf(gid);
+        if (!defs || !defs.length) continue;
+        d.gameSettings[gid] = cleanValues(defs, Object.assign({}, d.gameSettings[gid], patch.gameSettings[gid]));
+      }
+    }
     this.save();
     return this.publicView();
   }

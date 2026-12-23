@@ -27,6 +27,11 @@ const EN: Record<string, string> = {
   'Memproses…': 'Processing…', 'Kode dari email': 'Code from email', 'Ganti email / kirim ulang': 'Change email / resend',
   'Gagal, coba lagi.': 'Something went wrong, try again.',
   'Kami hanya mengirim kode ke email kamu, bukan meminta password atau data lainnya.': 'We only send a code to your email. We never ask for your password or other data.',
+  'Pengaturan game': 'Game settings', 'Kembalikan bawaan': 'Reset to defaults', 'Mulai game': 'Start game', 'Buka overlay TikTok': 'Open TikTok overlay',
+  'Salin link OBS': 'Copy OBS link', 'Link overlay disalin': 'Overlay link copied', 'Gagal menyalin link': 'Could not copy the link', Games: 'Games',
+  Deskripsi: 'Description', Versi: 'Version', Layar: 'Screen', 'Aksi dan gift': 'Actions and gifts', 'Game ini belum punya pengaturan.': 'This game has no settings yet.',
+  'Perubahan belum disimpan': 'Unsaved changes', Aktif: 'On', 'Simpan pengaturan': 'Save settings', 'Simpan gift': 'Save gifts',
+  'Pengaturan baru dipakai game yang sedang jalan setelah disimpan.': 'A running game picks up changes as soon as you save.',
 };
 let current: Lang = 'id';
 export const setLang = (lang: Lang): void => { current = lang; };

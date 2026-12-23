@@ -6,6 +6,7 @@ const path = require('path');
 const crypto = require('crypto');
 const { WebSocketServer } = require('ws');
 const { catalog, aiLangNote } = require('./voices');
+const { cleanValues } = require('./gamesettings');
 const auth = require('./auth.json');
 
 const MIME = {
@@ -112,9 +113,12 @@ function createServer(ctx) {
       if (!/^application\/json/.test(req.headers['content-type'] || '')) return json(res, 415, { error: 'Harus JSON' });
       const body = await readBody(req);
       if (pathname === '/api/settings' && req.method === 'PUT') {
-        const view = ctx.settings.update(body);
+        const view = ctx.settings.update(body, gameDefs);
         await ctx.settings.flush();
         if (body.voice) broadcast(() => ({ t: 'status', status: ctx.status() }));
+        if (body.gameSettings && typeof body.gameSettings === 'object') {
+          for (const gid of Object.keys(body.gameSettings)) broadcast((c) => (c.game === gid ? gameValuesMsg(gid) : null));
+        }
         return json(res, 200, view);
       }
       if (pathname === '/api/tiktok/connect') {
@@ -190,6 +194,8 @@ function createServer(ctx) {
       if (!m || typeof m !== 'object') return;
       if (m.t === 'hello') {
         client.game = GAME_ID.test(m.game || '') ? m.game : '';
+        const gm = client.game ? gameValuesMsg(client.game) : null;
+        if (gm) ws.send(JSON.stringify(gm));
       } else if (m.t === 'simulate') {
         ctx.simulate(m.ev);
       } else if (m.t === 'ai') {
@@ -203,6 +209,16 @@ function createServer(ctx) {
       }
     });
   });
+
+  function gameDefs(gid) {
+    const g = ctx.games().get(gid);
+    return g ? g.manifest.settings : null;
+  }
+  function gameValuesMsg(gid) {
+    const defs = gameDefs(gid);
+    if (!defs || !defs.length) return null;
+    return { t: 'gamesettings', game: gid, values: cleanValues(defs, ctx.settings.get().gameSettings[gid]) };
+  }
 
   function broadcast(fn) {
     for (const c of clients) {

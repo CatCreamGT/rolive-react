@@ -23,6 +23,7 @@
   var failed = 0;
   var standalone = false;
   var manifest = null;
+  var settingVals = {};
 
   function emit(type, payload) {
     (listeners[type] || []).slice().forEach(function (fn) {
@@ -49,6 +50,7 @@
       if (d.t === 'event') {
         emit(d.ev.type, d.ev); emit('event', d.ev);
       }
+      else if (d.t === 'gamesettings' && d.game === gameId) { settingVals = d.values && typeof d.values === 'object' ? d.values : {}; emit('settings', settings.all()); }
       else if (d.t === 'action') emit('action', { id: d.id, user: d.ev.senderUid, name: d.ev.sender, ev: d.ev });
       else if (d.t === 'status') { var before = langNow(); status = d.status; emit('status', status); if (langNow() !== before) emit('lang', langNow()); }
       else if (d.t === 'ai' && pending[d.id]) {
@@ -91,6 +93,22 @@
     if (window.__ROLIVE_MANIFEST__) { manifest = window.__ROLIVE_MANIFEST__; return Promise.resolve(manifest); }
     return fetch('manifest.json').then(function (r) { return r.json(); }).then(function (m) { manifest = m; return m; }).catch(function () { manifest = {}; return manifest; });
   }
+
+  /* Pengaturan game: nilai dari app, jatuh ke bawaan manifest bila belum ada. */
+  var settings = {
+    get: function (key, fallback) {
+      if (settingVals[key] !== undefined) return settingVals[key];
+      var defs = manifest && manifest.settings;
+      if (Array.isArray(defs)) for (var i = 0; i < defs.length; i++) if (defs[i].id === key && defs[i].default !== undefined) return defs[i].default;
+      return fallback;
+    },
+    all: function () {
+      var out = {}, defs = manifest && manifest.settings, k;
+      if (Array.isArray(defs)) defs.forEach(function (d) { if (d.default !== undefined) out[d.id] = d.default; });
+      for (k in settingVals) out[k] = settingVals[k];
+      return out;
+    },
+  };
 
   function localDispatch(ev) {
     var e = {
@@ -533,6 +551,7 @@
   }
   if (document.body) watermark(); else document.addEventListener('DOMContentLoaded', watermark);
 
+  loadManifest().then(function () { emit('settings', settings.all()); });
   connect();
 
   var api = window.RoLive = {
@@ -543,6 +562,7 @@
     on: on,
     simulate: simulate,
     ai: { decide: decide },
+    settings: settings,
     ui: { stampDoc: stampDoc, hud: hud },
     sound: sound,
     voice: voice,
