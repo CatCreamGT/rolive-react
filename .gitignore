@@ -2,3 +2,5 @@ node_modules/
 dist/
 data/
 ui/dist/
+
+supabase/.temp/
