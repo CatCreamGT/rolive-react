@@ -46,5 +46,8 @@
       }
     }
   ],
-  "thumb": "thumb.png"
+  "thumb": "thumb.png",
+  "settings": [
+    { "id": "suaraNpc", "label": "Suara NPC", "type": "boolean", "default": true, "hint": "Matikan jika karakter tidak perlu bicara." }
+  ]
 }

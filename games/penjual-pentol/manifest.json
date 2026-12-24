@@ -18,5 +18,8 @@
     { "id": "lunasi", "label": "Lunasi semua hutang di buku", "default": { "gift": "Doughnut", "minDiamonds": 30 } },
     { "id": "borong", "label": "Borong: traktir seluruh antrean", "default": { "gift": "Lion", "minDiamonds": 500 } }
   ],
-  "thumb": "thumb.png"
+  "thumb": "thumb.png",
+  "settings": [
+    { "id": "suaraNpc", "label": "Suara NPC", "type": "boolean", "default": true, "hint": "Matikan jika karakter tidak perlu bicara." }
+  ]
 }

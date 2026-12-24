@@ -69,8 +69,8 @@
     "publish": [
       {
         "provider": "github",
-        "owner": "CatCreamGT",
-        "repo": "Rolive-Update",
+        "owner": "CatCreams",
+        "repo": "Rolive-App",
         "releaseType": "release"
       }
     ]

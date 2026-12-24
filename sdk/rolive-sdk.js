@@ -396,7 +396,7 @@
         var raw = String(text || '');
         var clean = window.RoSpeech ? window.RoSpeech.speakable(raw, curLang()) : raw;
         text = clean.slice(0, CFG.maxText);
-        if (!on || !text) return silent;
+        if (!on || !text || settings.get('suaraNpc') === false) return silent;
         var vc = status && status.voice;
         var rl = ROLES[curLang()];
         var key = (vc && vc.roles && vc.roles[o.role]) || rl[o.role] || rl._;
