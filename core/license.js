@@ -2,14 +2,23 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
+const { verify } = require('crypto');
 const auth = require('./auth.json');
 const plans = require('./plans.json');
 
 const REFRESH_MS = 10 * 60 * 1000;
+/* Batas pakai tanpa internet sejak status terakhir ditandatangani server. */
+const DAY_MS = 24 * 60 * 60 * 1000;
+const OFFLINE_MS = 7 * DAY_MS;
+
+function readPublicKey() {
+  try { return fs.readFileSync(path.join(__dirname, 'license.pub'), 'utf8'); } catch (e) { return ''; }
+}
 
 class License {
-  constructor(file, crypto, onChange) {
+  constructor(file, crypto, onChange, publicKey) {
     this.file = file;
+    this.publicKey = publicKey || readPublicKey();
     this.crypto = crypto || null;
     this.onChange = onChange || (() => { });
     this.token = '';
@@ -17,6 +26,7 @@ class License {
     this.email = '';
     this.plan = '';
     this.expiresAt = 0;
+    this.issuedAt = 0;
     this.queue = Promise.resolve();
     this.timer = null;
   }
@@ -28,6 +38,7 @@ class License {
         ? (this.crypto ? await this.crypto.decrypt(raw.slice(4)) : '')
         : raw.replace(/^plain:/, '');
     } catch (e) { this.token = ''; }
+    await this.loadCache();
     this.refresh().catch(() => { });
     this.timer = setInterval(() => this.refresh().catch(() => { }), REFRESH_MS);
     this.timer.unref();
@@ -35,7 +46,35 @@ class License {
 
   stop() { clearInterval(this.timer); }
 
-  active() { return this.expiresAt > Date.now(); }
+  active() {
+    const now = Date.now();
+    /* Toleransi 1 hari untuk jam komputer yang kurang pas; lebih mundur dari itu dianggap dimundurkan. */
+    return this.expiresAt > now && now > this.issuedAt - DAY_MS && now - this.issuedAt < OFFLINE_MS;
+  }
+
+  /* Hanya status bertanda tangan server yang dipakai, jadi berkasnya tidak bisa dipalsukan. */
+  apply(signed) {
+    const data = Buffer.from(String(signed && signed.data || ''), 'base64');
+    const sig = Buffer.from(String(signed && signed.sig || ''), 'base64');
+    if (!this.publicKey || !verify(null, data, this.publicKey, sig)) throw new Error('Tanda tangan lisensi tidak valid');
+    const c = JSON.parse(data.toString('utf8'));
+    this.email = String(c.email || '');
+    this.plan = String(c.plan || '');
+    this.expiresAt = Number(c.expiresAt) || 0;
+    this.issuedAt = Number(c.issuedAt) || 0;
+  }
+
+  async loadCache() {
+    if (!this.token) return;
+    try { this.apply(JSON.parse(await fs.promises.readFile(this.file + '.cache', 'utf8'))); }
+    catch (e) { /* belum ada atau tidak sah */ }
+  }
+
+  reset() {
+    this.access = this.email = this.plan = '';
+    this.expiresAt = this.issuedAt = 0;
+    fs.rmSync(this.file + '.cache', { force: true });
+  }
 
   allows(gameId) { return plans.freeGames.includes(gameId) || this.active(); }
 
@@ -78,8 +117,8 @@ class License {
   }
 
   clear() {
-    this.token = this.access = this.email = this.plan = '';
-    this.expiresAt = 0;
+    this.token = '';
+    this.reset();
     fs.rmSync(this.file, { force: true });
   }
 
@@ -100,15 +139,13 @@ class License {
     this.access = session.access_token;
     this.email = session.user.email;
     await this.store();
-    let rows;
     try {
-      rows = await this.call('/rest/v1/subscriptions?select=plan,expires_at', { method: 'GET' });
+      const signed = await this.call('/functions/v1/license', { method: 'POST', body: '{}' });
+      this.apply(signed);
+      await fs.promises.writeFile(this.file + '.cache', JSON.stringify(signed), { mode: 0o600 });
     } catch (e) {
       console.warn('[License] gagal membaca langganan:', e.message);
-      return;
     }
-    this.plan = rows[0] ? rows[0].plan : '';
-    this.expiresAt = rows[0] ? Date.parse(rows[0].expires_at) : 0;
   }
 
   refresh() {
@@ -117,7 +154,7 @@ class License {
 
   setSession(token) {
     if (typeof token !== 'string' || !token || token.length > 500) return Promise.reject(new Error('Sesi tidak valid'));
-    return this.run(() => { this.token = token; return this.sync(); }).finally(() => this.onChange());
+    return this.run(() => { this.reset(); this.token = token; return this.sync(); }).finally(() => this.onChange());
   }
 
   logout() {
