@@ -1,5 +1,6 @@
 /* Location: ui/src/features/subscription/Subscription.tsx */
 import { useEffect, useState, type FormEvent } from 'react';
+import { FaDiscord, FaPaypal, FaQrcode } from 'react-icons/fa6';
 import plans from '../../../../core/plans.json';
 import { toast } from '../../components/Toasts';
 import { t } from '../../core/i18n';
@@ -10,6 +11,8 @@ const OPTIONS = [
     { id: 'monthly', name: 'Bulanan', period: '30 hari', note: 'Fleksibel, bayar per bulan' },
     { id: 'yearly', name: 'Tahunan', period: '365 hari', note: 'Hemat 25%' },
 ] as const;
+
+const QRIS = Object.values(import.meta.glob('../../assets/qris.png', { eager: true, query: '?url', import: 'default' }))[0] as string | undefined;
 
 interface Props { data: AppData; run: Run }
 
@@ -56,8 +59,9 @@ export function SubscribeModal({ data, run, close }: Props & { close: () => void
     const [voucher, setVoucher] = useState(false);
     const lang = data.settings.voice.lang;
     const currency = lang === 'en' ? 'usd' : 'idr';
-    const { whatsapp, email, discord } = plans.contacts;
+    const { paypal, discord } = plans.contacts;
     const agreed = refund && terms;
+    const [qris, setQris] = useState<(typeof CARDS)[number] | null>(null);
 
     useEffect(() => {
         const key = (e: KeyboardEvent) => { if (e.key === 'Escape') close(); };
@@ -65,12 +69,7 @@ export function SubscribeModal({ data, run, close }: Props & { close: () => void
         return () => window.removeEventListener('keydown', key);
     }, [close]);
 
-    const buy = (name: string, via: 'whatsapp' | 'email') => {
-        const message = encodeURIComponent(`${t('Halo, saya mau berlangganan RoLive paket')} ${t(name)}. Email: ${data.license.email}`);
-        window.open(via === 'email' ? `mailto:${email}?subject=RoLive&body=${message}` : `https://wa.me/${whatsapp}?text=${message}`, '_blank');
-    };
-
-    const pay = { justifyContent: 'center', cursor: agreed ? 'pointer' : 'not-allowed', opacity: agreed ? 1 : 0.55 } as const;
+    const pay = { display: 'flex', alignItems: 'center', gap: 6, justifyContent: 'center', cursor: agreed ? 'pointer' : 'not-allowed', opacity: agreed ? 1 : 0.55 } as const;
 
     return (
         <div style={{ position: 'fixed', inset: 0, zIndex: 40, display: 'grid', placeItems: 'center', background: 'rgba(0,0,0,.75)' }} onClick={(e) => { if (e.target === e.currentTarget) close(); }}>
@@ -97,10 +96,11 @@ export function SubscribeModal({ data, run, close }: Props & { close: () => void
                                 <span style={{ padding: '6px 8px', borderRadius: 8, background: 'var(--accent-bg)', color: ACCENT, fontWeight: 700 }}>🎮 {t('Semua game')}</span>
                                 {FEATURES.map((f) => <span key={f}><span style={{ color: ACCENT }}>✓</span> {t(f)}</span>)}
                             </div>
-                            <span style={{ ...MUTED, margin: '16px 0 4px' }}>{t('Bayar sekali, aktif lewat kode voucher.')}</span>
+                            <span style={{ ...MUTED, margin: '16px 0 4px' }}>{t('Bayar lewat PayPal, kirim bukti di Discord, lalu dapat kode.')}</span>
                             <div style={{ alignSelf: 'stretch', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
-                                <button className="btn primary" type="button" disabled={!agreed} style={pay} onClick={() => buy(o.name, 'whatsapp')}>WhatsApp</button>
-                                <button className="btn" type="button" disabled={!agreed} style={pay} onClick={() => buy(o.name, 'email')}>Email</button>
+                                {QRIS && lang !== 'en' && <button className="btn" type="button" disabled={!agreed} style={{ ...pay, gridColumn: '1 / -1' }} onClick={() => setQris(o)}><FaQrcode aria-hidden="true" />QRIS {plans.prices[o.id].idr}</button>}
+                                <button className="btn primary" type="button" disabled={!agreed} style={pay} onClick={() => window.open(`${paypal}/${plans.prices[o.id].paypal}`, '_blank')}><FaPaypal aria-hidden="true" />PayPal {plans.prices[o.id].usd}</button>
+                                <button className="btn" type="button" disabled={!agreed} style={pay} onClick={() => window.open(discord, '_blank')}><FaDiscord aria-hidden="true" />Discord</button>
                             </div>
                         </section>
                     ))}
@@ -116,9 +116,19 @@ export function SubscribeModal({ data, run, close }: Props & { close: () => void
                 {!agreed && <p role="status" style={{ textAlign: 'center', color: '#f59e0b', fontSize: 13 }}>{t('Setujui ketentuan untuk lanjut')}</p>}
                 <div style={{ display: 'flex', justifyContent: 'center', gap: 16 }}>
                     <button type="button" style={LINK} aria-expanded={voucher} onClick={() => setVoucher(!voucher)}>{t('Punya kode voucher?')}</button>
-                    <button type="button" style={LINK} onClick={() => window.open(discord, '_blank')}>Discord</button>
                 </div>
                 {voucher && <RedeemForm run={run} />}
+                {qris && QRIS && (
+                    <div role="dialog" aria-label="QRIS" style={{ position: 'fixed', inset: 0, zIndex: 41, display: 'grid', placeItems: 'center', background: 'rgba(0,0,0,.8)' }} onClick={(e) => { if (e.target === e.currentTarget) setQris(null); }}>
+                        <div className="card" style={{ width: 'min(360px, 92vw)', maxHeight: '94vh', overflowY: 'auto', padding: 20, borderRadius: 16, display: 'grid', gap: 12, textAlign: 'center' }}>
+                            <strong>{t(qris.name)} · {plans.prices[qris.id].idr}</strong>
+                            <img src={QRIS} alt="QRIS" style={{ width: '100%', maxHeight: '55vh', objectFit: 'contain', background: '#fff', borderRadius: 12 }} />
+                            <small>{t('Scan, bayar sesuai nominal, lalu kirim bukti di Discord.')}</small>
+                            <button className="btn primary" type="button" style={pay} onClick={() => window.open(discord, '_blank')}><FaDiscord aria-hidden="true" />Discord</button>
+                            <button className="btn" type="button" style={{ justifyContent: 'center' }} onClick={() => setQris(null)}>{t('Tutup')}</button>
+                        </div>
+                    </div>
+                )}
             </div>
         </div>
     );

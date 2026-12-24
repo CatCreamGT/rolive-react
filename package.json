@@ -1,7 +1,7 @@
 {
   "name": "rolive-app",
   "productName": "RoLive",
-  "version": "0.2.8",
+  "version": "0.2.6",
   "description": "RoLive App: lobby dan game interaktif untuk TikTok Live",
   "main": "electron/main.js",
   "private": true,
@@ -33,6 +33,7 @@
     "electron-builder": "^26.18.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "react-icons": "^5.7.0",
     "typescript": "^7.1.2",
     "vite": "^8.4.5"
   },

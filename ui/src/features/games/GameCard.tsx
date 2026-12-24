@@ -22,7 +22,7 @@ export function GameCard({ game: g, favorite, toggle, open }: Props) {
       </div>
       <div className="gbody">
         <strong>{g.name}</strong>
-        <small>{g.description}</small>
+        <small>{t(g.description)}</small>
         {g.locked
           ? <button type="button" className="btn" style={{ width: '100%', justifyContent: 'center', borderRadius: 8, marginTop: 8 }} onClick={(e) => { e.stopPropagation(); subscribe(); }}><Icon id="lock" />{t('Berlangganan untuk main')}</button>
           : <div className="gmeta"><span>v{g.version}</span><button className="play" disabled={!url} onClick={(e) => { e.stopPropagation(); window.open(url, '_blank'); }}>{t('Mulai')}</button></div>}

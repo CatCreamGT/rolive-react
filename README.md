@@ -108,14 +108,14 @@ Hasil yang benar: `Success. No rows returned`. Jangan pernah menaruh `service_ro
 
 ## Langganan
 
-Pembayaran masih manual, aktivasi memakai kode voucher.
+Pembayaran manual: pembeli membayar lewat PayPal, mengirim bukti di Discord (tiket atau DM), lalu menerima kode voucher.
 
 | Paket | Masa aktif | IDR | USD |
 |---|---|---|---|
 | Bulanan | 30 hari | Rp50.000 | US$4 |
 | Tahunan | 365 hari | Rp450.000 | US$30 |
 
-Game gratis, harga, dan kontak diatur di `core/plans.json`. Isi nomor WhatsApp, email, dan link Discord asli sebelum rilis. Harga coret dan label "Hemat 25%" ada di `ui/src/features/subscription/Subscription.tsx`, jadi ubah juga kalau harga berubah.
+Game gratis, harga, dan kontak diatur di `core/plans.json`. Isi link PayPal.Me dan undangan Discord asli sebelum rilis. Harga coret dan label "Hemat 25%" ada di `ui/src/features/subscription/Subscription.tsx`, jadi ubah juga kalau harga berubah.
 
 ### Memberi akses ke pembeli
 

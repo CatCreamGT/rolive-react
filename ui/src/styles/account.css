@@ -1,0 +1,17 @@
+:root .ghost,:root .connect,:root .btn{border-radius:8px}
+:root .acc-chip{padding:5px 12px 5px 6px}
+.acc-avatar{width:28px;height:28px;flex:none;border-radius:50%;display:grid;place-items:center;background:#16a34a;color:#fff;font-weight:700}
+.acc-chevron{transition:transform .2s}
+.acc-chip[aria-expanded="true"] .acc-chevron{transform:rotate(180deg)}
+:root .acc-pop{width:280px;padding:6px;border-radius:12px}
+.acc-head{display:flex;align-items:center;gap:10px;padding:10px}
+.acc-head .acc-avatar{width:36px;height:36px}
+.acc-head div{min-width:0;display:grid;text-align:left}
+.acc-head span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acc-head small{color:var(--muted)}
+:root .acc-pop .acc-item{width:100%;display:flex;align-items:center;justify-content:flex-start;gap:10px;padding:9px 12px;border-radius:8px}
+:root .acc-pop .acc-item:hover{background:var(--hover)}
+:root .acc-pop .acc-sub{background:var(--accent-bg);color:var(--accent);font-weight:600}
+.acc-sub small{margin-left:auto;color:var(--muted);font-weight:500}
+.acc-line{height:1px;margin:6px 0;background:var(--line)}
+:root .acc-pop .acc-out{color:#ef4444}

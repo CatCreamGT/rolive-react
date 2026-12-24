@@ -28,7 +28,6 @@ export function setViewing(open: boolean): void {
   if (open && items.some((n) => !n.read)) set(items.map((n) => ({ ...n, read: true })));
 }
 
-/** Release notes dari updater bisa berisi HTML; ambil teksnya saja. */
 const plain = (html: string) =>
   (new DOMParser().parseFromString(html.replace(/<br\s*\/?>|<\/(p|li|h[1-6]|div)>/gi, '\n'), 'text/html').body.textContent ?? '').trim().slice(0, 1200);
 
@@ -48,7 +47,7 @@ export function notifyUpdate(u: UpdateState): void {
 
 export function checkNewGames(games: Game[]): void {
   const known = load<string[] | null>(GAMES_KEY, null);
-  if (known) games.filter((g) => !known.includes(g.id)).forEach((g) => notify(`game-${g.id}`, `${t('Game baru')}: ${g.name}`, g.description));
+  if (known) games.filter((g) => !known.includes(g.id)).forEach((g) => notify(`game-${g.id}`, `${t('Game baru')}: ${g.name}`, t(g.description)));
   localStorage.setItem(GAMES_KEY, JSON.stringify(games.map((g) => g.id)));
 }
 

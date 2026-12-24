@@ -22,7 +22,7 @@
 input,select{background:var(--bg);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:9px 12px;font:inherit}
 input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
 input[type=checkbox]{width:auto;accent-color:var(--accent)}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-weight:600}
 .btn:hover{background:var(--hover)}
 .btn.primary{background:var(--grad);border-color:transparent;color:#fff}
 

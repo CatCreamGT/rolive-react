@@ -17,22 +17,22 @@ function Field({ def, value, set }: { def: GameSetting; value: number | boolean 
   if (def.type === 'boolean') {
     return (
       <div className="gs-row">
-        <label htmlFor={id}>{def.label}</label>
+        <label htmlFor={id}>{t(def.label)}</label>
         <input id={id} type="checkbox" role="switch" checked={value === true} onChange={(e) => set(e.target.checked)} />
       </div>
     );
   }
   return (
     <div className="gs-field">
-      <label htmlFor={id}>{def.label}</label>
+      <label htmlFor={id}>{t(def.label)}</label>
       {def.type === 'select' ? (
         <select id={id} value={String(value)} onChange={(e) => set(e.target.value)}>
-          {def.options?.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
+          {def.options?.map((o) => <option key={o.value} value={o.value}>{t(o.label)}</option>)}
         </select>
       ) : (
         <input id={id} type="number" min={def.min} max={def.max} step={def.step} value={Number(value)} onChange={(e) => set(e.target.value === '' ? def.default : Number(e.target.value))} />
       )}
-      {def.hint && <small>{def.hint}</small>}
+      {def.hint && <small>{t(def.hint)}</small>}
     </div>
   );
 }
@@ -68,10 +68,10 @@ function GiftsCard({ game, mapping, save }: { game: Game; mapping: Mappings; sav
       <h2><Icon id="gift" />{t('Aksi dan gift')}</h2>
       {game.actions.map((a) => (
         <div className="gd-gift" key={a.id}>
-          <span className="gd-gift-name">{a.label}</span>
-          <input aria-label={`${a.label}: ${t('nama gift')}`} value={rows[a.id].gift} placeholder={t('nama gift')} onChange={(e) => edit(a.id, { gift: e.target.value })} />
-          <input aria-label={`${a.label}: diamond`} type="number" min="0" value={rows[a.id].minDiamonds} onChange={(e) => edit(a.id, { minDiamonds: Number(e.target.value) || 0 })} />
-          <input aria-label={`${a.label}: ${t('Aktif')}`} type="checkbox" role="switch" checked={rows[a.id].enabled} onChange={(e) => edit(a.id, { enabled: e.target.checked })} />
+          <span className="gd-gift-name">{t(a.label)}</span>
+          <input aria-label={`${t(a.label)}: ${t('nama gift')}`} value={rows[a.id].gift} placeholder={t('nama gift')} onChange={(e) => edit(a.id, { gift: e.target.value })} />
+          <input aria-label={`${t(a.label)}: diamond`} type="number" min="0" value={rows[a.id].minDiamonds} onChange={(e) => edit(a.id, { minDiamonds: Number(e.target.value) || 0 })} />
+          <input aria-label={`${t(a.label)}: ${t('Aktif')}`} type="checkbox" role="switch" checked={rows[a.id].enabled} onChange={(e) => edit(a.id, { enabled: e.target.checked })} />
         </div>
       ))}
       <div className="gd-actions"><button className="btn primary" onClick={() => save({ mapping: { ...mapping, [game.id]: rows } })}>{t('Simpan gift')}</button></div>
@@ -96,8 +96,8 @@ export function GameDetail({ game: g, data, favorite, toggle, save, back }: Prop
         <div className="gd-info">
           <h2>{g.name}</h2>
           <p className="gd-sub">{t('Versi')} {g.version}{g.aspect ? ` · ${t('Layar')} ${g.aspect}` : ''}</p>
-          {!!g.tags?.length && <div className="gd-tags">{g.tags.map((x) => <span key={x}>{x}</span>)}</div>}
-          <p className="gd-desc">{g.description}</p>
+          {!!g.tags?.length && <div className="gd-tags">{g.tags.map((x) => <span key={x}>{t(x)}</span>)}</div>}
+          <p className="gd-desc">{t(g.description)}</p>
           {g.locked ? (
             <div className="gd-actions"><button className="btn primary" onClick={subscribe}><Icon id="lock" />{t('Berlangganan untuk main')}</button></div>
           ) : (

@@ -1,6 +1,32 @@
 /* Location: ui/src/core/i18n.ts */
 export type Lang = 'id' | 'en';
 const EN: Record<string, string> = {
+  'VIP: maju ke depan antrean': 'VIP: skip to the front of the queue',
+  'Surat izin: pasti diloloskan': 'Permit: guaranteed entry',
+  'Meteor: menghantam antrean': 'Meteor: hits the queue',
+  'Traktir: pentol gratis dan maju ke depan': 'Treat: free meatballs and skip ahead',
+  'Lunasi semua hutang di buku': 'Pay off every debt in the book',
+  'Borong: traktir seluruh antrean': 'Buy out: treat the whole queue',
+  'Orang kaya datang dan borong': 'A rich shopper buys everything',
+  'Mobil stok datang gratis': 'A free stock truck arrives',
+  'Gempa, barang jatuh lalu normal': 'Earthquake: goods fall, then recover',
+  'Maling datang dan ditendang': 'A thief shows up and gets kicked out',
+  'Suntik modal / hidupkan lagi': 'Inject capital / revive',
+  'Bank atau rentenir datang menagih': 'The bank or a loan shark comes to collect',
+  'Modal awal (Rp)': 'Starting capital (Rp)',
+  'Biaya operasional per menit (Rp)': 'Operating cost per minute (Rp)',
+  'Kas berkurang terus. Makin besar, makin cepat bangkrut.': 'Cash keeps draining. The higher it is, the sooner you go bankrupt.',
+  'Suntikan gift modal (Rp)': 'Capital gift amount (Rp)',
+  'Potongan gift tagihan (Rp)': 'Bill gift deduction (Rp)',
+  'Kalau kas habis karena tagihan, warung bangkrut.': 'If a bill empties the cash, the shop goes bankrupt.',
+  'Jeda pembeli yang sama (detik)': 'Cooldown per shopper (seconds)',
+  'Mulai ulang otomatis setelah bangkrut': 'Restart automatically after bankruptcy',
+  'kuliner': 'food',
+  'bangkrut': 'bankrupt',
+  'Sisa masa aktif ditambahkan ke paket baru.': 'Remaining time is added to your new plan.',
+  'Penonton mengantre di gerbang kota dan menulis alasan lewat chat. Penjaga memutuskan: masuk, ditendang keluar, atau dipenjara jika mengaku penjahat.': 'Viewers queue at the city gate and state their reason in chat. The guard decides: let them in, kick them out, or jail them if they admit to being a criminal.',
+  'Penonton antre di gerobak pentol dan menulis alasannya: mau beli, hutang, minta traktir, atau bayar hutang. Pak Udin memutuskan, buku hutang mencatat.': 'Viewers line up at the meatball cart and give their reason: buy, ask for credit, ask for a treat, or pay off a debt. Pak Udin decides and the debt book keeps track.',
+  'Penonton jadi pembeli dan menulis alasan mau beli apa. Bang Madura menjual, menolak dengan lemparan tabung gas, atau menendang maling. Modal habis berarti bangkrut.': 'Viewers become shoppers and say what they want to buy. Bang Madura sells, refuses by throwing a gas canister, or kicks out thieves. No capital left means bankrupt.',
   'Fleksibel, bayar per bulan': 'Flexible, pay monthly', 'Kode voucher': 'Voucher code', 'Lihat paket': 'View plans',
   'Aktifkan akses kamu': 'Activate your access', 'Semua game terbuka selama langganan aktif.': 'Every game is unlocked while your subscription is active.',
   'Saya paham ini produk digital, aktif lewat kode voucher, dan tidak bisa direfund setelah kode dipakai.': 'I understand this is a digital product, activated by voucher code, with no refund once the code is used.',
@@ -14,9 +40,11 @@ const EN: Record<string, string> = {
   Game: 'Games', 'Game baru, peta, penyesuaian, dan perbaikan.': 'New games, maps, tweaks and fixes.', 'Mini game web ringan yang jalan di jendelanya sendiri.': 'Lightweight web mini-games that run in their own window.',
   'hari tersisa': 'days left', 'Langganan hampir habis. Perpanjang supaya game tetap terbuka.': 'Your subscription is about to end. Renew to keep your games unlocked.',
   Perpanjang: 'Renew',
+  'Bayar lewat PayPal, kirim bukti di Discord, lalu dapat kode.': 'Pay with PayPal, send proof on Discord, then get your code.',
+  'Scan, bayar sesuai nominal, lalu kirim bukti di Discord.': 'Scan, pay the exact amount, then send proof on Discord.',
+  'Buka semua game': 'Unlock games',
   Bulanan: 'Monthly', Tahunan: 'Yearly', '30 hari': '30 days', '365 hari': '365 days', 'Hemat 25%': 'Save 25%', Gratis: 'Free', Beli: 'Buy', Aktifkan: 'Activate',
   'aktif sampai': 'active until', 'Punya kode voucher?': 'Have a voucher code?', 'Langganan aktif': 'Subscription active',
-  'Sisa masa aktif ditambahkan ke paket baru.': 'Remaining time is added to your new plan.', 'Halo, saya mau berlangganan RoLive paket': 'Hi, I want to subscribe to RoLive, plan',
   'Apa yang baru': "What's new", Alat: 'Tools', 'Aksi & Event': 'Actions & Events',
   'Suara & Tes': 'Voice & Test', Preferensi: 'Preferences', Paketku: 'My plan', Perangkat: 'Devices',
   'Undang dan dapat hadiah': 'Invite and get rewards', Berlangganan: 'Subscribe', Masuk: 'Sign in',
@@ -51,5 +79,4 @@ const EN: Record<string, string> = {
 };
 let current: Lang = 'id';
 export const setLang = (lang: Lang): void => { current = lang; };
-/** Teks Indonesia menjadi kunci; yang belum diterjemahkan tampil apa adanya. */
 export const t = (text: string): string => (current === 'en' ? EN[text] ?? text : text);
